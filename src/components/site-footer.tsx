@@ -1,0 +1,67 @@
+import { ArrowUp } from "lucide-react";
+import { links } from "@/content/site";
+import { Container, Eyebrow } from "./ui";
+
+const explore = [
+  { label: "Selected Work", href: "#work" },
+  { label: "About", href: "#about" },
+  { label: "Services & Process", href: "#services" },
+  { label: "Notes", href: "#notes" },
+];
+
+const connect = [
+  { label: "Email", href: links.email },
+  { label: "LinkedIn", href: links.linkedin },
+  { label: "GitHub", href: links.github },
+  { label: "Resume (PDF)", href: links.resume },
+];
+
+function LinkColumn({ title, items }: { title: string; items: typeof explore }) {
+  return (
+    <div>
+      <Eyebrow className="text-cream/50">{title}</Eyebrow>
+      <ul className="mt-4 space-y-2.5 text-sm">
+        {items.map((item) => (
+          <li key={item.label}>
+            <a href={item.href} className="text-cream/85 transition-colors hover:text-cream">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="bg-night text-cream">
+      <Container className="pt-20 md:pt-24">
+        <div className="grid gap-12 md:grid-cols-3">
+          <div>
+            <p className="font-serif text-lg">Nifemi Adetiba</p>
+            <p className="mt-3 max-w-60 text-sm text-cream/70">
+              Product designer building for founders and teams.
+            </p>
+          </div>
+          <LinkColumn title="Explore" items={explore} />
+          <LinkColumn title="Connect" items={connect} />
+        </div>
+
+        <div className="mt-16 border-t border-cream/15 pt-12 md:mt-24 md:pt-16">
+          <p className="font-serif text-[2.75rem] font-light leading-[1.02] tracking-[-0.025em] sm:text-6xl lg:text-[5.5rem]">
+            Let&rsquo;s build something <em>worth showing off</em>
+          </p>
+        </div>
+
+        <div className="mt-10 flex items-center justify-between py-8 font-mono text-[11px] uppercase tracking-[0.14em] text-cream/50">
+          <p>&copy; 2026 Nifemi Adetiba.</p>
+          <a href="#top" className="inline-flex items-center gap-1.5 transition-colors hover:text-cream">
+            Back to top
+            <ArrowUp aria-hidden className="size-3" strokeWidth={1.5} />
+          </a>
+        </div>
+      </Container>
+    </footer>
+  );
+}
