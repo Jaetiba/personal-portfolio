@@ -1,5 +1,6 @@
 import { ChartLine, PencilRuler, Sparkles, Split, type LucideIcon } from "lucide-react";
 import { Container, Eyebrow } from "./ui";
+import { RevealSection } from "./reveal-section";
 
 const capabilities: { label: string; icon: LucideIcon }[] = [
   { label: "Product direction", icon: Split },
@@ -10,12 +11,12 @@ const capabilities: { label: string; icon: LucideIcon }[] = [
 
 export function CapabilityFlow() {
   return (
-    <section id="services" className="scroll-mt-16 bg-cream">
+    <RevealSection id="services" className="scroll-mt-16 bg-cream">
       <Container className="pb-20 pt-4 md:pb-28">
-        <h2 className="font-serif text-4xl font-light tracking-[-0.015em] text-burgundy md:text-5xl">
+        <h2 data-reveal className="font-serif text-4xl font-light tracking-[-0.015em] text-burgundy md:text-5xl">
           More than one <em>lens</em> on the product.
         </h2>
-        <p className="mt-4 max-w-2xl text-muted">
+        <p data-reveal className="mt-4 max-w-2xl text-muted">
           I bring product, data, design, and AI thinking to the moments where a
           product needs clearer direction.
         </p>
@@ -50,6 +51,6 @@ export function CapabilityFlow() {
           </ol>
         </div>
       </Container>
-    </section>
+    </RevealSection>
   );
 }

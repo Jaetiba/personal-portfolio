@@ -36,6 +36,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${fraunces.variable} ${generalSans.variable} ${jetbrainsMono.variable} antialiased`}
     >
+      <head>
+        <noscript>
+          <style>{"[data-reveal]{visibility:visible!important}"}</style>
+        </noscript>
+      </head>
       <body className="min-h-full">{children}</body>
     </html>
   );

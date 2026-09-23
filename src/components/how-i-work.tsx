@@ -1,5 +1,6 @@
 import { PenTool, Rocket, SquareDashedMousePointer, Target, type LucideIcon } from "lucide-react";
 import { Container } from "./ui";
+import { RevealSection } from "./reveal-section";
 
 const steps: { title: string; body: string; icon: LucideIcon }[] = [
   {
@@ -26,9 +27,9 @@ const steps: { title: string; body: string; icon: LucideIcon }[] = [
 
 export function HowIWork() {
   return (
-    <section className="bg-burgundy text-cream">
+    <RevealSection className="bg-burgundy text-cream">
       <Container className="py-20 md:py-24">
-        <h2 className="font-serif text-4xl font-light tracking-[-0.015em] md:text-5xl">
+        <h2 data-reveal className="font-serif text-4xl font-light tracking-[-0.015em] md:text-5xl">
           How I <em>Work</em>
         </h2>
 
@@ -44,6 +45,6 @@ export function HowIWork() {
           ))}
         </ol>
       </Container>
-    </section>
+    </RevealSection>
   );
 }

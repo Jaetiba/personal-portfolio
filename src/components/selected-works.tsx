@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { projects, type Project } from "@/content/site";
 import { ArrowLink, Container, Eyebrow } from "./ui";
+import { RevealSection } from "./reveal-section";
 
 function ProjectCard({ project }: { project: Project }) {
   return (
@@ -49,12 +50,12 @@ export function SelectedWorks() {
   const right = projects.filter((_, i) => i % 2 === 1);
 
   return (
-    <section id="work" className="scroll-mt-16 bg-cream">
+    <RevealSection id="work" className="scroll-mt-16 bg-cream">
       <Container className="py-20 md:py-28">
-        <h2 className="font-serif text-4xl font-light tracking-[-0.015em] text-burgundy md:text-5xl">
+        <h2 data-reveal className="font-serif text-4xl font-light tracking-[-0.015em] text-burgundy md:text-5xl">
           Selected Works
         </h2>
-        <p className="mt-4 text-muted">
+        <p data-reveal className="mt-4 text-muted">
           Work that&rsquo;s earned trust, driven conversions, and shipped.
         </p>
 
@@ -75,6 +76,6 @@ export function SelectedWorks() {
           ))}
         </div>
       </Container>
-    </section>
+    </RevealSection>
   );
 }

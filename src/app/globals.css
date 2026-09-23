@@ -27,6 +27,20 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Reveal text: hidden until GSAP has split it, to avoid a flash of the final
+   state. Reduced motion and no-JS (see layout <noscript>) keep it visible. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    visibility: hidden;
+  }
+}
+
+/* SplitText word masks: extra room so descenders and italic overhangs aren't clipped. */
+.reveal-word-mask {
+  padding: 0 0.06em 0.12em;
+  margin: 0 -0.06em -0.12em;
+}
+
 ::selection {
   background: var(--color-burgundy);
   color: var(--color-cream);

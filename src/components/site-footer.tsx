@@ -1,6 +1,7 @@
 import { ArrowUp } from "lucide-react";
 import { links } from "@/content/site";
 import { Container, Eyebrow } from "./ui";
+import { RevealSection } from "./reveal-section";
 
 const explore = [
   { label: "Selected Work", href: "#work" },
@@ -48,11 +49,12 @@ export function SiteFooter() {
           <LinkColumn title="Connect" items={connect} />
         </div>
 
-        <div className="mt-16 border-t border-cream/15 pt-12 md:mt-24 md:pt-16">
-          <p className="font-serif text-[2.75rem] font-light leading-[1.02] tracking-[-0.025em] sm:text-6xl lg:text-[5.5rem]">
+        {/* Revealed on its own: it sits well below the footer's top edge. */}
+        <RevealSection as="div" className="mt-16 border-t border-cream/15 pt-12 md:mt-24 md:pt-16">
+          <p data-reveal className="font-serif text-[2.75rem] font-light leading-[1.02] tracking-[-0.025em] sm:text-6xl lg:text-[5.5rem]">
             Let&rsquo;s build something <em>worth showing off</em>
           </p>
-        </div>
+        </RevealSection>
 
         <div className="mt-10 flex items-center justify-between py-8 font-mono text-[11px] uppercase tracking-[0.14em] text-cream/50">
           <p>&copy; 2026 Nifemi Adetiba.</p>
