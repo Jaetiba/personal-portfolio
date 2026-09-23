@@ -1,5 +1,7 @@
-import { Menu, Sparkle, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { links, navItems } from "@/content/site";
+import { AskDohertyTrigger } from "./ask-doherty/ask-doherty";
+import { Mustache } from "./icons/mustache";
 import { ButtonLink, Container } from "./ui";
 
 export function SiteHeader() {
@@ -27,13 +29,10 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-5">
-          <a
-            href="#ask-doherty"
-            className="hidden items-center gap-1.5 text-sm text-muted transition-colors hover:text-ink sm:inline-flex"
-          >
-            <Sparkle aria-hidden className="size-3.5 text-burgundy" strokeWidth={1.5} />
+          <AskDohertyTrigger className="hidden cursor-pointer items-center gap-1.5 text-sm text-muted transition-colors hover:text-ink sm:inline-flex">
+            <Mustache aria-hidden className="size-[1.125rem] text-burgundy" strokeWidth={1.5} />
             Ask Doherty
-          </a>
+          </AskDohertyTrigger>
           <div className="hidden sm:block">
             <ButtonLink href={links.bookCall}>Book a call</ButtonLink>
           </div>
@@ -55,9 +54,10 @@ export function SiteHeader() {
                   </li>
                 ))}
                 <li>
-                  <a href="#ask-doherty" className="text-ink">
+                  <AskDohertyTrigger className="inline-flex cursor-pointer items-center gap-1.5 text-ink">
+                    <Mustache aria-hidden className="size-[1.125rem] text-burgundy" strokeWidth={1.5} />
                     Ask Doherty
-                  </a>
+                  </AskDohertyTrigger>
                 </li>
               </ul>
               <ButtonLink href={links.bookCall} className="mt-5 w-full">

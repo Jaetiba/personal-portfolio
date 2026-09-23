@@ -56,7 +56,8 @@ export function SiteFooter() {
           </p>
         </RevealSection>
 
-        <div className="mt-10 flex items-center justify-between py-8 font-mono text-[11px] uppercase tracking-[0.14em] text-cream/50">
+        {/* Extra bottom room keeps "Back to top" clear of the floating Ask Doherty button. */}
+        <div className="mt-10 flex items-center justify-between pt-8 pb-24 font-mono text-[11px] uppercase tracking-[0.14em] text-cream/50">
           <p>&copy; 2026 Nifemi Adetiba.</p>
           <a href="#top" className="inline-flex items-center gap-1.5 transition-colors hover:text-cream">
             Back to top
