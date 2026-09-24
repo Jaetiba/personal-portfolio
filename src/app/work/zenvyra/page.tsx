@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import Image from "next/image";
 import { AskDohertyTrigger } from "@/components/ask-doherty/ask-doherty";
 import { CaseCard, CaseEyebrow, CaseSection } from "@/components/case-study/blocks";
 import { CaseStudySidebar, type CaseStudySection } from "@/components/case-study/case-study-sidebar";
-import { RevealOnScroll } from "@/components/case-study/reveal-on-scroll";
 import { ContactCta } from "@/components/contact-cta";
 import { Mustache } from "@/components/icons/mustache";
+import { RevealSection } from "@/components/reveal-section";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
@@ -46,8 +45,8 @@ const OVERVIEW = [
 
 const screenFrame = "border border-burgundy";
 
-/** Stagger for the hero's page-load entrance (`enter-up`): each index adds 80ms. */
-const enterAt = (index: number) => ({ "--enter-index": index }) as CSSProperties;
+// Clips a trailing hero element so it rises into view like the headline's words.
+const revealMask = "-mb-[0.12em] overflow-clip pb-[0.12em]";
 
 const FLOW = [
   {
@@ -106,49 +105,52 @@ export default function ZenvyraCaseStudy() {
         </aside>
 
         <main className="min-w-0">
-          {/* Hero — counts as "Overview" for the scroll-spy. */}
-          <header data-spy-for="overview" className="pt-14">
-            <div style={enterAt(0)} className="enter-up">
-              <CaseEyebrow>Zenvyra · Real Estate Proptech · 2026</CaseEyebrow>
-            </div>
-            <h1 style={enterAt(0)} className="enter-up mt-5 max-w-3xl font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-burgundy sm:text-5xl lg:text-[4rem]">
+          {/* Hero — counts as "Overview" for the scroll-spy. Same reveal as the
+              homepage hero: headline words, then badge and metadata rise in from
+              their masks, as one sequence on load. */}
+          <RevealSection as="header" data-spy-for="overview" className="pt-14">
+            <CaseEyebrow>Zenvyra · Real Estate Proptech · 2026</CaseEyebrow>
+            <h1 data-reveal className="mt-5 max-w-3xl font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-burgundy sm:text-5xl lg:text-[4rem]">
               Designing the trust layer for modern real estate.
             </h1>
-            <p style={enterAt(1)} className="enter-up mt-6 inline-block rounded-full bg-burgundy px-4 py-2 font-mono text-[0.625rem] font-medium text-cream sm:text-[0.6875rem]">
-              Design complete · Engagement paused before launch
-            </p>
+            <div className={`mt-6 ${revealMask}`}>
+              <p data-reveal-trail className="inline-block rounded-full bg-burgundy px-4 py-2 font-mono text-[0.625rem] font-medium text-cream sm:text-[0.6875rem]">
+                Design complete · Engagement paused before launch
+              </p>
+            </div>
 
-            <dl style={enterAt(2)} className="enter-up mt-10 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
-              {META.map(({ label, value }) => (
-                <div key={label}>
-                  <dt className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">{label}</dt>
-                  <dd className="mt-3 text-[0.8125rem] leading-snug text-ink">
-                    {value.map((line) => (
-                      <span key={line} className="block">
-                        {line}
-                      </span>
-                    ))}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <div className={`mt-10 ${revealMask}`}>
+              <dl data-reveal-trail className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
+                {META.map(({ label, value }) => (
+                  <div key={label}>
+                    <dt className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">{label}</dt>
+                    <dd className="mt-3 text-[0.8125rem] leading-snug text-ink">
+                      {value.map((line) => (
+                        <span key={line} className="block">
+                          {line}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
 
             <Image
               src={hero}
               alt="Zenvyra homepage: “Tired of Ghost Listings?” headline above a search bar and an illustrated house."
               priority
               sizes="(min-width: 1024px) 912px, 100vw"
-              style={enterAt(4)}
-              className={`enter-up mt-8 h-auto w-full ${screenFrame}`}
+              className={`mt-8 h-auto w-full ${screenFrame}`}
             />
-          </header>
+          </RevealSection>
 
           <CaseSection
             id="overview"
             eyebrow="Overview"
             title="How do you make trust visible before a buyer ever picks up the phone?"
           >
-            <p className="mt-6 text-[1.0625rem] text-ink">
+            <p data-reveal className="mt-6 text-[1.0625rem] text-ink">
               Lead UX designer on a 3-person team, 8 weeks, mid-build engagement.
             </p>
             <div className="mt-8 grid gap-8 md:grid-cols-3">
@@ -163,11 +165,10 @@ export default function ZenvyraCaseStudy() {
 
           <CaseSection
             id="the-trust-problem"
-            animate
             eyebrow="The Trust Problem"
             title="Unverified agents turn every listing into a gamble — verification had to become the foundation, not a feature."
           >
-            <p className="mt-6 text-[1.0625rem] leading-[1.7] text-ink">
+            <p data-reveal className="mt-6 text-[1.0625rem] leading-[1.7] text-ink">
               Unverified agents make every listing a gamble. Buyers hesitate, deals slow, and the marketplace
               loses its one real advantage: confidence. Verification couldn&rsquo;t be a bolt-on. It had to be
               the foundation everything else stood on.
@@ -181,16 +182,22 @@ export default function ZenvyraCaseStudy() {
           >
             <div className="mt-10 flex flex-col gap-8">
               {FLOW.map(({ title, caption, screen }) => (
-                <figure
+                // Each screen is its own reveal group, triggered as it scrolls in.
+                <RevealSection
+                  as="figure"
                   key={title}
                   className="grid items-end gap-5 md:grid-cols-[minmax(0,620fr)_minmax(0,272fr)]"
                 >
-                  <div data-animate="">{screen}</div>
-                  <figcaption data-animate="" style={{ "--animate-delay": "100ms" } as CSSProperties}>
-                    <h3 className="font-serif text-2xl font-light leading-[1.5] text-burgundy">{title}</h3>
-                    <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">{caption}</p>
+                  {screen}
+                  <figcaption>
+                    <h3 data-reveal className="font-serif text-2xl font-light leading-[1.5] text-burgundy">
+                      {title}
+                    </h3>
+                    <p data-reveal className="mt-3 text-[0.9375rem] leading-relaxed text-muted">
+                      {caption}
+                    </p>
                   </figcaption>
-                </figure>
+                </RevealSection>
               ))}
             </div>
           </CaseSection>
@@ -202,7 +209,7 @@ export default function ZenvyraCaseStudy() {
             title="Navy and teal — institutional colors that read as trust before the copy does."
           >
             {/* Zenvyra brand colors: content, scoped to this snapshot only. */}
-            <div data-animate="" className="mt-8 grid gap-6 sm:grid-cols-2">
+            <div className="mt-8 grid gap-6 sm:grid-cols-2">
               {[
                 { name: "Navy", hex: "#022658" },
                 { name: "Teal", hex: "#1D9E75" },
@@ -227,7 +234,7 @@ export default function ZenvyraCaseStudy() {
             eyebrow="Conversion-Focused Footer"
             title="The outcome stated in the product’s own words"
           >
-            <p className="mt-3 text-[1.0625rem] text-ink">
+            <p data-reveal className="mt-3 text-[1.0625rem] text-ink">
               Zenvyra&rsquo;s footer puts the result of this work into one line: no fake agents, no ghost listings.
             </p>
             <Image
@@ -253,7 +260,7 @@ export default function ZenvyraCaseStudy() {
                   <li>Reusable trust components</li>
                 </ul>
               </CaseCard>
-              <CaseCard title="In progress when it paused" index={1}>
+              <CaseCard title="In progress when it paused">
                 <ul className="list-disc space-y-0.5 pl-5 marker:text-cream/70">
                   <li>Implementation handoff</li>
                   <li>Production validation</li>
@@ -275,7 +282,7 @@ export default function ZenvyraCaseStudy() {
                   unsafe&rsquo; problem to a shippable flow, in 8 weeks.
                 </p>
               </CaseCard>
-              <CaseCard title="For recruiters" index={1}>
+              <CaseCard title="For recruiters">
                 <p>
                   Delivered production-ready design as the sole UX designer on a live client engagement — the
                   work held up even after the client&rsquo;s priorities shifted.
@@ -287,10 +294,15 @@ export default function ZenvyraCaseStudy() {
           {/* Everything below the last section still counts as it for the scroll-spy.
               Spacing lives inside this block so no gap is left uncovered. */}
           <div data-spy-for="what-this-demonstrates" className="border-t border-line pt-12 pb-20">
-            <div className="flex flex-col gap-6 bg-burgundy px-6 py-10 text-cream sm:flex-row sm:items-center sm:justify-between sm:px-12 sm:py-12">
+            <RevealSection
+              as="div"
+              className="flex flex-col gap-6 bg-burgundy px-6 py-10 text-cream sm:flex-row sm:items-center sm:justify-between sm:px-12 sm:py-12"
+            >
               <div>
-                <h2 className="font-serif text-[1.625rem] font-light">Questions about this project?</h2>
-                <p className="mt-3 text-[0.9375rem] text-cream/75">
+                <h2 data-reveal className="font-serif text-[1.625rem] font-light">
+                  Questions about this project?
+                </h2>
+                <p data-reveal className="mt-3 text-[0.9375rem] text-cream/75">
                   Ask Doherty — trained on my actual project notes, not a polished recap.
                 </p>
               </div>
@@ -298,7 +310,7 @@ export default function ZenvyraCaseStudy() {
                 <Mustache aria-hidden className="size-5" strokeWidth={1.5} />
                 Ask Doherty
               </AskDohertyTrigger>
-            </div>
+            </RevealSection>
           </div>
         </main>
       </div>
@@ -307,8 +319,6 @@ export default function ZenvyraCaseStudy() {
         <ContactCta />
         <SiteFooter />
       </div>
-
-      <RevealOnScroll />
     </div>
   );
 }

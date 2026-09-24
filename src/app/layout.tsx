@@ -39,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <noscript>
-          <style>{"[data-reveal]{visibility:visible!important}"}</style>
+          <style>{"[data-reveal],[data-reveal-trail]{visibility:visible!important}"}</style>
         </noscript>
       </head>
       <body className="min-h-full">

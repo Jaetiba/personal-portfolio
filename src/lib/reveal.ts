@@ -46,7 +46,7 @@ export function createWordReveal(elements: HTMLElement[], { appendToFirst = [], 
     tl.from(words, { yPercent: 100, opacity: 0, stagger: { amount } }, i === 0 ? 0 : "-=0.6");
   });
 
-  gsap.set(elements, { visibility: "visible" });
+  gsap.set([...elements, ...appendToFirst], { visibility: "visible" });
   return { tl, split };
 }
 
@@ -66,16 +66,24 @@ export function whenMotionAllowed(setup: () => void | (() => void)) {
   return mm;
 }
 
-/** Reveals every `[data-reveal]` element inside `scope` when it scrolls into view. */
+/**
+ * Reveals the `[data-reveal]` text inside `scope` when it scrolls into view,
+ * followed by any `[data-reveal-trail]` elements. `scope` must carry
+ * `data-reveal-scope` (RevealSection adds it).
+ */
 export function useSectionReveal(scope: RefObject<HTMLElement | null>) {
   useGSAP(
     () => {
       whenMotionAllowed(() => {
         const section = scope.current!;
-        const elements = gsap.utils.toArray<HTMLElement>("[data-reveal]", section);
+        // Only this region's own text: a nested reveal region handles its own.
+        const own = (el: Element) => el.closest("[data-reveal-scope]") === section;
+        const elements = gsap.utils.toArray<HTMLElement>("[data-reveal]", section).filter(own);
         if (!elements.length) return;
+        // Non-text elements (e.g. a badge) that rise in after the first line's words.
+        const trail = gsap.utils.toArray<HTMLElement>("[data-reveal-trail]", section).filter(own);
 
-        const { tl, split } = createWordReveal(elements);
+        const { tl, split } = createWordReveal(elements, { appendToFirst: trail });
         ScrollTrigger.create({
           trigger: section,
           start: REVEAL_START,
