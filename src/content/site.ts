@@ -1,6 +1,6 @@
 // TODO: replace placeholder links with real destinations.
 export const links = {
-  bookCall: "#contact",
+  bookCall: "#cta",
   email: "mailto:hello@example.com",
   linkedin: "https://www.linkedin.com/",
   github: "https://github.com/Jaetiba",
@@ -8,10 +8,9 @@ export const links = {
 };
 
 export const navItems = [
-  { label: "Work", href: "#work" },
-  { label: "Services & Process", href: "#services" },
+  { label: "Work", href: "#selected-works" },
+  { label: "Services & Process", href: "#services-process" },
   { label: "About", href: "#about" },
-  { label: "Notes", href: "#notes" },
 ];
 
 export type Project = {

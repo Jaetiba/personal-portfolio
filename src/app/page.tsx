@@ -16,8 +16,11 @@ export default function Home() {
         <main>
           <Hero />
           <SelectedWorks />
-          <CapabilityFlow />
-          <HowIWork />
+          {/* Services & Process spans both blocks. */}
+          <div id="services-process" className="scroll-mt-16">
+            <CapabilityFlow />
+            <HowIWork />
+          </div>
           <About />
           <ContactCta />
         </main>

@@ -19,7 +19,7 @@ const audiences = [
 
 export function ContactCta() {
   return (
-    <RevealSection id="contact" className="scroll-mt-16 bg-burgundy text-cream">
+    <RevealSection id="cta" className="scroll-mt-16 bg-burgundy text-cream">
       <Container className="py-20 md:py-28">
         <div className="mx-auto max-w-2xl text-center">
           <h2 data-reveal className="font-serif text-3xl font-light leading-tight tracking-[-0.015em] md:text-[2.75rem]">

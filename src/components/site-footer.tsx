@@ -4,10 +4,9 @@ import { Container, Eyebrow } from "./ui";
 import { RevealSection } from "./reveal-section";
 
 const explore = [
-  { label: "Selected Work", href: "#work" },
+  { label: "Selected Work", href: "#selected-works" },
   { label: "About", href: "#about" },
-  { label: "Services & Process", href: "#services" },
-  { label: "Notes", href: "#notes" },
+  { label: "Services & Process", href: "#services-process" },
 ];
 
 const connect = [

@@ -1,7 +1,8 @@
 import { Menu, X } from "lucide-react";
-import { links, navItems } from "@/content/site";
+import { links } from "@/content/site";
 import { AskDohertyTrigger } from "./ask-doherty/ask-doherty";
 import { Mustache } from "./icons/mustache";
+import { NavLinks } from "./nav-links";
 import { ButtonLink, Container } from "./ui";
 
 export function SiteHeader() {
@@ -14,17 +15,7 @@ export function SiteHeader() {
 
         <nav aria-label="Primary" className="hidden md:block">
           <ul className="flex items-center gap-8 text-sm">
-            {navItems.map((item, i) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  aria-current={i === 0 ? "page" : undefined}
-                  className="text-muted transition-colors hover:text-ink aria-[current=page]:font-medium aria-[current=page]:text-burgundy"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            <NavLinks variant="desktop" />
           </ul>
         </nav>
 
@@ -46,13 +37,7 @@ export function SiteHeader() {
             </summary>
             <div className="absolute right-0 top-12 w-60 border border-line bg-paper p-5">
               <ul className="flex flex-col gap-4 text-sm">
-                {navItems.map((item) => (
-                  <li key={item.href}>
-                    <a href={item.href} className="text-ink">
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
+                <NavLinks variant="mobile" />
                 <li>
                   <AskDohertyTrigger className="inline-flex cursor-pointer items-center gap-1.5 text-ink">
                     <Mustache aria-hidden className="size-[1.125rem] text-burgundy" strokeWidth={1.5} />

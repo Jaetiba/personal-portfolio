@@ -13,16 +13,68 @@ export const GREETING: ChatMessage = {
     "Hi, I'm Doherty, Nifemi's assistant. Ask me about Nifemi's work, process, or how to book a call.",
 };
 
-const CANNED_REPLIES = [
-  "Good question! I'm still being wired up, so I can't answer properly yet. In the meantime, the Selected Works section is the best place to see how Nifemi approaches problems.",
-  "I'm running in preview mode right now. If you'd like to talk it through directly, the \"Book a call\" button is the fastest route to Nifemi.",
-  "Thanks for asking. Real answers are coming soon. For now, Nifemi's resume and the About section cover background and experience.",
-];
+/** Page sections Doherty may scroll to, via a `[[scroll:<id>]]` marker in its reply. */
+export const SCROLL_TARGETS = ["selected-works", "services-process", "about", "cta"] as const;
+export type ScrollTarget = (typeof SCROLL_TARGETS)[number];
 
-// TODO: replace with a real call (e.g. POST /api/ask-doherty) once a provider is chosen.
-export async function getDohertyReply(history: ChatMessage[]): Promise<string> {
-  const delay = 700 + Math.random() * 600;
-  await new Promise((resolve) => setTimeout(resolve, delay));
-  const userTurns = history.filter((m) => m.role === "user").length;
-  return CANNED_REPLIES[(userTurns - 1) % CANNED_REPLIES.length];
+const MARKER = /\s*\[\[scroll:([a-z-]+)\]\]\s*/g;
+
+/**
+ * Splits a (possibly partial) streamed reply into visible text and the first
+ * valid scroll target. Markers are always stripped, and an unfinished marker
+ * at the end of a partial stream (e.g. "[[scro") is held back so it never flashes.
+ */
+export function parseReply(raw: string): { text: string; scrollTo?: ScrollTarget } {
+  let scrollTo: ScrollTarget | undefined;
+  let text = raw.replace(MARKER, (_, id: string) => {
+    if (!scrollTo && (SCROLL_TARGETS as readonly string[]).includes(id)) scrollTo = id as ScrollTarget;
+    return " ";
+  });
+  const open = text.lastIndexOf("[[");
+  if (open !== -1 && !text.includes("]]", open)) text = text.slice(0, open);
+  else if (text.endsWith("[")) text = text.slice(0, -1);
+  return { text: text.trimEnd(), scrollTo };
+}
+
+/** An error whose message is safe to show in the chat. */
+export class DohertyError extends Error {
+  constructor(message = "Doherty couldn't respond just now. Please try again.") {
+    super(message);
+    this.name = "DohertyError";
+  }
+}
+
+/**
+ * Sends the conversation to /api/doherty and calls `onText` with each chunk
+ * of the reply as it streams in. Throws DohertyError (user-facing message) on
+ * API errors; network failures surface as regular errors.
+ */
+export async function streamDohertyReply(
+  history: ChatMessage[],
+  onText: (chunk: string) => void,
+  signal?: AbortSignal,
+): Promise<void> {
+  const response = await fetch("/api/doherty", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      // The canned greeting is UI-only; the model doesn't need it.
+      messages: history
+        .filter((m) => m.id !== GREETING.id)
+        .map(({ role, content }) => ({ role, content })),
+    }),
+    signal,
+  });
+
+  if (!response.ok || !response.body) {
+    const data = await response.json().catch(() => null);
+    throw new DohertyError(data?.error);
+  }
+
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    if (value) onText(value);
+  }
 }

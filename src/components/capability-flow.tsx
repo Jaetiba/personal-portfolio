@@ -11,7 +11,7 @@ const capabilities: { label: string; icon: LucideIcon }[] = [
 
 export function CapabilityFlow() {
   return (
-    <RevealSection id="services" className="scroll-mt-16 bg-cream">
+    <RevealSection className="bg-cream">
       <Container className="pb-20 pt-4 md:pb-28">
         <h2 data-reveal className="font-serif text-4xl font-light tracking-[-0.015em] text-burgundy md:text-5xl">
           More than one <em>lens</em> on the product.

@@ -50,7 +50,7 @@ export function SelectedWorks() {
   const right = projects.filter((_, i) => i % 2 === 1);
 
   return (
-    <RevealSection id="work" className="scroll-mt-16 bg-cream">
+    <RevealSection id="selected-works" className="scroll-mt-16 bg-cream">
       <Container className="py-20 md:py-28">
         <h2 data-reveal className="font-serif text-4xl font-light tracking-[-0.015em] text-burgundy md:text-5xl">
           Selected Works
