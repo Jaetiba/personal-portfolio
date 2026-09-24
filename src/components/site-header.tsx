@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { links } from "@/content/site";
 import { AskDohertyTrigger } from "./ask-doherty/ask-doherty";
@@ -9,9 +10,9 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur">
       <Container className="flex h-16 items-center justify-between gap-6">
-        <a href="#top" className="font-serif text-lg tracking-tight text-ink">
+        <Link href="/#top" className="font-serif text-lg tracking-tight text-ink">
           Nifemi Adetiba
-        </a>
+        </Link>
 
         <nav aria-label="Primary" className="hidden md:block">
           <ul className="flex items-center gap-8 text-sm">

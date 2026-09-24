@@ -1,16 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { navItems } from "@/content/site";
 
 // A section counts as "in view" when it crosses this line (fraction of viewport height).
 const ACTIVE_LINE = 0.35;
 
-/** Id of the nav section under the active line, or null (e.g. over the hero). */
-function useActiveSection(ids: string[]) {
+const sectionId = (href: string) => href.split("#")[1] ?? "";
+const sectionIds = navItems.map((item) => sectionId(item.href));
+
+/** Id of the home section under the active line, or null (e.g. over the hero). */
+function useActiveSection(ids: string[], enabled: boolean) {
   const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!enabled) return;
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -33,30 +39,40 @@ function useActiveSection(ids: string[]) {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, [ids]);
+  }, [ids, enabled]);
 
-  return active;
+  return enabled ? active : null;
 }
 
-const sectionIds = navItems.map((item) => item.href.slice(1));
-
-/** Nav items, highlighted only while their section is actually in view. */
+/**
+ * Nav items. On the homepage an item is highlighted only while its section is
+ * in view; on a case study (/work/…) "Work" is highlighted as the current page.
+ */
 export function NavLinks({ variant }: { variant: "desktop" | "mobile" }) {
-  const active = useActiveSection(sectionIds);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const activeSection = useActiveSection(sectionIds, isHome);
 
-  return navItems.map((item) => (
-    <li key={item.href}>
-      <a
-        href={item.href}
-        aria-current={active === item.href.slice(1) ? "location" : undefined}
-        className={
-          variant === "desktop"
-            ? "text-muted transition-colors hover:text-ink aria-[current=location]:font-medium aria-[current=location]:text-burgundy"
-            : "text-ink aria-[current=location]:font-medium aria-[current=location]:text-burgundy"
-        }
-      >
-        {item.label}
-      </a>
-    </li>
-  ));
+  return navItems.map((item) => {
+    const id = sectionId(item.href);
+    const current = isHome
+      ? activeSection === id && "location"
+      : pathname.startsWith("/work") && id === "selected-works" && "page";
+
+    return (
+      <li key={item.href}>
+        <Link
+          href={item.href}
+          aria-current={current || undefined}
+          className={
+            variant === "desktop"
+              ? "text-muted transition-colors hover:text-ink aria-[current]:font-medium aria-[current]:text-burgundy"
+              : "text-ink aria-[current]:font-medium aria-[current]:text-burgundy"
+          }
+        >
+          {item.label}
+        </Link>
+      </li>
+    );
+  });
 }

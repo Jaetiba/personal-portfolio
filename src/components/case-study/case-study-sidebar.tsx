@@ -1,0 +1,114 @@
+"use client";
+
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
+
+export type CaseStudySection = { id: string; label: string };
+
+// Sections are contiguous blocks; the one crossing this line (a 1px band at
+// ~1/3 of the viewport) is active. Because blocks touch, at most one
+// intersects at a time, and observers report the new state even after a jump.
+// Regions outside the listed sections (e.g. the hero) can stand in for one by
+// carrying data-spy-for="<section id>", so every scroll position maps to a link.
+const SPY_LINE = "-33% 0px -66.9% 0px";
+
+/**
+ * After a link click we hold the clicked item: first while the smooth scroll
+ * runs (so the highlight doesn't flicker through every section it passes),
+ * then until the visitor scrolls again (a short section may not reach the
+ * spy line even when scrolled to the top).
+ */
+type Hold = { id: string; phase: "scrolling" | "holding" } | null;
+
+export function CaseStudySidebar({ sections, backHref }: { sections: CaseStudySection[]; backHref: string }) {
+  const [active, setActive] = useState(sections[0]?.id);
+  const hold = useRef<Hold>(null);
+  const onLine = useRef<string | null>(null); // section currently crossing the spy line
+
+  useEffect(() => {
+    // One observer per section (watching the section plus any stand-in regions).
+    const observers = sections.map(({ id }) => {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          onLine.current = id;
+          if (!hold.current) setActive(id);
+        },
+        { rootMargin: SPY_LINE, threshold: 0 },
+      );
+      const targets = [document.getElementById(id), ...document.querySelectorAll(`[data-spy-for="${id}"]`)];
+      targets.forEach((el) => el && observer.observe(el));
+      return observer;
+    });
+
+    const release = () => {
+      if (!hold.current) return;
+      hold.current = null;
+      if (onLine.current) setActive(onLine.current);
+    };
+    const onScrollEnd = () => {
+      if (hold.current?.phase === "scrolling") hold.current.phase = "holding";
+    };
+    const onScroll = () => {
+      // Scrolling after the programmatic scroll finished is the visitor's own.
+      if (hold.current?.phase === "holding") release();
+    };
+
+    window.addEventListener("scrollend", onScrollEnd);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("wheel", release, { passive: true });
+    window.addEventListener("touchstart", release, { passive: true });
+    window.addEventListener("keydown", release);
+    return () => {
+      observers.forEach((o) => o.disconnect());
+      window.removeEventListener("scrollend", onScrollEnd);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", release);
+      window.removeEventListener("touchstart", release);
+      window.removeEventListener("keydown", release);
+    };
+  }, [sections]);
+
+  function handleClick(event: MouseEvent<HTMLAnchorElement>, id: string) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    event.preventDefault();
+    hold.current = { id, phase: "scrolling" };
+    setActive(id);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // The section's scroll-margin-top provides the offset below the sticky header.
+    target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    history.replaceState(null, "", `#${id}`);
+    // Fallback for browsers without `scrollend`.
+    window.setTimeout(() => {
+      if (hold.current?.id === id && hold.current.phase === "scrolling") hold.current.phase = "holding";
+    }, 1200);
+  }
+
+  return (
+    <nav aria-label="Case study sections" className="text-[0.9375rem]">
+      <Link
+        href={backHref}
+        className="inline-flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-[0.08em] text-muted transition-colors hover:text-ink"
+      >
+        <ArrowLeft aria-hidden className="size-4" strokeWidth={1.5} />
+        Back
+      </Link>
+      <ul className="mt-12 flex flex-col gap-5">
+        {sections.map(({ id, label }) => (
+          <li key={id}>
+            <a
+              href={`#${id}`}
+              onClick={(e) => handleClick(e, id)}
+              aria-current={active === id ? "location" : undefined}
+              className="text-muted transition-colors hover:text-ink aria-[current=location]:font-medium aria-[current=location]:text-burgundy"
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}

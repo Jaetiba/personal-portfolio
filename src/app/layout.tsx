@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
+import { AskDohertyProvider } from "@/components/ask-doherty/ask-doherty";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -41,7 +42,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <style>{"[data-reveal]{visibility:visible!important}"}</style>
         </noscript>
       </head>
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        <AskDohertyProvider>{children}</AskDohertyProvider>
+      </body>
     </html>
   );
 }

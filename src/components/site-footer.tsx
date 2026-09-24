@@ -1,12 +1,13 @@
+import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { links } from "@/content/site";
 import { Container, Eyebrow } from "./ui";
 import { RevealSection } from "./reveal-section";
 
 const explore = [
-  { label: "Selected Work", href: "#selected-works" },
-  { label: "About", href: "#about" },
-  { label: "Services & Process", href: "#services-process" },
+  { label: "Selected Work", href: "/#selected-works" },
+  { label: "About", href: "/#about" },
+  { label: "Services & Process", href: "/#services-process" },
 ];
 
 const connect = [
@@ -23,9 +24,15 @@ function LinkColumn({ title, items }: { title: string; items: typeof explore }) 
       <ul className="mt-4 space-y-2.5 text-sm">
         {items.map((item) => (
           <li key={item.label}>
-            <a href={item.href} className="text-cream/85 transition-colors hover:text-cream">
-              {item.label}
-            </a>
+            {item.href.startsWith("/#") ? (
+              <Link href={item.href} className="text-cream/85 transition-colors hover:text-cream">
+                {item.label}
+              </Link>
+            ) : (
+              <a href={item.href} className="text-cream/85 transition-colors hover:text-cream">
+                {item.label}
+              </a>
+            )}
           </li>
         ))}
       </ul>

@@ -8,9 +8,9 @@ export const links = {
 };
 
 export const navItems = [
-  { label: "Work", href: "#selected-works" },
-  { label: "Services & Process", href: "#services-process" },
-  { label: "About", href: "#about" },
+  { label: "Work", href: "/#selected-works" },
+  { label: "Services & Process", href: "/#services-process" },
+  { label: "About", href: "/#about" },
 ];
 
 export type Project = {
@@ -32,7 +32,7 @@ export const projects: Project[] = [
     name: "Zenvyra",
     tag: "Proptech · Trust & Verification",
     teaser: "How do you get strangers to trust an agent they've never met?",
-    href: "#",
+    href: "/work/zenvyra",
     tone: "bg-[#ece8df]",
     aspect: "aspect-[7/5]",
   },

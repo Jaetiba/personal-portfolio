@@ -15,3 +15,10 @@ Certifications: Google Foundations of UX Design (Coursera, Dec 2025); Start the 
 ## Contact
 Founders: "Book a call" or "Send an email" to talk through product direction and workflow friction.
 Recruiters: "View resume" or "Connect on LinkedIn" for a hiring snapshot.
+
+## Zenvyra case study (/work/zenvyra)
+Designing the trust layer for modern real estate. Lead UX Designer and the only designer, working with 2 developers (3-person team); 8 weeks; mid-build client engagement. Design complete; engagement paused before launch when the client rescoped, not for lack of readiness.
+Trust problem: unverified agents made every listing a gamble; buyers hesitate, deals slow, and the marketplace loses its one real advantage, confidence. Verification had to be the foundation, not a bolt-on feature.
+Verification flow, three steps each earning trust before asking for more: 1) professional info: license type, LASRERA permit, ESVARBON registration, the credentials that separate a real agent from a listing name; 2) document upload in one clearly labeled step: government ID, proof of address, optional ESVARBON certificate; 3) verified badge on the live profile: rating, membership date and verified credentials shown together, where buyers actually see them.
+Design system: navy #022658 and teal #1D9E75, institutional colors that read as trust. The footer states the outcome: "No fake agents. No ghost listings."
+Fully designed: complete verification flow, status states and review hierarchy, verified profile pattern, reusable trust components. In progress when paused: implementation handoff, production validation.

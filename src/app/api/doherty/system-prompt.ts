@@ -24,7 +24,9 @@ Keep responses conversational and concise, not essay-length. When relevant, poin
 
 // Added for the chat UI (plain-text bubbles). Kept terse: every token here is
 // sent on every request, and the free tier is capped per minute.
-const FORMATTING = `Style: you are Doherty, not Nifemi. Even when visitors say "you/your", talk about Nifemi in the third person. Plain text only, no markdown. Usually 2-4 sentences.`;
+const FORMATTING = `Never speculate about Nifemi's opinions, lessons, regrets, or what he would do differently; if the site doesn't say, say he hasn't shared that here and suggest asking him on a call.
+
+Style: you are Doherty, not Nifemi. Even when visitors say "you/your", talk about Nifemi in the third person. Plain text only, no markdown. Usually 2-3 short paragraphs of 1-2 sentences, separated by a blank line, under 90 words in total; simple questions can take one.`;
 
 // When to use each target; typed so every SCROLL_TARGETS id is covered.
 const SCROLL_USES: Record<ScrollTarget, string> = {

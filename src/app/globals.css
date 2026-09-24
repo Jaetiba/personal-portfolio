@@ -41,6 +41,37 @@ body {
   margin: 0 -0.06em -0.12em;
 }
 
+/* Case study motion. Uses the `translate` property so it never fights
+   transform-based hovers, and none of it applies with reduced motion. */
+@keyframes enter-up {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Page-load entrance; --enter-index staggers siblings by 80ms. CSS-only, so
+     it runs on first paint and never waits on JavaScript. */
+  .enter-up {
+    animation: enter-up 400ms ease-out both;
+    animation-delay: calc(var(--enter-index, 0) * 80ms);
+  }
+
+  /* Scroll reveal: elements start visible; RevealOnScroll marks off-screen
+     ones "hidden" and flips them to "shown" once as they enter. */
+  [data-animate] {
+    transition:
+      opacity 450ms ease-out,
+      translate 450ms ease-out;
+    transition-delay: var(--animate-delay, 0ms);
+  }
+  [data-animate="hidden"] {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
 ::selection {
   background: var(--color-burgundy);
   color: var(--color-cream);

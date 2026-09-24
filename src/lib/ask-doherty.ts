@@ -6,13 +6,6 @@ export type ChatMessage = {
   content: string;
 };
 
-export const GREETING: ChatMessage = {
-  id: "greeting",
-  role: "assistant",
-  content:
-    "Hi, I'm Doherty, Nifemi's assistant. Ask me about Nifemi's work, process, or how to book a call.",
-};
-
 /** Page sections Doherty may scroll to, via a `[[scroll:<id>]]` marker in its reply. */
 export const SCROLL_TARGETS = ["selected-works", "services-process", "about", "cta"] as const;
 export type ScrollTarget = (typeof SCROLL_TARGETS)[number];
@@ -58,10 +51,7 @@ export async function streamDohertyReply(
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      // The canned greeting is UI-only; the model doesn't need it.
-      messages: history
-        .filter((m) => m.id !== GREETING.id)
-        .map(({ role, content }) => ({ role, content })),
+      messages: history.map(({ role, content }) => ({ role, content })),
     }),
     signal,
   });

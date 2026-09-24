@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { projects, type Project } from "@/content/site";
 import { ArrowLink, Container, Eyebrow } from "./ui";
 import { RevealSection } from "./reveal-section";
@@ -6,7 +7,7 @@ import { RevealSection } from "./reveal-section";
 function ProjectCard({ project }: { project: Project }) {
   return (
     <article>
-      <a
+      <Link
         href={project.href}
         aria-label={`View ${project.name}`}
         className={`relative block overflow-hidden ${project.aspect} ${project.tone}`}
@@ -24,7 +25,7 @@ function ProjectCard({ project }: { project: Project }) {
             [{project.name} image]
           </span>
         )}
-      </a>
+      </Link>
 
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
         <Eyebrow className="shrink-0 text-muted">{project.tag}</Eyebrow>
