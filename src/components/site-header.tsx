@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { links } from "@/content/site";
+import { links, newTab } from "@/content/site";
 import { AskDohertyTrigger } from "./ask-doherty/ask-doherty";
 import { Mustache } from "./icons/mustache";
 import { NavLinks } from "./nav-links";
@@ -26,7 +26,9 @@ export function SiteHeader() {
             Ask Doherty
           </AskDohertyTrigger>
           <div className="hidden sm:block">
-            <ButtonLink href={links.bookCall}>Book a call</ButtonLink>
+            <ButtonLink href={links.bookCall} {...newTab}>
+              Book a call
+            </ButtonLink>
           </div>
 
           {/* Mobile menu — uses <details> so it works without client JS. */}
@@ -46,7 +48,7 @@ export function SiteHeader() {
                   </AskDohertyTrigger>
                 </li>
               </ul>
-              <ButtonLink href={links.bookCall} className="mt-5 w-full">
+              <ButtonLink href={links.bookCall} {...newTab} className="mt-5 w-full">
                 Book a call
               </ButtonLink>
             </div>

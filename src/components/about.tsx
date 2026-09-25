@@ -1,5 +1,5 @@
 import { Image as ImageIcon } from "lucide-react";
-import { links } from "@/content/site";
+import { links, newTab } from "@/content/site";
 import { ArrowLink, ButtonLink, Container, Eyebrow } from "./ui";
 import { RevealSection } from "./reveal-section";
 
@@ -43,8 +43,10 @@ export function About() {
           </ul>
 
           <div className="mt-8 flex flex-wrap items-center gap-6">
-            <ButtonLink href={links.bookCall}>Book a call</ButtonLink>
-            <ArrowLink href={links.resume} className="text-ink">
+            <ButtonLink href={links.bookCall} {...newTab}>
+              Book a call
+            </ButtonLink>
+            <ArrowLink href={links.resume} {...newTab} className="text-ink">
               View resume
             </ArrowLink>
           </div>

@@ -1,11 +1,14 @@
-// TODO: replace placeholder links with real destinations.
 export const links = {
-  bookCall: "#cta",
-  email: "mailto:hello@example.com",
-  linkedin: "https://www.linkedin.com/",
+  bookCall: "https://calendly.com/nadetiba/30min",
+  // TODO: switch to the custom-domain address once it's set up.
+  email: "mailto:nadetiba@gmail.com",
+  linkedin: "https://linkedin.com/in/nifemi-adetiba-b17476321",
   github: "https://github.com/Jaetiba",
-  resume: "/resume.pdf",
+  resume: "/Nifemi_Adetiba_Resume.pdf",
 };
+
+/** For links that open in a new tab: Calendly, LinkedIn, and the resume PDF (viewed in-browser, not downloaded). */
+export const newTab = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 export const navItems = [
   { label: "Work", href: "/#selected-works" },

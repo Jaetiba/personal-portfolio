@@ -1,23 +1,25 @@
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
-import { links } from "@/content/site";
+import { links, newTab } from "@/content/site";
 import { Container, Eyebrow } from "./ui";
 import { RevealSection } from "./reveal-section";
 
-const explore = [
+type FooterLink = { label: string; href: string; newTab?: boolean };
+
+const explore: FooterLink[] = [
   { label: "Selected Work", href: "/#selected-works" },
   { label: "About", href: "/#about" },
   { label: "Services & Process", href: "/#services-process" },
 ];
 
-const connect = [
+const connect: FooterLink[] = [
   { label: "Email", href: links.email },
-  { label: "LinkedIn", href: links.linkedin },
+  { label: "LinkedIn", href: links.linkedin, newTab: true },
   { label: "GitHub", href: links.github },
-  { label: "Resume (PDF)", href: links.resume },
+  { label: "Resume (PDF)", href: links.resume, newTab: true },
 ];
 
-function LinkColumn({ title, items }: { title: string; items: typeof explore }) {
+function LinkColumn({ title, items }: { title: string; items: FooterLink[] }) {
   return (
     <div>
       <Eyebrow className="text-cream/50">{title}</Eyebrow>
@@ -29,7 +31,7 @@ function LinkColumn({ title, items }: { title: string; items: typeof explore }) 
                 {item.label}
               </Link>
             ) : (
-              <a href={item.href} className="text-cream/85 transition-colors hover:text-cream">
+              <a href={item.href} {...(item.newTab && newTab)} className="text-cream/85 transition-colors hover:text-cream">
                 {item.label}
               </a>
             )}
