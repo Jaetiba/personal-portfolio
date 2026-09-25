@@ -1,4 +1,5 @@
 import { links, newTab } from "@/content/site";
+import { EmailLink } from "./email-link";
 import { ArrowLink, ButtonLink, Container } from "./ui";
 import { RevealSection } from "./reveal-section";
 
@@ -40,9 +41,15 @@ export function ContactCta() {
                 <ButtonLink href={a.primary.href} {...(a.primary.newTab && newTab)}>
                   {a.primary.label}
                 </ButtonLink>
-                <ArrowLink href={a.secondary.href} {...(a.secondary.newTab && newTab)} className="text-ink">
-                  {a.secondary.label}
-                </ArrowLink>
+                {a.secondary.href === links.email ? (
+                  <EmailLink arrow className="text-ink">
+                    {a.secondary.label}
+                  </EmailLink>
+                ) : (
+                  <ArrowLink href={a.secondary.href} {...(a.secondary.newTab && newTab)} className="text-ink">
+                    {a.secondary.label}
+                  </ArrowLink>
+                )}
               </div>
             </div>
           ))}

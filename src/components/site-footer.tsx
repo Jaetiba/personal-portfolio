@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { links, newTab } from "@/content/site";
+import { EmailLink } from "./email-link";
 import { Container, Eyebrow } from "./ui";
 import { RevealSection } from "./reveal-section";
 
@@ -26,7 +27,11 @@ function LinkColumn({ title, items }: { title: string; items: FooterLink[] }) {
       <ul className="mt-4 space-y-2.5 text-sm">
         {items.map((item) => (
           <li key={item.label}>
-            {item.href.startsWith("/#") ? (
+            {item.href === links.email ? (
+              <EmailLink tone="dark" className="text-cream/85 transition-colors hover:text-cream">
+                {item.label}
+              </EmailLink>
+            ) : item.href.startsWith("/#") ? (
               <Link href={item.href} className="text-cream/85 transition-colors hover:text-cream">
                 {item.label}
               </Link>

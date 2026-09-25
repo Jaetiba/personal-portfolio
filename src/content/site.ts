@@ -1,7 +1,9 @@
+// TODO: switch to the custom-domain address once it's set up.
+export const emailAddress = "nadetiba@gmail.com";
+
 export const links = {
   bookCall: "https://calendly.com/nadetiba/30min",
-  // TODO: switch to the custom-domain address once it's set up.
-  email: "mailto:nadetiba@gmail.com",
+  email: `mailto:${emailAddress}`,
   linkedin: "https://linkedin.com/in/nifemi-adetiba-b17476321",
   github: "https://github.com/Jaetiba",
   resume: "/Nifemi_Adetiba_Resume.pdf",
