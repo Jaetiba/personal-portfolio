@@ -1,7 +1,9 @@
-import { Image as ImageIcon } from "lucide-react";
+import Image from "next/image";
 import { links, newTab } from "@/content/site";
 import { ArrowLink, ButtonLink, Container, Eyebrow } from "./ui";
 import { RevealSection } from "./reveal-section";
+
+import headshot from "@/assets/work/headshot.jpeg";
 
 const education = [
   "Computer Science, Covenant University",
@@ -14,16 +16,14 @@ export function About() {
   return (
     <RevealSection id="about" className="scroll-mt-16 bg-cream">
       <Container className="grid gap-10 py-20 md:grid-cols-[minmax(0,14rem)_1fr] md:gap-12 md:py-24 lg:grid-cols-[minmax(0,16rem)_1fr] lg:gap-16">
-        {/* TODO: swap for next/image portrait (keep alt="Portrait of Nifemi Adetiba"). */}
-        <div
-          role="img"
-          aria-label="Portrait of Nifemi Adetiba"
-          className="flex aspect-square w-full max-w-64 flex-col items-center justify-center gap-3 border border-dashed border-muted/50 bg-paper"
-        >
-          <ImageIcon aria-hidden className="size-5 text-muted" strokeWidth={1.25} />
-          <span className="font-mono text-[11px] text-muted">
-            [Nifemi Portrait Placeholder]
-          </span>
+        <div className="relative aspect-square w-full max-w-64 overflow-hidden">
+          <Image
+            src={headshot}
+            alt="Portrait of Nifemi Adetiba"
+            fill
+            sizes="(min-width: 768px) 16rem, 100vw"
+            className="object-cover"
+          />
         </div>
 
         <div>

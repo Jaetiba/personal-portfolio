@@ -84,13 +84,23 @@ export function useSectionReveal(scope: RefObject<HTMLElement | null>) {
         const trail = gsap.utils.toArray<HTMLElement>("[data-reveal-trail]", section).filter(own);
 
         const { tl, split } = createWordReveal(elements, { appendToFirst: trail });
-        ScrollTrigger.create({
+        // onToggle (not onEnter) so a landing that's already past the trigger line —
+        // a #hash link, a fast fling, End/Page Down — still reveals: it reports the
+        // current state immediately on creation, not just on a later crossing.
+        const trigger = ScrollTrigger.create({
           trigger: section,
           start: REVEAL_START,
-          once: true,
-          onEnter: () => tl.play(),
+          onToggle: (self) => {
+            if (self.isActive) {
+              tl.play();
+              self.kill();
+            }
+          },
         });
-        return () => split.revert();
+        return () => {
+          trigger.kill();
+          split.revert();
+        };
       });
     },
     { scope },

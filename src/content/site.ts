@@ -1,3 +1,12 @@
+import type { StaticImageData } from "next/image";
+
+import zenvyraPreview from "@/assets/work/Hero-Zenyra.png";
+import carbonPreview from "@/assets/work/carbon-ux.png";
+import hslPreview from "@/assets/work/HSL-Hero-Light.png";
+import retourPreview from "@/assets/work/Retour-Preview.png";
+import taxnovaPreview from "@/assets/work/taxnova-hero (1).png";
+import auraPreview from "@/assets/work/aura-hero.png";
+
 // TODO: switch to the custom-domain address once it's set up.
 export const emailAddress = "nadetiba@gmail.com";
 
@@ -30,7 +39,7 @@ export type Project = {
   toneText: string;
   /** Tailwind aspect-ratio class; varies to create the staggered grid. */
   aspect: string;
-  image?: string;
+  image?: StaticImageData;
 };
 
 export const projects: Project[] = [
@@ -43,6 +52,7 @@ export const projects: Project[] = [
     tone: "bg-[#ece8df]",
     toneText: "text-ink",
     aspect: "aspect-[7/5]",
+    image: zenvyraPreview,
   },
   {
     slug: "carbon-teardown",
@@ -53,6 +63,7 @@ export const projects: Project[] = [
     tone: "bg-[#4b2bd6]",
     toneText: "text-white",
     aspect: "aspect-[9/5]",
+    image: carbonPreview,
   },
   {
     slug: "hsl-hub",
@@ -63,6 +74,7 @@ export const projects: Project[] = [
     tone: "bg-[#2a2a2a]",
     toneText: "text-white",
     aspect: "aspect-[9/5]",
+    image: hslPreview,
   },
   {
     slug: "retour",
@@ -73,5 +85,28 @@ export const projects: Project[] = [
     tone: "bg-[#1f5f46]",
     toneText: "text-white",
     aspect: "aspect-[7/5]",
+    image: retourPreview,
+  },
+  {
+    slug: "taxnova",
+    name: "Taxnova",
+    tag: "Tax-tech · UX Audit",
+    teaser: "A cold outreach audit turned into a redesign proposal for a US R&D tax-credit platform.",
+    href: "#",
+    tone: "bg-[#f5f4f1]",
+    toneText: "text-ink",
+    aspect: "aspect-[9/5]",
+    image: taxnovaPreview,
+  },
+  {
+    slug: "auratradebot",
+    name: "AuraTradeBot",
+    tag: "Fintech · Trading Platform",
+    teaser: "Designing a trading bot platform Nigerian traders can actually trust.",
+    href: "#",
+    tone: "bg-[#111827]",
+    toneText: "text-white",
+    aspect: "aspect-[7/5]",
+    image: auraPreview,
   },
 ];

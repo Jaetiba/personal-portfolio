@@ -4,11 +4,20 @@ import { projects, type Project } from "@/content/site";
 import { ArrowLink, Container, Eyebrow } from "./ui";
 import { RevealSection } from "./reveal-section";
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, priority = false }: { project: Project; priority?: boolean }) {
   // Projects without a page yet (href "#") render as plain text, not dead links.
   const live = project.href.startsWith("/");
   const tileClass = `relative block overflow-hidden ${project.aspect} ${project.tone}`;
-  const placeholder = (
+  const tile = project.image ? (
+    <Image
+      src={project.image}
+      alt=""
+      fill
+      sizes="(min-width: 768px) 50vw, 100vw"
+      className="object-cover"
+      priority={priority}
+    />
+  ) : (
     <span className={`absolute inset-0 flex items-center justify-center font-mono text-[11px] uppercase tracking-[0.14em] ${project.toneText}`}>
       [{project.name} image]
     </span>
@@ -20,21 +29,11 @@ function ProjectCard({ project }: { project: Project }) {
           order and the accessibility tree; mouse users can still click the tile. */}
       {live ? (
         <Link href={project.href} aria-hidden tabIndex={-1} className={tileClass}>
-          {project.image ? (
-            <Image
-              src={project.image}
-              alt=""
-              fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover"
-            />
-          ) : (
-            placeholder
-          )}
+          {tile}
         </Link>
       ) : (
         <div aria-hidden className={tileClass}>
-          {placeholder}
+          {tile}
         </div>
       )}
 
@@ -77,16 +76,16 @@ export function SelectedWorks() {
 
         {/* Mobile: single column in source order. */}
         <div className="mt-12 flex flex-col gap-14 md:hidden">
-          {projects.map((p) => (
-            <ProjectCard key={p.slug} project={p} />
+          {projects.map((p, i) => (
+            <ProjectCard key={p.slug} project={p} priority={i === 0} />
           ))}
         </div>
 
         <div className="mt-14 hidden grid-cols-2 gap-x-8 md:grid lg:gap-x-12">
           {[left, right].map((column, i) => (
             <div key={i} className="flex flex-col gap-16">
-              {column.map((p) => (
-                <ProjectCard key={p.slug} project={p} />
+              {column.map((p, j) => (
+                <ProjectCard key={p.slug} project={p} priority={i === 0 && j === 0} />
               ))}
             </div>
           ))}
