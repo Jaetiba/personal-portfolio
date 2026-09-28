@@ -49,7 +49,7 @@ export const projects: Project[] = [
     name: "Carbon Teardown",
     tag: "Fintech · UX Teardown",
     teaser: "A 4.4-star rating was hiding a 2.5-star problem.",
-    href: "#",
+    href: "/work/carbon-teardown",
     tone: "bg-[#4b2bd6]",
     toneText: "text-white",
     aspect: "aspect-[9/5]",
