@@ -104,7 +104,7 @@ export function CaseStudySidebar({ sections, backHref }: { sections: CaseStudySe
               href={`#${id}`}
               onClick={(e) => handleClick(e, id)}
               aria-current={active === id ? "location" : undefined}
-              className="inline-block text-muted pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center transition-colors hover:text-ink aria-[current=location]:font-medium aria-[current=location]:text-burgundy"
+              className="inline-block font-normal text-mutedpointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center transition-colors hover:text-ink aria-[current=location]:font-semibold aria-[current=location]:text-burgundy"
             >
               {label}
             </a>

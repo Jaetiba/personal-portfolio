@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, CircleCheckBig, Handshake, MessageSquareCheck, Pencil, RotateCcw, type LucideIcon } from "lucide-react";
 import { AskDohertyTrigger } from "@/components/ask-doherty/ask-doherty";
 import { CaseCard, CaseEyebrow, CaseSection } from "@/components/case-study/blocks";
 import { CaseStudySidebar, type CaseStudySection } from "@/components/case-study/case-study-sidebar";
@@ -15,6 +15,9 @@ import hero from "@/assets/work/zenvyra/hero.webp";
 import verificationLagos from "@/assets/work/zenvyra/verification-lagos.webp";
 import documentUpload from "@/assets/work/zenvyra/document-upload.webp";
 import verifiedProfile from "@/assets/work/zenvyra/verified-profile.png";
+import entryPoint from "@/assets/work/zenvyra/entry-point.png";
+import findVerifiedAgent from "@/assets/work/zenvyra/find-a-verified-agent.png";
+import builtForAgents from "@/assets/work/zenvyra/built-for-agents.png";
 import zenvyraFooter from "@/assets/work/zenvyra/footer.webp";
 
 export const metadata: Metadata = {
@@ -22,14 +25,19 @@ export const metadata: Metadata = {
   description: "Designing the trust layer for modern real estate.",
 };
 
+// In scroll order. "What This Demonstrates" and the closing CTA have no link of
+// their own; they count as "Shipped vs. Designed" for the scroll-spy.
 const SECTIONS: CaseStudySection[] = [
   { id: "overview", label: "Overview" },
   { id: "the-trust-problem", label: "The Trust Problem" },
   { id: "the-verification-flow", label: "The Verification Flow" },
+  { id: "entry-point", label: "Entry Point" },
+  { id: "find-a-verified-agent", label: "Find a Verified Agent" },
+  { id: "built-for-agents", label: "Built for Agents" },
+  { id: "the-trust-process", label: "The Trust Process" },
+  { id: "the-outcome", label: "The Outcome" },
   { id: "design-system", label: "Design System" },
-  { id: "conversion-focused-footer", label: "Conversion-Focused Footer" },
-  { id: "what-shipped", label: "What Shipped vs. Designed" },
-  { id: "what-this-demonstrates", label: "What This Demonstrates" },
+  { id: "what-shipped", label: "Shipped vs. Designed" },
 ];
 
 const META = [
@@ -42,10 +50,36 @@ const META = [
 const OVERVIEW = [
   { title: "The Problem", body: "Unverified agents, no way to tell a real listing from a risk." },
   { title: "The Work", body: "Verification flow, status states, and a trust pattern reusable across the platform." },
-  { title: "The Outcome", body: "Fully designed and ready to build when the engagement paused." },
+];
+
+// The five steps of Zenvyra's "How Listing Works" page, labelled as in the design reference.
+const TRUST_STEPS: { label: string; Icon: LucideIcon }[] = [
+  { label: "Create a listing", Icon: Pencil },
+  { label: "Submit for verification", Icon: MessageSquareCheck },
+  { label: "Get approved", Icon: CircleCheckBig },
+  { label: "Reach buyers & renters", Icon: Handshake },
+  { label: "Manage and update", Icon: RotateCcw },
 ];
 
 const screenFrame = "border border-burgundy";
+
+/**
+ * A full-width screen inside the burgundy frame, cropped to its first `cropTo`
+ * source rows. These exports carry their own edge stroke and slack at the bottom,
+ * which would otherwise double up against the frame.
+ */
+function CroppedScreen({ src, alt, cropTo }: { src: StaticImageData; alt: string; cropTo: number }) {
+  return (
+    <div className={`relative mt-5 w-full overflow-hidden ${screenFrame}`} style={{ aspectRatio: `${src.width} / ${cropTo}` }}>
+      <Image
+        src={src}
+        alt={alt}
+        sizes="(min-width: 1024px) 912px, 100vw"
+        className="absolute inset-x-0 top-0 h-auto w-full"
+      />
+    </div>
+  );
+}
 
 // Clips a trailing hero element so it rises into view like the headline's words.
 const revealMask = "-mb-[0.12em] overflow-clip pb-[0.12em]";
@@ -164,7 +198,7 @@ export default function ZenvyraCaseStudy() {
             <p data-reveal className="mt-6 text-[1.0625rem] text-ink">
               Lead UX designer on a 3-person team, 8 weeks, mid-build engagement.
             </p>
-            <div className="mt-8 grid gap-8 md:grid-cols-3">
+            <div className="mt-8 grid gap-8 md:grid-cols-2 md:gap-6">
               {OVERVIEW.map(({ title, body }) => (
                 <div key={title}>
                   <h3 className="font-serif text-2xl font-light text-burgundy">{title}</h3>
@@ -177,12 +211,17 @@ export default function ZenvyraCaseStudy() {
           <CaseSection
             id="the-trust-problem"
             eyebrow="The Trust Problem"
-            title="Unverified agents turn every listing into a gamble — verification had to become the foundation, not a feature."
+            title="Unverified agents turn every listing into a gamble — so the entire platform had to be built on verification."
           >
             <p data-reveal className="mt-6 text-[1.0625rem] leading-[1.7] text-ink">
               Unverified agents make every listing a gamble. Buyers hesitate, deals slow, and the marketplace
-              loses its one real advantage: confidence. Verification couldn&rsquo;t be a bolt-on. It had to be
-              the foundation everything else stood on.
+              loses its one real advantage: confidence. Verification had to sit underneath every other feature:
+              search, listings, agent profiles, so buyers could trust the platform before they trusted any
+              individual agent.
+            </p>
+            <p data-reveal className="mt-2 text-[1.0625rem] leading-[1.7] text-ink">
+              Zenvyra&rsquo;s entire value proposition rests on verification. Without it, listings compete on
+              price. With it, they compete on trust.
             </p>
           </CaseSection>
 
@@ -214,8 +253,140 @@ export default function ZenvyraCaseStudy() {
           </CaseSection>
 
           <CaseSection
-            id="design-system"
+            id="entry-point"
             divider
+            eyebrow="Entry Point"
+            title="Verification starts before you click a single listing."
+          >
+            <p data-reveal className="mt-6 text-[1.0625rem] leading-[1.7] text-ink">
+              Most platforms verify agents after a buyer has already fallen for a listing, when trust is no
+              longer optional but urgent. Zenvyra moves it earlier.
+            </p>
+            <p data-reveal className="mt-2 text-[1.0625rem] leading-[1.7] text-ink">
+              The Verified Only toggle sits inside the primary search bar itself, next to price and location
+              filters, so a buyer can filter out unverified listings before they see a single photo. Trust
+              becomes something buyers can act on at the very start of their search.
+            </p>
+            <Image
+              src={entryPoint}
+              alt="Zenvyra map search for Lekki, Lagos with the Verified Only toggle in the search bar beside the price, beds and type filters, and a grid of listing cards."
+              sizes="(min-width: 1024px) 912px, 100vw"
+              className={`mt-5 h-auto w-full ${screenFrame}`}
+            />
+          </CaseSection>
+
+          <CaseSection
+            id="find-a-verified-agent"
+            eyebrow="Find a Verified Agent"
+            title="The badge means nothing if you can’t find the agents who earned it."
+          >
+            <p data-reveal className="mt-6 text-[1.0625rem] leading-[1.7] text-ink">
+              A verification badge on one profile is a promise. A directory of verified agents, searchable by
+              location, specialty, and rating, is proof the promise holds at scale. Each card shows active
+              listings and a verified rating up front, so a buyer can judge an agent&rsquo;s track record
+              before ever opening a conversation.
+            </p>
+            <CroppedScreen
+              src={findVerifiedAgent}
+              cropTo={558}
+              alt="Zenvyra “Find a Verified Agent (23 Available)” directory with search, location, specialty and rating filters above a grid of eight agent cards showing active listings and ratings."
+            />
+          </CaseSection>
+
+          <CaseSection
+            id="built-for-agents"
+            eyebrow="Built for Agents"
+            title="Listing a property should feel as considered as browsing one."
+          >
+            <p data-reveal className="mt-6 text-[1.0625rem] leading-[1.7] text-ink">
+              A marketplace only works if both sides trust it. The agent-facing listing flow walks through
+              media, property details, and location in the same clear, unhurried steps as the buyer
+              experience, with a live preview panel so agents see exactly what a buyer will see before they
+              publish. Nothing goes live without the agent knowing what it looks like first.
+            </p>
+            <CroppedScreen
+              src={builtForAgents}
+              cropTo={791}
+              alt="Zenvyra “Add a Listing” form with media upload, property details, location and description sections beside a live preview card and a Publish Listing button."
+            />
+          </CaseSection>
+
+          <CaseSection
+            id="the-trust-process"
+            eyebrow="The Trust Process"
+            title="Five steps, so “verified” stops being a buzzword"
+          >
+            <p data-reveal className="mt-6 text-[1.0625rem] leading-[1.7] text-ink">
+              A badge earns trust only if people understand what it took to get there. The How Listing Works
+              page breaks the verification process into five visible steps, from submission to approval within
+              24 hours, with a short FAQ underneath for the questions that come right after: how long does
+              this take, is it free, can I edit a listing later. The process becomes the proof.
+            </p>
+            <ol className="mt-12 grid gap-8 md:grid-cols-5 md:gap-0">
+              {TRUST_STEPS.map(({ label, Icon }, i) => (
+                <li
+                  key={label}
+                  className="relative flex items-center gap-4 md:flex-col md:gap-3.5"
+                >
+                  <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-burgundy text-cream">
+                    <Icon aria-hidden className="size-6" strokeWidth={1.5} />
+                  </span>
+                  <span className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.08em] text-burgundy md:text-center">
+                    <span className="sr-only">Step {i + 1}: </span>
+                    {label}
+                  </span>
+                  {i < TRUST_STEPS.length - 1 && (
+                    // Hand-drawn-style connector to the next step; desktop only.
+                    <svg
+                      aria-hidden
+                      viewBox="0 0 100 20"
+                      preserveAspectRatio="none"
+                      className="pointer-events-none absolute left-[calc(50%+2.5rem)] top-[18px] hidden h-5 w-[calc(100%-5rem)] text-burgundy/60 md:block"
+                    >
+                      <path
+                        d={i % 2 === 0 ? "M0 12 C 30 -2, 60 22, 100 8" : "M0 8 C 30 22, 60 -2, 100 12"}
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1"
+                        vectorEffect="non-scaling-stroke"
+                      />
+                    </svg>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </CaseSection>
+
+          <CaseSection
+            id="the-outcome"
+            eyebrow="Conversion-Focused Footer"
+            title="The outcome stated in the product’s own words"
+          >
+            <p data-reveal className="mt-3 text-[1.0625rem] text-ink">
+              Zenvyra&rsquo;s footer puts the result of this work into one line: no fake agents, no ghost listings.
+            </p>
+            <Image
+              src={zenvyraFooter}
+              alt="Zenvyra site footer on navy: “No fake agents. No ghost listings.” above link columns and a large ZENVYRA wordmark."
+              sizes="(min-width: 1024px) 912px, 100vw"
+              className="mt-6 h-auto w-full border border-burgundy/40"
+            />
+            <div className="mt-10 border-t border-line pt-10">
+              <RevealSection as="div" className="bg-burgundy px-6 py-10 text-center text-cream sm:px-12 sm:py-12">
+                <h3 data-reveal className="font-serif text-[1.625rem] font-light">
+                  No fake agents. No ghost listings
+                </h3>
+                <p data-reveal className="mx-auto mt-4 max-w-[46rem] text-base leading-relaxed text-cream/90">
+                  That line appears on every page of the platform. It is not a tagline bolted on for marketing.
+                  It is the design brief the entire system was built to satisfy, from the search bar to the
+                  agent dashboard to the fee breakdown nobody has to ask for.
+                </p>
+              </RevealSection>
+            </div>
+          </CaseSection>
+
+          <CaseSection
+            id="design-system"
             eyebrow="Design System Snapshot"
             title="Navy and teal — institutional colors that read as trust before the copy does."
           >
@@ -241,27 +412,10 @@ export default function ZenvyraCaseStudy() {
           </CaseSection>
 
           <CaseSection
-            id="conversion-focused-footer"
-            divider
-            eyebrow="Conversion-Focused Footer"
-            title="The outcome stated in the product’s own words"
-          >
-            <p data-reveal className="mt-3 text-[1.0625rem] text-ink">
-              Zenvyra&rsquo;s footer puts the result of this work into one line: no fake agents, no ghost listings.
-            </p>
-            <Image
-              src={zenvyraFooter}
-              alt="Zenvyra site footer on navy: “No fake agents. No ghost listings.” above link columns and a large ZENVYRA wordmark."
-              sizes="(min-width: 1024px) 912px, 100vw"
-              className="mt-6 h-auto w-full border border-burgundy/40"
-            />
-          </CaseSection>
-
-          <CaseSection
             id="what-shipped"
             divider
-            eyebrow="05. What shipped vs. what's designed"
-            title="Fully designed and ready to build; paused when the client rescoped, not for lack of readiness."
+            eyebrow="What shipped vs. what's designed"
+            title="The client rescoped mid-engagement; the design system was already complete and ready for handoff."
           >
             <div className="mt-8 grid gap-6 md:grid-cols-2">
               <CaseCard title="Fully designed, ready to build">
@@ -283,29 +437,32 @@ export default function ZenvyraCaseStudy() {
 
           <CaseSection
             id="what-this-demonstrates"
+            spyFor="what-shipped"
             divider
-            eyebrow="06. What this demonstrates"
-            title="Turning an abstract trust problem into a buildable system, on my own timeline."
+            eyebrow="What this demonstrates"
+            title="From LASRERA credentials to the Verified Only toggle. A complete trust system designed in 8 weeks."
           >
             <div className="mt-8 grid gap-6 md:grid-cols-2">
               <CaseCard title="For founders">
                 <p>
-                  Owned the full trust-and-verification system solo — from a vague &lsquo;agents feel
-                  unsafe&rsquo; problem to a shippable flow, in 8 weeks.
+                  Designed the LASRERA/ESVARBON verification flow, the Verified Only search toggle, and the
+                  agent listing preview panel as a solo designer in 8 weeks — moving from an open-ended trust
+                  problem to a handoff-ready system.
                 </p>
               </CaseCard>
               <CaseCard title="For recruiters">
                 <p>
-                  Delivered production-ready design as the sole UX designer on a live client engagement — the
-                  work held up even after the client&rsquo;s priorities shifted.
+                  Sole UX designer on a live client engagement. Delivered the full verification flow,
+                  status-state hierarchy, and reusable trust components. When the client rescoped priorities,
+                  the design package held — nothing needed to be reworked for the new direction.
                 </p>
               </CaseCard>
             </div>
           </CaseSection>
 
-          {/* Everything below the last section still counts as it for the scroll-spy.
+          {/* Everything below "What This Demonstrates" still counts as "Shipped vs. Designed" for the scroll-spy.
               Spacing lives inside this block so no gap is left uncovered. */}
-          <div data-spy-for="what-this-demonstrates" className="border-t border-line pt-12 pb-20">
+          <div data-spy-for="what-shipped" className="border-t border-line pt-12 pb-20">
             <RevealSection
               as="div"
               className="flex flex-col gap-6 bg-burgundy px-6 py-10 text-cream sm:flex-row sm:items-center sm:justify-between sm:px-12 sm:py-12"
@@ -327,7 +484,7 @@ export default function ZenvyraCaseStudy() {
         </main>
       </div>
 
-      <div data-spy-for="what-this-demonstrates">
+      <div data-spy-for="what-shipped">
         <ContactCta />
         <SiteFooter />
       </div>

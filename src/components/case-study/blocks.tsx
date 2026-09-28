@@ -17,16 +17,19 @@ export function CaseSection({
   eyebrow,
   title,
   divider = false,
+  spyFor,
   children,
 }: {
   id: string;
   eyebrow?: string;
   title?: ReactNode;
   divider?: boolean;
+  /** Sidebar section this one counts as for the scroll-spy when it has no link of its own. */
+  spyFor?: string;
   children?: ReactNode;
 }) {
   return (
-    <RevealSection id={id} tabIndex={-1} className={`scroll-mt-10 pt-14 pb-8 focus:outline-none ${divider ? "border-t border-line" : ""}`}>
+    <RevealSection id={id} data-spy-for={spyFor} tabIndex={-1} className={`scroll-mt-10 pt-14 pb-8 focus:outline-none ${divider ? "border-t border-line" : ""}`}>
       {eyebrow && <CaseEyebrow>{eyebrow}</CaseEyebrow>}
       {title && <CaseTitle className={eyebrow ? "mt-5" : ""}>{title}</CaseTitle>}
       {children}
