@@ -19,6 +19,11 @@ export function Eyebrow({ className = "", ...props }: ComponentProps<"p">) {
   );
 }
 
+/** Screen-reader-only warning for links that leave the current tab. */
+export function NewTabHint({ target }: { target?: string }) {
+  return target === "_blank" ? <span className="sr-only"> (opens in a new tab)</span> : null;
+}
+
 type Variant = "burgundy" | "cream";
 
 const buttonVariants: Record<Variant, string> = {
@@ -33,9 +38,12 @@ export function ButtonLink({
 }: ComponentProps<"a"> & { variant?: Variant }) {
   return (
     <a
-      className={`inline-flex items-center justify-center rounded-[3px] px-4 py-2.5 text-sm font-medium transition-colors ${buttonVariants[variant]} ${className}`}
+      className={`inline-flex items-center justify-center rounded-[3px] px-4 py-2.5 text-sm font-medium transition-colors pointer-coarse:min-h-11 ${buttonVariants[variant]} ${className}`}
       {...props}
-    />
+    >
+      {props.children}
+      <NewTabHint target={props.target} />
+    </a>
   );
 }
 
@@ -46,13 +54,14 @@ export function ArrowLink({
 }: ComponentProps<"a"> & { children: ReactNode }) {
   return (
     <a
-      className={`group inline-flex items-center gap-1 text-sm font-medium ${className}`}
+      className={`group inline-flex items-center gap-1 text-sm font-medium pointer-coarse:min-h-11 ${className}`}
       {...props}
     >
       {children}
+      <NewTabHint target={props.target} />
       <ArrowUpRight
         aria-hidden
-        className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
         strokeWidth={1.75}
       />
     </a>

@@ -14,8 +14,12 @@ export function About() {
   return (
     <RevealSection id="about" className="scroll-mt-16 bg-cream">
       <Container className="grid gap-10 py-20 md:grid-cols-[minmax(0,14rem)_1fr] md:gap-12 md:py-24 lg:grid-cols-[minmax(0,16rem)_1fr] lg:gap-16">
-        {/* TODO: swap for next/image portrait. */}
-        <div className="flex aspect-square w-full max-w-64 flex-col items-center justify-center gap-3 border border-dashed border-muted/50 bg-paper">
+        {/* TODO: swap for next/image portrait (keep alt="Portrait of Nifemi Adetiba"). */}
+        <div
+          role="img"
+          aria-label="Portrait of Nifemi Adetiba"
+          className="flex aspect-square w-full max-w-64 flex-col items-center justify-center gap-3 border border-dashed border-muted/50 bg-paper"
+        >
           <ImageIcon aria-hidden className="size-5 text-muted" strokeWidth={1.25} />
           <span className="font-mono text-[11px] text-muted">
             [Nifemi Portrait Placeholder]

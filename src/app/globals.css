@@ -21,6 +21,29 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Keyboard focus ring for every focusable element. In the base layer so a
+   component can still opt out with a utility when it draws its own indicator
+   (e.g. the chat input's wrapper). The colour flips on dark backgrounds; the
+   later rule wins inside a cream card that sits on a dark section. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-burgundy);
+    outline-offset: 2px;
+  }
+  :where(.bg-burgundy, .bg-night) :focus-visible {
+    outline-color: var(--color-cream);
+  }
+  :where(.bg-cream, .bg-paper) :focus-visible {
+    outline-color: var(--color-burgundy);
+  }
+}
+
 body {
   background: var(--color-cream);
   color: var(--color-ink);

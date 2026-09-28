@@ -5,27 +5,38 @@ import { ArrowLink, Container, Eyebrow } from "./ui";
 import { RevealSection } from "./reveal-section";
 
 function ProjectCard({ project }: { project: Project }) {
+  // Projects without a page yet (href "#") render as plain text, not dead links.
+  const live = project.href.startsWith("/");
+  const tileClass = `relative block overflow-hidden ${project.aspect} ${project.tone}`;
+  const placeholder = (
+    <span className={`absolute inset-0 flex items-center justify-center font-mono text-[11px] uppercase tracking-[0.14em] ${project.toneText}`}>
+      [{project.name} image]
+    </span>
+  );
+
   return (
     <article>
-      <Link
-        href={project.href}
-        aria-label={`View ${project.name}`}
-        className={`relative block overflow-hidden ${project.aspect} ${project.tone}`}
-      >
-        {project.image ? (
-          <Image
-            src={project.image}
-            alt=""
-            fill
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-cover"
-          />
-        ) : (
-          <span className="absolute inset-0 flex items-center justify-center font-mono text-[11px] uppercase tracking-[0.14em] text-white/60 mix-blend-difference">
-            [{project.name} image]
-          </span>
-        )}
-      </Link>
+      {/* The image link duplicates "View project" below, so it's left out of the tab
+          order and the accessibility tree; mouse users can still click the tile. */}
+      {live ? (
+        <Link href={project.href} aria-hidden tabIndex={-1} className={tileClass}>
+          {project.image ? (
+            <Image
+              src={project.image}
+              alt=""
+              fill
+              sizes="(min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+            />
+          ) : (
+            placeholder
+          )}
+        </Link>
+      ) : (
+        <div aria-hidden className={tileClass}>
+          {placeholder}
+        </div>
+      )}
 
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
         <Eyebrow className="shrink-0 text-muted">{project.tag}</Eyebrow>
@@ -37,9 +48,13 @@ function ProjectCard({ project }: { project: Project }) {
         <h3 className="text-xl font-semibold tracking-tight text-ink">
           {project.name}
         </h3>
-        <ArrowLink href={project.href} className="text-burgundy">
-          View project
-        </ArrowLink>
+        {live ? (
+          <ArrowLink href={project.href} className="text-burgundy">
+            View project<span className="sr-only">: {project.name}</span>
+          </ArrowLink>
+        ) : (
+          <span className="text-sm font-medium text-muted">Coming soon</span>
+        )}
       </div>
     </article>
   );

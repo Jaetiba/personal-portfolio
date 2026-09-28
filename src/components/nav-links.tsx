@@ -66,8 +66,8 @@ export function NavLinks({ variant }: { variant: "desktop" | "mobile" }) {
           aria-current={current || undefined}
           className={
             variant === "desktop"
-              ? "text-muted transition-colors hover:text-ink aria-[current]:font-medium aria-[current]:text-burgundy"
-              : "text-ink aria-[current]:font-medium aria-[current]:text-burgundy"
+              ? "inline-flex items-center text-muted pointer-coarse:min-h-11 transition-colors hover:text-ink aria-[current]:font-medium aria-[current]:text-burgundy"
+              : "flex items-center py-2 text-ink pointer-coarse:min-h-11 aria-[current]:font-medium aria-[current]:text-burgundy"
           }
         >
           {item.label}

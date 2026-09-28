@@ -26,7 +26,7 @@ export function CaseSection({
   children?: ReactNode;
 }) {
   return (
-    <RevealSection id={id} className={`scroll-mt-10 pt-14 pb-8 ${divider ? "border-t border-line" : ""}`}>
+    <RevealSection id={id} tabIndex={-1} className={`scroll-mt-10 pt-14 pb-8 focus:outline-none ${divider ? "border-t border-line" : ""}`}>
       {eyebrow && <CaseEyebrow>{eyebrow}</CaseEyebrow>}
       {title && <CaseTitle className={eyebrow ? "mt-5" : ""}>{title}</CaseTitle>}
       {children}

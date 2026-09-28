@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { AskDohertyTrigger } from "@/components/ask-doherty/ask-doherty";
 import { CaseCard, CaseEyebrow, CaseSection } from "@/components/case-study/blocks";
 import { CaseStudySidebar, type CaseStudySection } from "@/components/case-study/case-study-sidebar";
@@ -104,11 +106,20 @@ export default function ZenvyraCaseStudy() {
           <CaseStudySidebar sections={SECTIONS} backHref="/#selected-works" />
         </aside>
 
-        <main className="min-w-0">
+        <main id="main-content" tabIndex={-1} className="min-w-0 focus:outline-none">
+          {/* Below lg the sidebar is hidden, so this is the way back on small screens. */}
+          <Link
+            href="/#selected-works"
+            className="mt-4 inline-flex items-center gap-2.5 pointer-coarse:min-h-11 font-mono text-xs font-medium uppercase tracking-[0.08em] text-muted transition-colors hover:text-ink lg:hidden"
+          >
+            <ArrowLeft aria-hidden className="size-4" strokeWidth={1.5} />
+            Back to selected work
+          </Link>
+
           {/* Hero — counts as "Overview" for the scroll-spy. Same reveal as the
               homepage hero: headline words, then badge and metadata rise in from
               their masks, as one sequence on load. */}
-          <RevealSection as="header" data-spy-for="overview" className="pt-14">
+          <RevealSection as="header" data-spy-for="overview" className="pt-6 lg:pt-14">
             <CaseEyebrow>Zenvyra · Real Estate Proptech · 2026</CaseEyebrow>
             <h1 data-reveal className="mt-5 max-w-3xl font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-burgundy sm:text-5xl lg:text-[4rem]">
               Designing the trust layer for modern real estate.
@@ -216,6 +227,7 @@ export default function ZenvyraCaseStudy() {
               ].map(({ name, hex }) => (
                 <div key={name}>
                   <div
+                    aria-hidden
                     className="h-36 rounded-md transition-transform duration-200 ease-out hover:scale-[1.02] motion-reduce:transition-none motion-reduce:hover:scale-100"
                     style={{ backgroundColor: hex }}
                   />

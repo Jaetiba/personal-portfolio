@@ -26,6 +26,8 @@ export type Project = {
   href: string;
   /** Placeholder background until real screenshots are added. */
   tone: string;
+  /** Text colour for the placeholder label; must contrast with `tone`. */
+  toneText: string;
   /** Tailwind aspect-ratio class; varies to create the staggered grid. */
   aspect: string;
   image?: string;
@@ -39,6 +41,7 @@ export const projects: Project[] = [
     teaser: "How do you get strangers to trust an agent they've never met?",
     href: "/work/zenvyra",
     tone: "bg-[#ece8df]",
+    toneText: "text-ink",
     aspect: "aspect-[7/5]",
   },
   {
@@ -48,6 +51,7 @@ export const projects: Project[] = [
     teaser: "A 4.4-star rating was hiding a 2.5-star problem.",
     href: "#",
     tone: "bg-[#4b2bd6]",
+    toneText: "text-white",
     aspect: "aspect-[9/5]",
   },
   {
@@ -57,6 +61,7 @@ export const projects: Project[] = [
     teaser: "Rebuilding a community's home base from the ground up.",
     href: "#",
     tone: "bg-[#2a2a2a]",
+    toneText: "text-white",
     aspect: "aspect-[9/5]",
   },
   {
@@ -66,6 +71,7 @@ export const projects: Project[] = [
     teaser: "What if a flight refund didn't take months to land?",
     href: "#",
     tone: "bg-[#1f5f46]",
+    toneText: "text-white",
     aspect: "aspect-[7/5]",
   },
 ];

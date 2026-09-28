@@ -14,7 +14,7 @@ import { suggestionsFor } from "@/content/doherty-suggestions";
 
 export const PANEL_ID = "ask-doherty-panel";
 
-type Props = { open: boolean; onClose: () => void };
+type Props = { open: boolean; modal: boolean; onClose: () => void };
 
 /** Scrolls the main page (not the chat) to a section; the panel stays open. */
 function scrollToSection(id: ScrollTarget) {
@@ -52,7 +52,7 @@ function Chip({ children, onClick }: { children: string; onClick: () => void }) 
       <button
         type="button"
         onClick={onClick}
-        className="group flex w-full cursor-pointer items-start gap-2.5 py-1.5 text-left text-sm leading-relaxed text-muted transition-colors duration-150 hover:text-ink"
+        className="group flex min-h-11 w-full cursor-pointer items-start gap-2.5 py-2.5 text-left text-sm leading-relaxed text-muted transition-colors duration-150 hover:text-ink"
       >
         <CornerDownRight
           aria-hidden
@@ -65,7 +65,7 @@ function Chip({ children, onClick }: { children: string; onClick: () => void }) 
   );
 }
 
-export function ChatPanel({ open, onClose }: Props) {
+export function ChatPanel({ open, modal, onClose }: Props) {
   const pathname = usePathname();
   const suggestions = suggestionsFor(pathname);
 
@@ -95,6 +95,14 @@ export function ChatPanel({ open, onClose }: Props) {
   }, [open]);
 
   useEffect(() => () => abortRef.current?.abort(), []);
+
+  // Escape closes the panel from anywhere on the page, not just from inside it.
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => event.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open, onClose]);
 
   // Keep the newest content in view as the conversation grows.
   useEffect(() => {
@@ -165,16 +173,23 @@ export function ChatPanel({ open, onClose }: Props) {
   }
 
   const iconButton =
-    "flex size-8 items-center justify-center rounded-md text-muted transition-colors duration-150 hover:bg-burgundy hover:text-[#FAFAFA] disabled:pointer-events-none disabled:opacity-40";
+    "flex size-11 items-center justify-center rounded-md text-muted sm:size-8 transition-colors duration-150 hover:bg-burgundy hover:text-[#FAFAFA] disabled:pointer-events-none disabled:opacity-40";
+
+  // What a screen reader announces: a note while the reply streams in (announcing
+  // every chunk would be unreadable), then the finished reply once.
+  const announcement = pending
+    ? "Doherty is replying."
+    : last?.role === "assistant"
+      ? toParagraphs(last.content).join(" ")
+      : "";
 
   return (
-    <aside
+    <div
       id={PANEL_ID}
       role="dialog"
-      aria-modal="false"
+      aria-modal={modal}
       aria-labelledby="ask-doherty-title"
       inert={!open}
-      onKeyDown={(e) => e.key === "Escape" && onClose()}
       // Visibility flips immediately on open (so the input can take focus) but
       // is transitioned on close so the panel stays visible while sliding out.
       className={`fixed inset-y-0 right-0 z-50 flex w-full flex-col border-l border-line bg-cream duration-300 ease-out motion-reduce:transition-none sm:w-[400px] ${
@@ -183,7 +198,7 @@ export function ChatPanel({ open, onClose }: Props) {
           : "invisible translate-x-full transition-[translate,visibility]"
       }`}
     >
-      <header className="shrink-0 border-b border-line">
+      <div className="shrink-0 border-b border-line">
         <div className="flex h-14 items-center justify-between pl-5 pr-3">
           <div className="flex items-center gap-1">
             <h2 id="ask-doherty-title" className="text-xs font-semibold uppercase tracking-[0.18em] text-ink">
@@ -221,13 +236,12 @@ export function ChatPanel({ open, onClose }: Props) {
             this site. It can make mistakes.
           </p>
         )}
-      </header>
+      </div>
 
       <div
         ref={listRef}
         role="log"
-        aria-live="polite"
-        aria-busy={pending}
+        aria-live="off"
         className="flex flex-1 flex-col overflow-y-auto overscroll-contain px-6"
       >
         {messages.length === 0 ? (
@@ -269,13 +283,11 @@ export function ChatPanel({ open, onClose }: Props) {
             )}
 
             {waiting && (
-              <div className="flex items-center gap-1 py-1">
-                <span className="sr-only">Doherty is typing</span>
+              <div aria-hidden className="flex items-center gap-1 py-1">
                 {[0, 150, 300].map((delay) => (
                   <span
                     key={delay}
-                    aria-hidden
-                    className="size-1.5 animate-pulse rounded-full bg-muted/60"
+                    className="size-1.5 motion-safe:animate-pulse rounded-full bg-muted/60"
                     style={{ animationDelay: `${delay}ms` }}
                   />
                 ))}
@@ -298,10 +310,13 @@ export function ChatPanel({ open, onClose }: Props) {
       </div>
 
       <form onSubmit={handleSubmit} className="shrink-0 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div role="status" aria-live="polite" className="sr-only">
+          {announcement}
+        </div>
         <label htmlFor="ask-doherty-input" className="sr-only">
           Message Doherty
         </label>
-        <div className="relative rounded-xl border border-line bg-paper transition-colors duration-150 focus-within:border-burgundy/40">
+        <div className="relative rounded-xl border border-muted bg-paper transition-colors duration-150 focus-within:border-burgundy focus-within:ring-1 focus-within:ring-burgundy">
           <input
             ref={inputRef}
             id="ask-doherty-input"
@@ -310,18 +325,18 @@ export function ChatPanel({ open, onClose }: Props) {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={suggestions.placeholder}
-            className="w-full bg-transparent py-3.5 pr-12 pl-4 text-sm text-ink caret-burgundy placeholder:text-muted focus:outline-none"
+            className="w-full bg-transparent py-4 pr-14 pl-4 sm:py-3.5 sm:pr-12 text-sm text-ink caret-burgundy placeholder:text-muted focus:outline-none"
           />
           <button
             type="submit"
             disabled={!input.trim() || pending}
             aria-label="Send message"
-            className="absolute top-1/2 right-2 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg bg-burgundy text-cream transition-colors duration-150 hover:bg-burgundy-deep disabled:bg-transparent disabled:text-muted"
+            className="absolute top-1/2 right-2 flex size-11 -translate-y-1/2 sm:size-8 items-center justify-center rounded-lg bg-burgundy text-cream transition-colors duration-150 hover:bg-burgundy-deep disabled:bg-transparent disabled:text-muted"
           >
             <ArrowUp aria-hidden className="size-4" strokeWidth={1.75} />
           </button>
         </div>
       </form>
-    </aside>
+    </div>
   );
 }

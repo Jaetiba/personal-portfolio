@@ -45,13 +45,13 @@ export function EmailLink({
         href={`mailto:${emailAddress}`}
         onClick={handleClick}
         title={emailAddress}
-        className={arrow ? `group inline-flex items-center gap-1 text-sm font-medium ${className}` : className}
+        className={arrow ? `group inline-flex items-center gap-1 text-sm font-medium pointer-coarse:min-h-11 ${className}` : className}
       >
         {children}
         {arrow && (
           <ArrowUpRight
             aria-hidden
-            className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
             strokeWidth={1.75}
           />
         )}

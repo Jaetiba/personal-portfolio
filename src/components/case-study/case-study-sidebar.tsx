@@ -80,6 +80,8 @@ export function CaseStudySidebar({ sections, backHref }: { sections: CaseStudySe
     // The section's scroll-margin-top provides the offset below the sticky header.
     target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     history.replaceState(null, "", `#${id}`);
+    // Keyboard and screen-reader users continue from the section they chose.
+    target.focus({ preventScroll: true });
     // Fallback for browsers without `scrollend`.
     window.setTimeout(() => {
       if (hold.current?.id === id && hold.current.phase === "scrolling") hold.current.phase = "holding";
@@ -90,19 +92,19 @@ export function CaseStudySidebar({ sections, backHref }: { sections: CaseStudySe
     <nav aria-label="Case study sections" className="text-[0.9375rem]">
       <Link
         href={backHref}
-        className="inline-flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-[0.08em] text-muted transition-colors hover:text-ink"
+        className="inline-flex items-center gap-2.5 pointer-coarse:min-h-11 font-mono text-xs font-medium uppercase tracking-[0.08em] text-muted transition-colors hover:text-ink"
       >
         <ArrowLeft aria-hidden className="size-4" strokeWidth={1.5} />
-        Back
+        Back<span className="sr-only"> to selected work</span>
       </Link>
-      <ul className="mt-12 flex flex-col gap-5">
+      <ul className="mt-12 flex flex-col gap-5 pointer-coarse:mt-8 pointer-coarse:gap-0">
         {sections.map(({ id, label }) => (
           <li key={id}>
             <a
               href={`#${id}`}
               onClick={(e) => handleClick(e, id)}
               aria-current={active === id ? "location" : undefined}
-              className="text-muted transition-colors hover:text-ink aria-[current=location]:font-medium aria-[current=location]:text-burgundy"
+              className="inline-block text-muted pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center transition-colors hover:text-ink aria-[current=location]:font-medium aria-[current=location]:text-burgundy"
             >
               {label}
             </a>

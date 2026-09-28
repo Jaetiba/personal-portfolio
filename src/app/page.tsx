@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <div id="top">
       <SiteHeader />
-      <main>
+      <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <Hero />
         <SelectedWorks />
         {/* Services & Process spans both blocks. */}

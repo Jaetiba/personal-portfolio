@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { links, newTab } from "@/content/site";
 import { EmailLink } from "./email-link";
-import { Container, Eyebrow } from "./ui";
+import { Container, Eyebrow, NewTabHint } from "./ui";
 import { RevealSection } from "./reveal-section";
 
 type FooterLink = { label: string; href: string; newTab?: boolean };
@@ -20,30 +20,35 @@ const connect: FooterLink[] = [
   { label: "Resume (PDF)", href: links.resume, newTab: true },
 ];
 
+const footerLink = "inline-flex items-center text-cream/85 pointer-coarse:min-h-11 pointer-coarse:min-w-11 transition-colors hover:text-cream";
+
 function LinkColumn({ title, items }: { title: string; items: FooterLink[] }) {
   return (
-    <div>
-      <Eyebrow className="text-cream/50">{title}</Eyebrow>
-      <ul className="mt-4 space-y-2.5 text-sm">
+    <nav aria-labelledby={`footer-${title}`}>
+      <Eyebrow id={`footer-${title}`} className="text-cream/50">
+        {title}
+      </Eyebrow>
+      <ul className="mt-4 space-y-2.5 text-sm pointer-coarse:mt-2 pointer-coarse:space-y-0">
         {items.map((item) => (
           <li key={item.label}>
             {item.href === links.email ? (
-              <EmailLink tone="dark" className="text-cream/85 transition-colors hover:text-cream">
+              <EmailLink tone="dark" className={footerLink}>
                 {item.label}
               </EmailLink>
             ) : item.href.startsWith("/#") ? (
-              <Link href={item.href} className="text-cream/85 transition-colors hover:text-cream">
+              <Link href={item.href} className={footerLink}>
                 {item.label}
               </Link>
             ) : (
-              <a href={item.href} {...(item.newTab && newTab)} className="text-cream/85 transition-colors hover:text-cream">
+              <a href={item.href} {...(item.newTab && newTab)} className={footerLink}>
                 {item.label}
+                <NewTabHint target={item.newTab ? "_blank" : undefined} />
               </a>
             )}
           </li>
         ))}
       </ul>
-    </div>
+    </nav>
   );
 }
 
@@ -72,7 +77,7 @@ export function SiteFooter() {
         {/* Extra bottom room keeps "Back to top" clear of the floating Ask Doherty button. */}
         <div className="mt-10 flex items-center justify-between pt-8 pb-24 font-mono text-[11px] uppercase tracking-[0.14em] text-cream/50">
           <p>&copy; 2026 Nifemi Adetiba.</p>
-          <a href="#top" className="inline-flex items-center gap-1.5 transition-colors hover:text-cream">
+          <a href="#top" className="inline-flex items-center gap-1.5 transition-colors hover:text-cream pointer-coarse:min-h-11">
             Back to top
             <ArrowUp aria-hidden className="size-3" strokeWidth={1.5} />
           </a>
