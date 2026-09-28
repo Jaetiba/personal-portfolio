@@ -12,12 +12,13 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
 import hero from "@/assets/work/zenvyra/hero.webp";
-import verificationLagos from "@/assets/work/zenvyra/verification-lagos.webp";
-import documentUpload from "@/assets/work/zenvyra/document-upload.webp";
-import verifiedProfile from "@/assets/work/zenvyra/verified-profile.png";
+import verificationLagos from "@/assets/work/zenvyra/agent-flow-3.png";
+import documentUpload from "@/assets/work/zenvyra/agent-flow-4.png";
+import verifiedProfile from "@/assets/work/zenvyra/agent-snapshot.png";
+// TODO: still the 908px-wide export; swap in the original when it's added.
 import entryPoint from "@/assets/work/zenvyra/entry-point.png";
-import findVerifiedAgent from "@/assets/work/zenvyra/find-a-verified-agent.png";
-import builtForAgents from "@/assets/work/zenvyra/built-for-agents.png";
+import findVerifiedAgent from "@/assets/work/zenvyra/agent-directory.png";
+import builtForAgents from "@/assets/work/zenvyra/Agent Profile - Edit.png";
 import zenvyraFooter from "@/assets/work/zenvyra/footer.webp";
 
 export const metadata: Metadata = {
@@ -65,8 +66,8 @@ const screenFrame = "border border-burgundy";
 
 /**
  * A full-width screen inside the burgundy frame, cropped to its first `cropTo`
- * source rows. These exports carry their own edge stroke and slack at the bottom,
- * which would otherwise double up against the frame.
+ * source rows. The directory export's last pixel row is semi-transparent, which
+ * would otherwise show as a faint line against the frame.
  */
 function CroppedScreen({ src, alt, cropTo }: { src: StaticImageData; alt: string; cropTo: number }) {
   return (
@@ -74,6 +75,7 @@ function CroppedScreen({ src, alt, cropTo }: { src: StaticImageData; alt: string
       <Image
         src={src}
         alt={alt}
+        quality={90}
         sizes="(min-width: 1024px) 912px, 100vw"
         className="absolute inset-x-0 top-0 h-auto w-full"
       />
@@ -93,6 +95,7 @@ const FLOW = [
       <Image
         src={verificationLagos}
         alt="Zenvyra agent verification, step 2: professional info form asking for license type, Lagos base, LASRERA permit and ESVARBON registration numbers."
+        quality={90}
         sizes="(min-width: 1024px) 620px, 100vw"
         className={`h-auto w-full ${screenFrame}`}
       />
@@ -106,6 +109,7 @@ const FLOW = [
       <Image
         src={documentUpload}
         alt="Zenvyra agent verification, step 3: document upload with separate drop zones for government ID, proof of address and an optional ESVARBON certificate."
+        quality={90}
         sizes="(min-width: 1024px) 620px, 100vw"
         className={`h-auto w-full ${screenFrame}`}
       />
@@ -120,6 +124,7 @@ const FLOW = [
         <Image
           src={verifiedProfile}
           alt="Verified agent profile card for Guillemio Giovanni of ApexRealty Group, showing a Verified Agent badge, rating, membership date and verified credentials."
+          quality={90}
           sizes="(min-width: 1024px) 520px, 85vw"
           className="h-auto w-full"
         />
@@ -288,7 +293,7 @@ export default function ZenvyraCaseStudy() {
             </p>
             <CroppedScreen
               src={findVerifiedAgent}
-              cropTo={558}
+              cropTo={1185}
               alt="Zenvyra “Find a Verified Agent (23 Available)” directory with search, location, specialty and rating filters above a grid of eight agent cards showing active listings and ratings."
             />
           </CaseSection>
@@ -304,10 +309,12 @@ export default function ZenvyraCaseStudy() {
               experience, with a live preview panel so agents see exactly what a buyer will see before they
               publish. Nothing goes live without the agent knowing what it looks like first.
             </p>
-            <CroppedScreen
+            <Image
               src={builtForAgents}
-              cropTo={791}
               alt="Zenvyra “Add a Listing” form with media upload, property details, location and description sections beside a live preview card and a Publish Listing button."
+              quality={90}
+              sizes="(min-width: 1024px) 912px, 100vw"
+              className={`mt-5 h-auto w-full ${screenFrame}`}
             />
           </CaseSection>
 
