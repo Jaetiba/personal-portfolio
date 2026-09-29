@@ -41,17 +41,22 @@ export class DohertyError extends Error {
  * Sends the conversation to /api/doherty and calls `onText` with each chunk
  * of the reply as it streams in. Throws DohertyError (user-facing message) on
  * API errors; network failures surface as regular errors.
+ *
+ * `projectSlug`, when the visitor is on a /work/[slug] case study page, tells
+ * the server to scope the reply to that project instead of the whole site.
  */
 export async function streamDohertyReply(
   history: ChatMessage[],
   onText: (chunk: string) => void,
   signal?: AbortSignal,
+  projectSlug?: string,
 ): Promise<void> {
   const response = await fetch("/api/doherty", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       messages: history.map(({ role, content }) => ({ role, content })),
+      ...(projectSlug ? { projectSlug } : {}),
     }),
     signal,
   });

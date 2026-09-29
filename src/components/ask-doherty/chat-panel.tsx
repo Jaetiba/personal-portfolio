@@ -68,6 +68,9 @@ function Chip({ children, onClick }: { children: string; onClick: () => void }) 
 export function ChatPanel({ open, modal, onClose }: Props) {
   const pathname = usePathname();
   const suggestions = suggestionsFor(pathname);
+  // On a /work/[slug] case study page, every message carries this so Doherty
+  // scopes its answer to the project the visitor is actually looking at.
+  const projectSlug = pathname.startsWith("/work/") ? pathname.slice("/work/".length).split("/")[0] : undefined;
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -145,6 +148,7 @@ export function ChatPanel({ open, modal, onClose }: Props) {
           }
         },
         controller.signal,
+        projectSlug,
       );
       if (!parseReply(received).text) throw new DohertyError();
     } catch (error) {

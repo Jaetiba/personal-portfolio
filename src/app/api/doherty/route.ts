@@ -1,3 +1,4 @@
+import { projects } from "@/content/site";
 import { getSystemPrompt } from "./system-prompt";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
@@ -37,6 +38,14 @@ function parseMessages(body: unknown): ChatTurn[] | null {
     .slice(-MAX_MESSAGES);
 
   return messages.at(-1)?.role === "user" ? messages : null;
+}
+
+/** The project matching the client's `projectSlug` (a /work/[slug] page), if any. */
+function parsePageProject(body: unknown) {
+  const slug = (body as { projectSlug?: unknown })?.projectSlug;
+  if (typeof slug !== "string" || !slug) return undefined;
+  const project = projects.find((p) => p.slug === slug);
+  return project ? { name: project.name, path: project.href } : undefined;
 }
 
 function errorResponse(status: number, error: string) {
@@ -98,6 +107,7 @@ export async function POST(request: Request) {
   }
   const messages = parseMessages(body);
   if (!messages) return errorResponse(400, "Invalid request.");
+  const pageProject = parsePageProject(body);
 
   let upstream: Response;
   try {
@@ -106,7 +116,7 @@ export async function POST(request: Request) {
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         model: MODEL,
-        messages: [{ role: "system", content: await getSystemPrompt() }, ...messages],
+        messages: [{ role: "system", content: await getSystemPrompt(pageProject) }, ...messages],
         stream: true,
         temperature: 0.5,
         // gpt-oss is a reasoning model: keep thinking short and out of the stream.

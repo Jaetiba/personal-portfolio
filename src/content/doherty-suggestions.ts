@@ -27,7 +27,7 @@ const BY_PATH: Record<string, DohertySuggestions> = {
   "/work/zenvyra": {
     placeholder: "Ask about this project...",
     starters: [
-      "Tell me about the Zenvyra verification flow",
+      "Tell me about this project",
       "How did you approach the trust problem?",
       "What would you do differently?",
     ],
@@ -38,6 +38,34 @@ const BY_PATH: Record<string, DohertySuggestions> = {
       "What made the verified profile trustworthy?",
       "Tell me about the Zenvyra verification flow",
       "How did you approach the trust problem?",
+    ],
+  },
+  "/work/carbon-teardown": {
+    placeholder: "Ask about this project...",
+    starters: [
+      "Tell me about this project",
+      "What was broken before the redesign?",
+      "What did you actually change?",
+    ],
+    followUps: [
+      "What was your role on this?",
+      "Why was this an unsolicited teardown?",
+      "What's the before and after?",
+      "Tell me about this project",
+    ],
+  },
+  "/work/auratradebot": {
+    placeholder: "Ask about this project...",
+    starters: [
+      "Tell me about this project",
+      "How does the paper-to-live trust funnel work?",
+      "What does the monitoring dashboard show?",
+    ],
+    followUps: [
+      "What was your role on the team?",
+      "How is this different from typical trading bots?",
+      "What did the final screens include?",
+      "Tell me about this project",
     ],
   },
 };

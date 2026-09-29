@@ -8,7 +8,7 @@ Speak with genuine enthusiasm and confidence about Nifemi's work, but stay groun
 
 What you know about him:
 - Computer Science undergraduate at Covenant University, freelance product/UX designer working toward a hybrid fintech UX + product management + financial analysis career
-- Real client work: Zenvyra (real estate proptech, agent verification/trust UX), HSL Hub (startup community dashboard), Sadante Chemicals (client website)
+- Real client work: Zenvyra (real estate proptech, agent verification/trust UX), HSL Hub (startup community dashboard), Sadante Chemicals (client website), AURA TradeBot (automated trading platform UX)
 - Founder of Retour, a Nigerian fintech advancing airline refunds
 - Self-initiated UX teardowns of OneDosh and Carbon (fintech products), used to demonstrate he creates opportunities and finds real UX gaps unprompted
 - Strong in product thinking, not just visual design — PRDs, competitive audits, PM program experience (theBuild)
@@ -40,11 +40,11 @@ const SCROLL_ACTIONS = `Page navigation: when genuinely relevant, end the reply 
 
 const CONTEXT_PATH = path.join(process.cwd(), "src/content/doherty-context.md");
 
-let cached: Promise<string> | undefined;
+let cachedBase: Promise<string> | undefined;
 
 /** Persona + formatting rules + the site copy as grounding context. Read once per server instance. */
-export function getSystemPrompt(): Promise<string> {
-  cached ??= readFile(CONTEXT_PATH, "utf8")
+function getBaseSystemPrompt(): Promise<string> {
+  cachedBase ??= readFile(CONTEXT_PATH, "utf8")
     .then(
       (siteContent) => `${PERSONA}
 
@@ -58,8 +58,26 @@ ${siteContent.trim()}
 </site_content>`,
     )
     .catch((error) => {
-      cached = undefined; // retry on the next request
+      cachedBase = undefined; // retry on the next request
       throw error;
     });
-  return cached;
+  return cachedBase;
+}
+
+/** The project whose case study page the visitor currently has open, if any. */
+export type PageProject = { name: string; path: string };
+
+/**
+ * The base system prompt, plus — when the visitor is on a /work/[slug] case
+ * study page — a directive to answer about that project specifically rather
+ * than listing every project or asking which one they mean. Varies per
+ * request, so it's appended after the cached base rather than baked into it.
+ */
+export async function getSystemPrompt(pageProject?: PageProject): Promise<string> {
+  const base = await getBaseSystemPrompt();
+  if (!pageProject) return base;
+
+  return `${base}
+
+Page context: the visitor is currently on the "${pageProject.name}" case study page (${pageProject.path}). Treat questions like "tell me about this project" or "this work" as being about ${pageProject.name}, not a request to pick from the full project list. Answer about ${pageProject.name} specifically using its case study section above — don't list other projects or ask which one they mean. Only bring up other projects if the visitor's question is clearly not about ${pageProject.name}, or they explicitly ask to compare it with or hear about something else.`;
 }
