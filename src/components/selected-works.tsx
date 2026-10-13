@@ -5,8 +5,6 @@ import { ArrowLink, Container, Eyebrow } from "./ui";
 import { RevealSection } from "./reveal-section";
 
 function ProjectCard({ project, priority = false }: { project: Project; priority?: boolean }) {
-  // Projects without a page yet (href "#") render as plain text, not dead links.
-  const live = project.href.startsWith("/");
   const tileClass = `relative block overflow-hidden ${project.aspect} ${project.tone}`;
   const tile = project.image ? (
     <Image
@@ -27,15 +25,9 @@ function ProjectCard({ project, priority = false }: { project: Project; priority
     <article>
       {/* The image link duplicates "View project" below, so it's left out of the tab
           order and the accessibility tree; mouse users can still click the tile. */}
-      {live ? (
-        <Link href={project.href} aria-hidden tabIndex={-1} className={tileClass}>
-          {tile}
-        </Link>
-      ) : (
-        <div aria-hidden className={tileClass}>
-          {tile}
-        </div>
-      )}
+      <Link href={project.href} aria-hidden tabIndex={-1} className={tileClass}>
+        {tile}
+      </Link>
 
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
         <Eyebrow className="shrink-0 text-muted">{project.tag}</Eyebrow>
@@ -47,22 +39,21 @@ function ProjectCard({ project, priority = false }: { project: Project; priority
         <h3 className="text-xl font-semibold tracking-tight text-ink">
           {project.name}
         </h3>
-        {live ? (
-          <ArrowLink href={project.href} className="text-burgundy">
-            View project<span className="sr-only">: {project.name}</span>
-          </ArrowLink>
-        ) : (
-          <span className="text-sm font-medium text-muted">Coming soon</span>
-        )}
+        <ArrowLink href={project.href} className="text-burgundy">
+          View project<span className="sr-only">: {project.name}</span>
+        </ArrowLink>
       </div>
     </article>
   );
 }
 
 export function SelectedWorks() {
+  // Only projects with a case study page are shown; unfinished ones (href "#")
+  // stay in content/site.ts and appear automatically once they get a page.
+  const published = projects.filter((p) => p.href.startsWith("/"));
   // Split into two columns so card heights stagger like the wireframe.
-  const left = projects.filter((_, i) => i % 2 === 0);
-  const right = projects.filter((_, i) => i % 2 === 1);
+  const left = published.filter((_, i) => i % 2 === 0);
+  const right = published.filter((_, i) => i % 2 === 1);
 
   return (
     <RevealSection id="selected-works" className="scroll-mt-16 bg-cream">
@@ -76,7 +67,7 @@ export function SelectedWorks() {
 
         {/* Mobile: single column in source order. */}
         <div className="mt-12 flex flex-col gap-14 md:hidden">
-          {projects.map((p, i) => (
+          {published.map((p, i) => (
             <ProjectCard key={p.slug} project={p} priority={i === 0} />
           ))}
         </div>

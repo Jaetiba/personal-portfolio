@@ -10,7 +10,7 @@ type FooterLink = { label: string; href: string; newTab?: boolean };
 const explore: FooterLink[] = [
   { label: "Selected Work", href: "/#selected-works" },
   { label: "About", href: "/#about" },
-  { label: "Services & Process", href: "/#services-process" },
+  { label: "Freelance projects", href: "/services" },
 ];
 
 const connect: FooterLink[] = [
@@ -35,7 +35,7 @@ function LinkColumn({ title, items }: { title: string; items: FooterLink[] }) {
               <EmailLink tone="dark" className={footerLink}>
                 {item.label}
               </EmailLink>
-            ) : item.href.startsWith("/#") ? (
+            ) : !item.newTab && item.href.startsWith("/") ? (
               <Link href={item.href} className={footerLink}>
                 {item.label}
               </Link>
@@ -74,8 +74,7 @@ export function SiteFooter() {
           </p>
         </RevealSection>
 
-        {/* Extra bottom room keeps "Back to top" clear of the floating Ask Doherty button. */}
-        <div className="mt-10 flex items-center justify-between pt-8 pb-24 font-mono text-[11px] uppercase tracking-[0.14em] text-cream/50">
+        <div className="mt-10 flex items-center justify-between pt-8 pb-10 font-mono text-[11px] uppercase tracking-[0.14em] text-cream/50">
           <p>&copy; 2026 Nifemi Adetiba.</p>
           <a href="#top" className="inline-flex items-center gap-1.5 transition-colors hover:text-cream pointer-coarse:min-h-11">
             Back to top

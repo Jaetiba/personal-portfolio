@@ -61,3 +61,43 @@ export function CaseCard({ title, children }: { title: string; children: ReactNo
     </div>
   );
 }
+
+/** True in `next dev`, false in production builds. Drafts only ever render in dev. */
+export const SHOW_DRAFTS = process.env.NODE_ENV !== "production";
+
+/** A reminder to add real details. Dev only: renders nothing in production builds. */
+export function DraftNote({ prompts }: { prompts: string[] }) {
+  if (!SHOW_DRAFTS) return null;
+  return (
+    <div className="mt-6 border border-dashed border-burgundy/50 bg-paper p-5 text-sm text-ink">
+      <p className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-burgundy">
+        Draft note. Visible in dev only, hidden in production.
+      </p>
+      <ul className="mt-3 list-disc space-y-1.5 pl-5">
+        {prompts.map((prompt) => (
+          <li key={prompt}>{prompt}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** A whole section that still needs real content. Dev only: renders nothing in production builds. */
+export function DraftSection({
+  id,
+  eyebrow,
+  title,
+  prompts,
+}: {
+  id: string;
+  eyebrow: string;
+  title: string;
+  prompts: string[];
+}) {
+  if (!SHOW_DRAFTS) return null;
+  return (
+    <CaseSection id={id} eyebrow={eyebrow} title={title}>
+      <DraftNote prompts={prompts} />
+    </CaseSection>
+  );
+}

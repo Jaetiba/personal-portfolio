@@ -12,10 +12,10 @@ const ROW_PITCH = 65.5;
 
 type Status = "Active" | "Due" | "Settled" | "Overdue";
 const REPAYMENTS: { amount: string; due: string; settled?: string; status: Status; late?: boolean }[] = [
-  { amount: "₦200,000", due: "15/09/26", status: "Active" },
-  { amount: "₦150,000", due: "01/10/26", status: "Due" },
-  { amount: "₦100,000", due: "15/08/26", settled: "19/08/26", status: "Settled", late: true },
-  { amount: "₦250,000", due: "01/08/26", status: "Overdue" },
+  { amount: "$2,000.00", due: "15/09/26", status: "Active" },
+  { amount: "$1,070.00", due: "01/10/26", status: "Due" },
+  { amount: "$600.00", due: "15/08/26", settled: "19/08/26", status: "Settled", late: true },
+  { amount: "$745.00", due: "01/08/26", status: "Overdue" },
 ];
 
 function Badge({ status }: { status: Status }) {
@@ -80,7 +80,7 @@ export function LoanDashboardPhone({ variant, label }: { variant: "before" | "af
           Loan limit
         </span>
         <span className="absolute font-extrabold leading-none tracking-tight" style={{ left: cq(LEFT - 1), fontSize: cq(40), ...place(161) }}>
-          ₦400,000
+          $4,000.00
         </span>
 
         {after && (
@@ -89,7 +89,7 @@ export function LoanDashboardPhone({ variant, label }: { variant: "before" | "af
               className="absolute inline-flex items-center rounded-full border border-black font-semibold leading-none"
               style={{ left: cq(257), height: cq(20), paddingInline: cq(8), fontSize: cq(11.5), ...place(147) }}
             >
-              -₦50,000
+              -$100
             </span>
             <Info className="absolute" style={{ left: cq(LEFT + 3), width: cq(14), height: cq(14), ...place(220) }} strokeWidth={2} />
             <span className="absolute leading-none text-[#222]" style={{ left: cq(LEFT + 20), fontSize: cq(13.5), ...place(220) }}>

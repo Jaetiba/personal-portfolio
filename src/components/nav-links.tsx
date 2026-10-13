@@ -9,7 +9,7 @@ import { navItems } from "@/content/site";
 const ACTIVE_LINE = 0.35;
 
 const sectionId = (href: string) => href.split("#")[1] ?? "";
-const sectionIds = navItems.map((item) => sectionId(item.href));
+const sectionIds = navItems.map((item) => sectionId(item.href)).filter(Boolean);
 
 /** Id of the home section under the active line, or null (e.g. over the hero). */
 function useActiveSection(ids: string[], enabled: boolean) {

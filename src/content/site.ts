@@ -1,7 +1,7 @@
 import type { StaticImageData } from "next/image";
 
 import zenvyraPreview from "@/assets/work/Hero-Zenyra.png";
-import carbonPreview from "@/assets/work/carbon-ux.png";
+import carbonPreview from "@/assets/work/carbon/carbon-redesign.png";
 import hslPreview from "@/assets/work/HSL-Hero-Light.png";
 import retourPreview from "@/assets/work/Retour-Preview.png";
 import taxnovaPreview from "@/assets/work/taxnova-hero (1).png";
@@ -23,7 +23,6 @@ export const newTab = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 export const navItems = [
   { label: "Work", href: "/#selected-works" },
-  { label: "Services & Process", href: "/#services-process" },
   { label: "About", href: "/#about" },
 ];
 
@@ -62,7 +61,7 @@ export const projects: Project[] = [
     href: "/work/carbon-teardown",
     tone: "bg-[#4b2bd6]",
     toneText: "text-white",
-    aspect: "aspect-[9/5]",
+    aspect: "aspect-[4/3]",
     image: carbonPreview,
   },
   {

@@ -7,7 +7,7 @@ export type ChatMessage = {
 };
 
 /** Page sections Doherty may scroll to, via a `[[scroll:<id>]]` marker in its reply. */
-export const SCROLL_TARGETS = ["selected-works", "services-process", "about", "cta"] as const;
+export const SCROLL_TARGETS = ["selected-works", "about", "cta"] as const;
 export type ScrollTarget = (typeof SCROLL_TARGETS)[number];
 
 const MARKER = /\s*\[\[scroll:([a-z-]+)\]\]\s*/g;

@@ -16,7 +16,7 @@ import verificationLagos from "@/assets/work/zenvyra/agent-flow-3.png";
 import documentUpload from "@/assets/work/zenvyra/agent-flow-4.png";
 import verifiedProfile from "@/assets/work/zenvyra/agent-snapshot.png";
 // TODO: still the 908px-wide export; swap in the original when it's added.
-import entryPoint from "@/assets/work/zenvyra/entry-point.png";
+import entryPoint from "@/assets/work/zenvyra/entry-point-results.png";
 import findVerifiedAgent from "@/assets/work/zenvyra/agent-directory.png";
 import builtForAgents from "@/assets/work/zenvyra/Agent Profile - Edit.png";
 import zenvyraFooter from "@/assets/work/zenvyra/footer.webp";
@@ -88,9 +88,9 @@ const revealMask = "-mb-[0.12em] overflow-clip pb-[0.12em]";
 
 const FLOW = [
   {
-    title: "Verification built for Lagos real estate.",
+    title: "Verification built on real regulatory credentials.",
     caption:
-      "License type, LASRERA permit, and ESVARBON registration, the actual credentials that separate a real agent from a listing name.",
+      "Designed for Lagos, where agents are licensed and regulated: license type, LASRERA permit, and ESVARBON registration separate a real agent from a listing name. The same flow adapts to any market that licenses its agents.",
     screen: (
       <Image
         src={verificationLagos}
@@ -274,9 +274,10 @@ export default function ZenvyraCaseStudy() {
             </p>
             <Image
               src={entryPoint}
-              alt="Zenvyra map search for Lekki, Lagos with the Verified Only toggle in the search bar beside the price, beds and type filters, and a grid of listing cards."
-              sizes="(min-width: 1024px) 912px, 100vw"
-              className={`mt-5 h-auto w-full ${screenFrame}`}
+              alt="Zenvyra search results with the Verified Only toggle in the top bar beside the price, beds and type filters, above a grid of listing cards."
+              quality={90}
+              sizes="(min-width: 640px) 520px, 100vw"
+              className={`mt-5 h-auto w-full max-w-[520px] ${screenFrame}`}
             />
           </CaseSection>
 

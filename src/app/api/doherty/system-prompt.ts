@@ -31,7 +31,6 @@ Style: you are Doherty, not Nifemi. Even when visitors say "you/your", talk abou
 // When to use each target; typed so every SCROLL_TARGETS id is covered.
 const SCROLL_USES: Record<ScrollTarget, string> = {
   "selected-works": "his projects",
-  "services-process": "how he works, process, services",
   about: "background, education",
   cta: "booking a call, email, resume, LinkedIn, pricing",
 };

@@ -1,7 +1,5 @@
 import Link from "next/link";
 import { links, newTab } from "@/content/site";
-import { AskDohertyTrigger } from "./ask-doherty/ask-doherty";
-import { Mustache } from "./icons/mustache";
 import { MobileMenu } from "./mobile-menu";
 import { NavLinks } from "./nav-links";
 import { ButtonLink, Container } from "./ui";
@@ -21,13 +19,9 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-5">
-          <AskDohertyTrigger className="hidden cursor-pointer items-center gap-1.5 text-sm text-muted pointer-coarse:min-h-11 transition-colors hover:text-ink sm:inline-flex">
-            <Mustache aria-hidden className="size-[1.125rem] text-burgundy" strokeWidth={1.5} />
-            Ask Doherty
-          </AskDohertyTrigger>
           <div className="hidden sm:block">
-            <ButtonLink href={links.bookCall} {...newTab}>
-              Book a call
+            <ButtonLink href={links.resume} {...newTab}>
+              View resume
             </ButtonLink>
           </div>
 
@@ -35,16 +29,10 @@ export function SiteHeader() {
             <nav aria-label="Mobile">
               <ul className="flex flex-col text-sm">
                 <NavLinks variant="mobile" />
-                <li>
-                  <AskDohertyTrigger className="inline-flex cursor-pointer items-center gap-1.5 text-ink pointer-coarse:min-h-11">
-                    <Mustache aria-hidden className="size-[1.125rem] text-burgundy" strokeWidth={1.5} />
-                    Ask Doherty
-                  </AskDohertyTrigger>
-                </li>
               </ul>
             </nav>
-            <ButtonLink href={links.bookCall} {...newTab} className="mt-4 w-full">
-              Book a call
+            <ButtonLink href={links.resume} {...newTab} className="mt-4 w-full">
+              View resume
             </ButtonLink>
           </MobileMenu>
         </div>

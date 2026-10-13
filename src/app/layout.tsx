@@ -28,7 +28,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Nifemi Adetiba — Product Designer",
   description:
-    "I design products that make complex decisions easier to understand and act on.",
+    "Nifemi Adetiba is a fintech product designer who turns confusing money moments into clear product decisions. Founder of Retour.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

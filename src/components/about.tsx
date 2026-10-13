@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { links, newTab } from "@/content/site";
-import { ArrowLink, ButtonLink, Container, Eyebrow } from "./ui";
+import { EmailLink } from "./email-link";
+import { ButtonLink, Container, Eyebrow } from "./ui";
 import { RevealSection } from "./reveal-section";
 
 import headshot from "@/assets/work/headshot.jpeg";
@@ -47,12 +48,12 @@ export function About() {
           </ul>
 
           <div className="mt-8 flex flex-wrap items-center gap-6">
-            <ButtonLink href={links.bookCall} {...newTab}>
-              Book a call
-            </ButtonLink>
-            <ArrowLink href={links.resume} {...newTab} className="text-ink">
+            <ButtonLink href={links.resume} {...newTab}>
               View resume
-            </ArrowLink>
+            </ButtonLink>
+            <EmailLink arrow className="text-ink">
+              Email me
+            </EmailLink>
           </div>
         </div>
       </Container>

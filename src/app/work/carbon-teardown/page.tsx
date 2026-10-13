@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { AskDohertyTrigger } from "@/components/ask-doherty/ask-doherty";
-import { CaseCard, CaseEyebrow, CaseSection } from "@/components/case-study/blocks";
+import { CaseCard, CaseEyebrow, CaseSection, DraftNote, DraftSection, SHOW_DRAFTS } from "@/components/case-study/blocks";
 import { CaseStudySidebar, type CaseStudySection } from "@/components/case-study/case-study-sidebar";
 import { LoanDashboardPhone } from "@/components/case-study/loan-dashboard";
 import { ContactCta } from "@/components/contact-cta";
@@ -12,7 +12,7 @@ import { RevealSection } from "@/components/reveal-section";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
-import hero from "@/assets/work/carbon/hero.webp";
+import hero from "@/assets/work/carbon/carbon-redesign.png";
 
 export const metadata: Metadata = {
   title: "Carbon Teardown case study — Nifemi Adetiba",
@@ -20,17 +20,32 @@ export const metadata: Metadata = {
 };
 
 // In scroll order. The hero counts as "Overview" for the scroll-spy.
+// Draft sections (dev only) follow the case study template: Summary, Problem, Role & team,
+// Approach, Challenges, Solution, Results & impact, Next steps. Fill them in, then they ship.
 const SECTIONS: CaseStudySection[] = [
   { id: "overview", label: "Overview" },
   { id: "the-problem", label: "The Problem" },
+  ...(SHOW_DRAFTS
+    ? [
+        { id: "approach", label: "Approach" },
+        { id: "challenges", label: "Challenges" },
+      ]
+    : []),
   { id: "the-fix", label: "The Fix" },
   { id: "final-screens", label: "Final Screens" },
+  ...(SHOW_DRAFTS
+    ? [
+        { id: "results-impact", label: "Results & Impact" },
+        { id: "next-steps", label: "Next Steps" },
+      ]
+    : []),
   { id: "what-this-demonstrates", label: "What This Demonstrates" },
 ];
 
 const META = [
   { label: "Role", value: ["UX Designer"] },
   { label: "Team", value: ["Solo, unsolicited teardown"] },
+  { label: "Timeline", value: ["Under 1 day"] },
   { label: "Skills", value: ["Loan UX", "Transparency Design"] },
 ];
 
@@ -56,7 +71,7 @@ const FIXES = [
   },
   {
     title: "A limit deduction badge on the number itself.",
-    body: "The dashboard shows the exact amount removed (-₦50,000) directly next to the loan limit, so the change is visible at a glance, not just explained in a sentence someone might skim past.",
+    body: "The dashboard shows the exact amount removed (-$100) directly next to the loan limit, so the change is visible at a glance, not just explained in a sentence someone might skim past.",
   },
 ];
 
@@ -65,14 +80,14 @@ const SCREENS = [
     variant: "before" as const,
     title: "Before",
     label:
-      "Carbon loan dashboard before the redesign: a ₦400,000 loan limit, a Get a loan now button and a repayment history list with Active, Due, Settled and Overdue badges.",
+      "Carbon loan dashboard before the redesign: a $4,000 loan limit, a Get a loan now button and a repayment history list with Active, Due, Settled and Overdue badges.",
     body: "The loan dashboard shows the loan limit, a “Get a loan now” CTA, and a repayment history list with status badges (Active, Due, Settled, Overdue). No explanation appears anywhere for why a limit changed.",
   },
   {
     variant: "after" as const,
     title: "After",
     label:
-      "Carbon loan dashboard after the redesign: a ₦400,000 loan limit with a -₦50,000 deduction badge and a banner reading “Repaid 4 days late. Pay on time to recover it.” above the repayment history.",
+      "Carbon loan dashboard after the redesign: a $4,000 loan limit with a -$100 deduction badge and a banner reading “Repaid 4 days late. Pay on time to recover it.” above the repayment history.",
     body: "The same dashboard now surfaces a reason banner above the limit and a limit-deduction badge inline with the number itself, so the “why” is answered before the borrower has to ask.",
   },
 ];
@@ -175,7 +190,33 @@ export default function CarbonTeardownCaseStudy() {
               Cutting it without saying why doesn’t just confuse someone, it makes them question whether the
               platform is being straight with them at all.
             </p>
+            <DraftNote
+              prompts={[
+                "Back up the homepage claim “A 4.4-star rating was hiding a 2.5-star problem”: which reviews, how many, and when you pulled them. Add a screenshot or a short quote.",
+              ]}
+            />
           </CaseSection>
+
+          <DraftSection
+            id="approach"
+            eyebrow="Approach"
+            title="How I went from complaints to a fix."
+            prompts={[
+              "Your strategy in two or three sentences: what you set out to fix and why.",
+              "What research you did: how many app store reviews you read and what patterns you found.",
+              "Tools or methods you used, if worth naming.",
+            ]}
+          />
+
+          <DraftSection
+            id="challenges"
+            eyebrow="Challenges"
+            title="What made this harder than it looks."
+            prompts={[
+              "One or two real trade-offs, for example explaining a cut without exposing how the credit logic works.",
+              "What you chose not to change, and why.",
+            ]}
+          />
 
           <CaseSection id="the-fix" eyebrow="The Fix" title="Two additions turn a silent cut into an explained one.">
             <p data-reveal className="mt-6 text-[1.0625rem] leading-[1.7] text-ink">
@@ -209,6 +250,26 @@ export default function CarbonTeardownCaseStudy() {
               ))}
             </div>
           </CaseSection>
+
+          <DraftSection
+            id="results-impact"
+            eyebrow="Results & Impact"
+            title="What changed, and how I know."
+            prompts={[
+              "Real numbers only. This is an unsolicited teardown, so use evidence rather than invented KPIs: the review data behind the problem, any feedback you got, or the result you expect the change to drive.",
+              "If anyone at Carbon or a peer reviewed it, add what they said.",
+            ]}
+          />
+
+          <DraftSection
+            id="next-steps"
+            eyebrow="Next Steps"
+            title="What I would do next."
+            prompts={[
+              "What you would test next, and how you would measure it.",
+              "One thing you learned from doing the teardown.",
+            ]}
+          />
 
           <CaseSection
             id="what-this-demonstrates"
