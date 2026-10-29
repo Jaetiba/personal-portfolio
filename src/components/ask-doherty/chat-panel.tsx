@@ -208,6 +208,9 @@ export function ChatPanel({ open, modal, onClose }: Props) {
             <h2 id="ask-doherty-title" className="text-xs font-semibold uppercase tracking-[0.18em] text-ink">
               Doherty
             </h2>
+            <span className="ml-1.5 rounded-[3px] bg-burgundy px-1.5 py-0.5 font-mono text-[0.625rem] font-medium leading-none text-cream">
+              AI
+            </span>
             <button
               type="button"
               onClick={() => setInfoOpen((v) => !v)}
@@ -234,6 +237,7 @@ export function ChatPanel({ open, modal, onClose }: Props) {
             </button>
           </div>
         </div>
+        <p className="-mt-1 px-5 pb-3 text-xs text-muted">Answers from my published work.</p>
         {infoOpen && (
           <p id="doherty-info" className="px-5 pb-4 text-xs leading-relaxed text-muted">
             Doherty is an AI assistant that answers questions about Nifemi&rsquo;s work using what&rsquo;s on

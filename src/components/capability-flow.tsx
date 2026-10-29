@@ -14,9 +14,9 @@ export function CapabilityFlow() {
     <RevealSection className="bg-cream">
       <Container className="pb-20 pt-4 md:pb-28">
         <h2 data-reveal className="font-serif text-4xl font-light tracking-[-0.015em] text-burgundy md:text-5xl">
-          More than one <em>lens</em> on the product.
+          More than one lens on the product.
         </h2>
-        <p data-reveal className="mt-4 max-w-2xl text-muted">
+        <p className="mt-4 max-w-2xl text-muted">
           I bring product, data, design, and AI thinking to the moments where a
           product needs clearer direction.
         </p>

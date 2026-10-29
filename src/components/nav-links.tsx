@@ -55,9 +55,12 @@ export function NavLinks({ variant }: { variant: "desktop" | "mobile" }) {
 
   return navItems.map((item) => {
     const id = sectionId(item.href);
-    const current = isHome
-      ? activeSection === id && "location"
-      : pathname.startsWith("/work") && id === "selected-works" && "page";
+    const isPage = !item.href.includes("#");
+    const current = isPage
+      ? pathname === item.href && "page"
+      : isHome
+        ? activeSection === id && "location"
+        : pathname.startsWith("/work") && id === "selected-works" && "page";
 
     return (
       <li key={item.href}>

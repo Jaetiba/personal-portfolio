@@ -3,8 +3,7 @@ import { RevealSection } from "../reveal-section";
 import { Eyebrow } from "../ui";
 
 /**
- * A case-study section. Uses the homepage's reveal: the title (and any child
- * marked `data-reveal`, e.g. the section's subline) animates in word by word
+ * A case-study section. Uses the homepage's reveal: the title animates in word by word
  * when the section scrolls into view. Eyebrows, images and cards stay static,
  * as on the homepage.
  *

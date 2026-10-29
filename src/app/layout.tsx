@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { Fraunces, JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
+import Script from "next/script";
+import { Analytics } from "@/components/analytics";
 import { AskDohertyProvider } from "@/components/ask-doherty/ask-doherty";
+import { pageMetadata, SITE_URL } from "@/lib/site-metadata";
 import "./globals.css";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
-  style: ["normal", "italic"],
   axes: ["opsz", "SOFT"],
 });
 
@@ -26,10 +28,17 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Nifemi Adetiba — Product Designer",
-  description:
-    "Nifemi Adetiba is a fintech product designer who turns confusing money moments into clear product decisions. Founder of Retour.",
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata({
+    title: "Nifemi Adetiba | Product Designer",
+    description:
+      "Nifemi Adetiba is a fintech product designer who turns confusing money moments into screens people trust. Founder of Retour.",
+    path: "/",
+  }),
 };
+
+// Set in Vercel only (not .env.local), so local development never sends visits.
+const umamiWebsiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -50,6 +59,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to main content
         </a>
         <AskDohertyProvider>{children}</AskDohertyProvider>
+        {umamiWebsiteId && (
+          <>
+            <Script src="https://cloud.umami.is/script.js" data-website-id={umamiWebsiteId} strategy="afterInteractive" />
+            <Analytics />
+          </>
+        )}
       </body>
     </html>
   );
