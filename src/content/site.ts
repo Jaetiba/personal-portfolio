@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import { aboutHasContent } from "./about";
 
 import zenvyraPreview from "@/assets/work/Hero-Zenyra.png";
 import carbonPreview from "@/assets/work/carbon/carbon-redesign.png";
@@ -12,18 +13,23 @@ export const emailAddress = "nadetiba@gmail.com";
 
 export const links = {
   bookCall: "https://calendly.com/nadetiba/30min",
+  telegram: "https://t.me/nifemi_adetiba",
   email: `mailto:${emailAddress}`,
   linkedin: "https://linkedin.com/in/nifemi-adetiba-b17476321",
   github: "https://github.com/Jaetiba",
-  resume: "/Nifemi_Adetiba_Resume.pdf",
+  resume: "/resume.pdf",
 };
 
 /** For links that open in a new tab: Calendly, LinkedIn, and the resume PDF (viewed in-browser, not downloaded). */
 export const newTab = { target: "_blank", rel: "noopener noreferrer" } as const;
 
+/** /about once it has content (always in dev, so it can be filled in); the homepage About section until then. */
+export const aboutHref = aboutHasContent() || process.env.NODE_ENV !== "production" ? "/about" : "/#about";
+
 export const navItems = [
   { label: "Work", href: "/#selected-works" },
-  { label: "About", href: "/#about" },
+  { label: "About", href: aboutHref },
+  { label: "Freelance", href: "/#freelance" },
 ];
 
 export type Project = {
@@ -39,6 +45,8 @@ export type Project = {
   /** Tailwind aspect-ratio class; varies to create the staggered grid. */
   aspect: string;
   image?: StaticImageData;
+  /** The teaser makes a factual claim; it stays hidden until the case study has evidence for it. */
+  claimNeedsEvidence?: boolean;
 };
 
 export const projects: Project[] = [
@@ -57,7 +65,8 @@ export const projects: Project[] = [
     slug: "carbon-teardown",
     name: "Carbon Teardown",
     tag: "Fintech · UX Teardown",
-    teaser: "A 4.4-star rating was hiding a 2.5-star problem.",
+    teaser: "Rated 4.4 on Google Play, yet users kept reporting loan limit cuts with no explanation.",
+    claimNeedsEvidence: true,
     href: "/work/carbon-teardown",
     tone: "bg-[#4b2bd6]",
     toneText: "text-white",

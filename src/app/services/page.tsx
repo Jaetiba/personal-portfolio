@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-metadata";
 import { CapabilityFlow } from "@/components/capability-flow";
 import { EmailLink } from "@/components/email-link";
 import { HowIWork } from "@/components/how-i-work";
@@ -8,11 +9,12 @@ import { SiteHeader } from "@/components/site-header";
 import { ArrowLink, ButtonLink, Container } from "@/components/ui";
 import { links, newTab } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services & Process | Nifemi Adetiba",
   description:
     "Websites and product design for startups, with a clear process from framing the problem to shipping and learning.",
-};
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (
@@ -22,9 +24,9 @@ export default function ServicesPage() {
         <RevealSection as="header" className="bg-cream">
           <Container className="pt-20 pb-8 md:pt-24">
             <h1 data-reveal className="font-serif text-4xl font-light tracking-[-0.02em] text-burgundy md:text-6xl">
-              Services &amp; <em>process</em>
+              Services &amp; process
             </h1>
-            <p data-reveal className="mt-4 max-w-2xl text-muted">
+            <p className="mt-4 max-w-2xl text-muted">
               For founders and teams who need a website or product design done well. Here is what I do and how
               a project runs.
             </p>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { howIUseAi } from "@/content/about-ai";
 import { links, newTab } from "@/content/site";
 import { EmailLink } from "./email-link";
 import { ButtonLink, Container, Eyebrow } from "./ui";
@@ -8,9 +9,9 @@ import headshot from "@/assets/work/headshot.jpeg";
 
 const education = [
   "Computer Science, Covenant University",
-  "Google's Foundations of User Experience (UX) Design — Coursera (issued Dec 2025)",
-  "Start the UX Design Process: Empathize, Define, and Ideate — Coursera (issued Dec 2025)",
-  "Microsoft PL-300 (Power BI Data Analyst Associate) — passed, score 850",
+  "Google's Foundations of User Experience (UX) Design, Coursera (issued Dec 2025)",
+  "Start the UX Design Process: Empathize, Define, and Ideate, Coursera (issued Dec 2025)",
+  "Microsoft PL-300 (Power BI Data Analyst Associate): passed, score 850",
 ];
 
 export function About() {
@@ -31,7 +32,7 @@ export function About() {
           <h2 data-reveal className="font-serif text-3xl font-light tracking-[-0.015em] text-burgundy md:text-4xl">
             About Nifemi
           </h2>
-          <p data-reveal className="mt-5 max-w-3xl leading-relaxed text-muted">
+          <p className="mt-5 max-w-3xl leading-relaxed text-muted">
             I&rsquo;m a Computer Science undergraduate at Covenant University and a
             freelance product designer, currently focused on fintech UX, product
             strategy, and financial analysis. I&rsquo;ve shipped work for startups
@@ -39,6 +40,17 @@ export function About() {
             building toward a career at the intersection of design, product, and
             data.
           </p>
+
+          {howIUseAi.length > 0 && (
+            <div className="mt-10">
+              <h3 className="font-serif text-2xl font-light text-burgundy">How I use AI</h3>
+              <div className="mt-4 max-w-3xl space-y-3 leading-relaxed text-muted">
+                {howIUseAi.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+          )}
 
           <Eyebrow className="mt-8 text-ink">Education</Eyebrow>
           <ul className="mt-3 space-y-1.5 text-sm text-muted">

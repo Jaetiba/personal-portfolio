@@ -59,10 +59,10 @@ body {
   }
 }
 
-/* SplitText word masks: extra room so descenders and italic overhangs aren't clipped. */
+/* SplitText word masks: extra room above and below so ascenders, descenders and wrapped lines aren't clipped. */
 .reveal-word-mask {
-  padding: 0 0.06em 0.12em;
-  margin: 0 -0.06em -0.12em;
+  padding: 0.1em 0.08em 0.3em;
+  margin: -0.1em -0.08em -0.3em;
 }
 
 ::selection {

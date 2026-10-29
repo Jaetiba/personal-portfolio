@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from "react";
 import { ChatPanel, PANEL_ID } from "./chat-panel";
+import { DohertyButton } from "./doherty-button";
 
 type AskDohertyContext = { open: boolean; openPanel: () => void };
 
@@ -32,7 +33,7 @@ const subscribeNarrow = (onChange: () => void) => {
 };
 const isNarrow = () => window.matchMedia(NARROW).matches;
 
-/** Owns the panel state and renders the chat panel once for the page. Opened only from in-page triggers (case studies). */
+/** Owns the panel state and renders the chat panel once for the page. Opened from in-page triggers (case studies) and the floating button. */
 export function AskDohertyProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const returnFocus = useRef<HTMLElement | null>(null);
@@ -59,7 +60,10 @@ export function AskDohertyProvider({ children }: { children: ReactNode }) {
   return (
     <Context.Provider value={{ open, openPanel }}>
       {/* inert while the full-screen panel is open, so focus can't wander behind it */}
-      <div inert={modal}>{children}</div>
+      <div inert={modal}>
+        {children}
+        <DohertyButton open={open} />
+      </div>
       <ChatPanel open={open} modal={modal} onClose={closePanel} />
     </Context.Provider>
   );

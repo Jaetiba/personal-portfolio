@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
-import { links, newTab } from "@/content/site";
+import { aboutHref, links, newTab } from "@/content/site";
 import { EmailLink } from "./email-link";
 import { Container, Eyebrow, NewTabHint } from "./ui";
 import { RevealSection } from "./reveal-section";
@@ -9,7 +9,7 @@ type FooterLink = { label: string; href: string; newTab?: boolean };
 
 const explore: FooterLink[] = [
   { label: "Selected Work", href: "/#selected-works" },
-  { label: "About", href: "/#about" },
+  { label: "About", href: aboutHref },
   { label: "Freelance projects", href: "/services" },
 ];
 
@@ -54,7 +54,7 @@ function LinkColumn({ title, items }: { title: string; items: FooterLink[] }) {
 
 export function SiteFooter() {
   return (
-    <footer className="bg-night text-cream">
+    <footer data-track-location="footer" className="bg-night text-cream">
       <Container className="pt-20 md:pt-24">
         <div className="grid gap-12 md:grid-cols-3">
           <div>
@@ -69,12 +69,12 @@ export function SiteFooter() {
 
         {/* Revealed on its own: it sits well below the footer's top edge. */}
         <RevealSection as="div" className="mt-16 border-t border-cream/15 pt-12 md:mt-24 md:pt-16">
-          <p data-reveal className="font-serif text-[2.75rem] font-light leading-[1.02] tracking-[-0.025em] sm:text-6xl lg:text-[5.5rem]">
-            Let&rsquo;s build something <em>worth showing off</em>
+          <p data-reveal className="text-balance font-serif text-[2.75rem] font-light leading-[1.02] tracking-[-0.025em] sm:text-6xl lg:text-[5.5rem]">
+            Let&rsquo;s build something worth showing off
           </p>
         </RevealSection>
 
-        <div className="mt-10 flex items-center justify-between pt-8 pb-10 font-mono text-[11px] uppercase tracking-[0.14em] text-cream/50">
+        <div className="mt-10 flex items-center justify-between pt-8 pb-24 font-mono text-[11px] uppercase tracking-[0.14em] text-cream/50">
           <p>&copy; 2026 Nifemi Adetiba.</p>
           <a href="#top" className="inline-flex items-center gap-1.5 transition-colors hover:text-cream pointer-coarse:min-h-11">
             Back to top

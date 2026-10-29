@@ -42,3 +42,6 @@ next-env.d.ts
 
 # design references (local only)
 /design-reference/
+
+# keep the example file tracked
+!.env.example

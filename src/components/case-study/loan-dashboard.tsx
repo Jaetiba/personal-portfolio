@@ -55,7 +55,7 @@ export function LoanDashboardPhone({ variant, label }: { variant: "before" | "af
     >
       {/* The bezel's screen is transparent; this is the white glass under it. */}
       <div aria-hidden className="absolute bg-white" style={{ inset: "2.18% 5.18%" }} />
-      <Image src={phoneFrame} alt="" fill sizes="(min-width: 768px) 424px, 90vw" className="pointer-events-none" />
+      <Image src={phoneFrame} alt="" fill quality={90} unoptimized sizes="(min-width: 768px) 424px, 90vw" className="pointer-events-none" />
 
       <div aria-hidden className="absolute inset-0 font-sans text-black" style={{ fontSize: cq(14) }}>
         {/* Status bar */}

@@ -54,7 +54,8 @@ export function MobileMenu({ children }: { children: ReactNode }) {
         id={MENU_ID}
         hidden={!open}
         onClick={(event) => {
-          if ((event.target as HTMLElement).closest("a, button")) setOpen(false);
+          const hit = (event.target as HTMLElement).closest("a, button");
+          if (hit && !hit.hasAttribute("data-menu-keep")) setOpen(false);
         }}
         className="absolute top-12 right-0 w-60 border border-line bg-paper p-5"
       >

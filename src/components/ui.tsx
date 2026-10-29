@@ -31,6 +31,11 @@ const buttonVariants: Record<Variant, string> = {
   cream: "bg-cream text-burgundy hover:bg-paper",
 };
 
+/** Class string for anything that should look like a ButtonLink (e.g. the email popover trigger). */
+export function buttonClass(variant: Variant = "burgundy", extra = "") {
+  return `inline-flex items-center justify-center rounded-[3px] px-4 py-2.5 text-sm font-medium transition-colors pointer-coarse:min-h-11 ${buttonVariants[variant]} ${extra}`;
+}
+
 export function ButtonLink({
   variant = "burgundy",
   className = "",
