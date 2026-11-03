@@ -7,4 +7,4 @@
 export const heroEyebrow = "Focused on fintech UX, product strategy and financial analysis.";
 
 /** Line under the "Selected Works" heading. */
-export const worksSubtitle = "Three projects: what I decided, what I rejected, and why.";
+export const worksSubtitle = "Four projects: what I decided, what I rejected, and why.";

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site-metadata";
 import { CaseStudyPage } from "@/components/case-study/case-study-page";
+import { CompareRow } from "@/components/case-study/compare-row";
 import { LoanDashboardPhone } from "@/components/case-study/loan-dashboard";
 
 import hero from "@/assets/work/carbon/carbon-redesign.webp";
@@ -46,11 +47,21 @@ export default function CarbonTeardownCaseStudy() {
       }}
       question="How do you turn a loan limit cut from a silent penalty into something a borrower can actually trust?"
       evidenceRequired
-      screens={SCREENS.map(({ variant, title, label }) => ({
-        id: variant,
-        title,
-        media: <LoanDashboardPhone variant={variant} label={label} />,
-      }))}
+      screens={[
+        {
+          id: "before-after",
+          title: "Before and after",
+          media: (
+            <CompareRow
+              states={SCREENS.map(({ variant, title, label }) => ({
+                id: variant,
+                label: title,
+                media: <LoanDashboardPhone variant={variant} label={label} />,
+              }))}
+            />
+          ),
+        },
+      ]}
     />
   );
 }

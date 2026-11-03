@@ -8,6 +8,9 @@
  */
 export type CaseDecision = { chosen: string; rejected: string; why: string };
 
+/** A review quoted on the page. `text` must match the screenshot word for word. */
+export type CaseQuote = { name: string; store: string; date: string; text: string };
+
 export type CaseStudyContent = {
   /** Status pill under the title: live, waitlist, concept, or your own wording. Empty shows a dev-only placeholder. */
   status: string;
@@ -17,6 +20,12 @@ export type CaseStudyContent = {
   /** Carbon only: which reviews, how many, when pulled. Backs the homepage claim. */
   evidence: string[];
   constraints: string[];
+  /** Optional: reviews quoted under the evidence. Only quotes with a matching screenshot belong here. */
+  quotes?: CaseQuote[];
+  /** Optional: a short label above the quotes saying what they support. */
+  quotesLabel?: string;
+  /** Optional: a numbered "What I changed" list shown at the top of Decisions. */
+  changes?: string[];
   /** Two or three. A decision shows in production only when all three fields are filled. */
   decisions: CaseDecision[];
   /** Optional: rejection and error states. Hidden everywhere when empty. */
@@ -39,8 +48,27 @@ export const caseStudies: Record<string, CaseStudyContent> = {
       "Zenvyra’s entire value proposition rests on verification. Without it, listings compete on price. With it, they compete on trust.",
     ],
     evidence: [],
-    constraints: [],
-    decisions: [],
+    constraints: [
+      "Eight weeks, with two developers and me as the only designer.",
+      "Agents in Lagos are licensed and regulated, so verification had to rest on real credentials: license type, LASRERA permit and ESVARBON registration.",
+    ],
+    decisions: [
+      {
+        chosen: "Verification built on real regulatory credentials: license type, LASRERA permit and ESVARBON registration.",
+        rejected: "",
+        why: "In Lagos, agents are licensed and regulated. These credentials separate a real agent from a listing name.",
+      },
+      {
+        chosen: "A Verified Only toggle inside the primary search bar, next to the price and location filters.",
+        rejected: "",
+        why: "Most platforms verify agents after a buyer has already fallen for a listing, when trust is no longer optional but urgent. This lets a buyer filter out unverified listings before they see a single photo.",
+      },
+      {
+        chosen: "The verification process shown as five visible steps, from submission to approval within 24 hours, with a short FAQ underneath.",
+        rejected: "",
+        why: "A badge earns trust only if people understand what it took to get there.",
+      },
+    ],
     rejectionStates: [],
     captions: {
       "verification-lagos":
@@ -81,26 +109,98 @@ export const caseStudies: Record<string, CaseStudyContent> = {
       "App index listing of Carbon on Google Play showing a 4.4 review score, checked 29 Oct 2026: https://index.interceptd.com/detail/app/com.lenddo.mobile.paylater",
       "Nairametrics, Aug 2022, “Review: Carbon is a great loan app but has issues with recent update”, which quotes three users reporting reduced loan limits or denied top-ups: https://nairametrics.com/2022/08/23/review-carbon-is-a-great-loan-app-but-has-issues-with-recent-update/",
     ],
-    constraints: [],
+    constraints: ["Solo, unsolicited teardown, done in under a day."],
     decisions: [
       {
         chosen:
-          "A reason banner, inline with the limit. When a limit changes, the dashboard now states why in plain language: “Repaid 4 days late. Pay on time to recover it.” No digging through a notifications tab, no contacting support to ask what happened, the explanation sits right where the number changed.",
+          "A reason banner, inline with the limit. When a limit changes, the dashboard now states why in plain language: “Repaid 4 days late. Pay on time to recover it.”",
         rejected: "",
-        why: "",
+        why: "No digging through a notifications tab, no contacting support to ask what happened. The explanation sits right where the number changed.",
       },
       {
         chosen:
-          "A limit deduction badge on the number itself. The dashboard shows the exact amount removed (-$100) directly next to the loan limit, so the change is visible at a glance, not just explained in a sentence someone might skim past.",
+          "A limit deduction badge on the number itself. The dashboard shows the exact amount removed (-$100) directly next to the loan limit.",
         rejected: "",
-        why: "",
+        why: "The change is visible at a glance, not just explained in a sentence someone might skim past.",
       },
     ],
     rejectionStates: [],
-    captions: {},
+    captions: {
+      "before-after":
+        "Before, the limit was a smaller number with no explanation. After, a -$100 badge shows what was removed and a banner says why: “Repaid 4 days late. Pay on time to recover it.”",
+    },
     outcome: [],
     outcomeLists: [],
     differently: [],
+  },
+
+  "shuttlers-teardown": {
+    status: "*This is an unsolicited design.",
+    context: [
+      "Shuttlers is a Lagos app that lets commuters book a seat on a shared shuttle bus and track it to their stop. Most riders are office workers on fixed schedules, so a late or missed bus has a real cost.",
+    ],
+    problem: [
+      "1. The arrival time was often wrong, and it wasn’t clear when the rider’s signal was too weak to track the bus.",
+      "2. A single fixed number was misleading, because the bus usually came earlier or later.",
+      "3. There was no fallback if the rider missed the bus.",
+      "Why it matters (hypothesis): Missing a bus with no way to recover is extremely frustrating for an office worker whose chance of being late just went up. The redesign aims to make missing the bus less likely, and to give the rider a next step when it happens anyway.",
+    ],
+    evidence: [
+      "What I noticed: I found the problems in App Store and Google Play reviews, then checked them against the tracking screen riders see while waiting. I used AI to help sort reviews; the evidence is the reviews themselves.",
+      "Shuttlers is well rated (4.6 on Google Play). These reviews point to where the experience breaks: tracking and what happens after a missed bus.",
+    ],
+    constraints: [
+      "Network data in Nigeria is too unreliable to trust an exact arrival time.",
+      "This was unsolicited, so I had no trip data and no usage data.",
+    ],
+    quotesLabel: "From the reviews: tracking breaks",
+    quotes: [
+      {
+        name: "Obi Comfort",
+        store: "Google Play",
+        date: "April 13, 2026",
+        text: "there are times where I am trying to track my bus and I have to start uninstalling and reinstalling",
+      },
+    ],
+    changes: [
+      "A time range instead of one number (for example 7 to 9 min). A range is right more often, so riders can plan around it.",
+      "A “signal lost” state: a dashed route line and a tag, with the position estimated from the bus’s average speed before the signal dropped and the distance left.",
+      "A recovery path after a missed bus: book the next bus or get help.",
+    ],
+    decisions: [
+      {
+        chosen: "Show a range, not a single number.",
+        rejected: "Predicting the exact arrival time.",
+        why: "Network data in Nigeria is too unreliable to make an exact time trustworthy. A range is right more often, so riders can plan around it.",
+      },
+    ],
+    rejectionStates: [],
+    captions: {
+      "before-after": "Before and after: the single “8 min” becomes a 7 to 9 min range, with a rebook option if the bus is late or missed.",
+      "no-signal": "Active tracking beside the signal lost state: a dashed route, a last seen marker and an estimate of about 10 min.",
+    },
+    outcome: ["Not tested. This was unsolicited, so there is no usage data yet."],
+    outcomeLists: [
+      {
+        title: "What I’m unsure about",
+        items: [
+          "The range might be too narrow. The real gap between predicted and actual arrival could be much wider, and I’d need trip data to set it.",
+          "The speed-based estimate, because traffic, police stops and other delays can make it wrong.",
+        ],
+      },
+      {
+        title: "How I would test it",
+        items: [
+          "Test with a few office workers across good signal, weak signal, bus on time and bus late.",
+          "Measure how often the bus arrives inside the range, and whether riders understand the “signal lost” state without help.",
+          "If the bus arrives outside the range more than 20% of the time, I’d widen it.",
+          "If the signal-lost estimate is off by more than a minute on about 30% of trips or more, I’d rethink that approach, because riders get left behind over a single minute.",
+        ],
+      },
+    ],
+    differently: [
+      "With access to Shuttlers' trip data, I would first compare predicted and actual arrival times across a few hundred trips, including trips where the signal dropped. That shows how wide the range should be and whether the signal-lost estimate is good enough to ship. I would ship the recovery option (book another bus or call support) either way, because the reviews already show riders need a way out after a missed bus. If the estimate keeps missing, I would remove it completely and show \"Vehicle last seen [time] ago\" with the distance left when it was last checked. That is less helpful than a guess, but it is always true, and a wrong guess can cost a rider the bus.",
+    ],
   },
 
   auratradebot: {
@@ -113,7 +213,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
       "Trust isn’t a feature you bolt on after launch. It’s the thing that determines whether someone even gets past the landing page. For AURA TradeBot, the design challenge wasn’t making the bot smarter; it was making it legible enough that a skeptical user would give it a chance in the first place.",
     ],
     evidence: [],
-    constraints: [],
+    constraints: ["A team of two: me as the designer and one frontend developer."],
     decisions: [
       {
         chosen:
@@ -123,13 +223,16 @@ export const caseStudies: Record<string, CaseStudyContent> = {
       },
       {
         chosen:
-          "Monitor with clarity: see what the bot is doing, and why. The monitoring dashboard doesn’t just show profit and loss. It surfaces the bot’s reasoning: why it entered a position, what signal triggered a sell, where the user’s parameters constrained a decision it would have otherwise made. Every action links back to a rule the user set, so nothing feels like a black box.",
+          "Monitor with clarity: see what the bot is doing, and why. The monitoring dashboard doesn’t just show profit and loss. It surfaces the bot’s reasoning: why it entered a position, what signal triggered a sell, where the user’s parameters constrained a decision it would have otherwise made.",
         rejected: "",
-        why: "",
+        why: "Every action links back to a rule the user set, so nothing feels like a black box.",
       },
     ],
     rejectionStates: [],
-    captions: {},
+    captions: {
+      "monitoring-dashboard":
+        "The monitoring dashboard doesn’t just show profit and loss. It surfaces the bot’s reasoning: why it entered a position, what signal triggered a sell, where the user’s parameters constrained a decision it would have otherwise made.",
+    },
     outcome: [],
     outcomeLists: [],
     differently: [],

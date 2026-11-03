@@ -1,6 +1,7 @@
 ## Selected Works
 - Zenvyra (proptech, trust & verification): "How do you get strangers to trust an agent they've never met?"
 - Carbon Teardown (fintech UX teardown): "Rated 4.4 on Google Play, yet users kept reporting loan limit cuts with no explanation."
+- Shuttlers Teardown (mobility UX teardown): "What should a bus app say when it can't tell where the bus is?"
 - HSL Hub (startup community dashboard): "Rebuilding a community's home base from the ground up."
 - Retour (founder-led fintech): "What if a flight refund didn't take months to land?"
 - AURA TradeBot (fintech UX, automated trading): "Designing trust into an automated trading bot." Status: launched, since discontinued by the team.
@@ -33,3 +34,11 @@ Final screens: Landing Page Hero ("Trade automatically. Stay in control."), Moni
 What this demonstrates: trust built into the product, not bolted on after.
 For founders: designed a full trust-building funnel for a product category people are inherently skeptical of, from first landing to live trading. The progression from paper trading to live execution gives users control at every step, turning a high-friction signup into a gradual commitment.
 For recruiters: shows fintech UX judgment applied to a high-stakes product (automated money movement). The design decisions here are about reducing risk with real money, not styling a dashboard.
+
+## Shuttlers Teardown case study (/work/shuttlers-teardown)
+Mobility UX, unsolicited teardown, October 2026, market: Nigeria (Lagos). Shuttlers is a Lagos app for booking a seat on a shared shuttle bus and tracking it to your stop; most riders are office workers on fixed schedules, so a late or missed bus has a real cost. Nothing was tested: it was unsolicited, so there is no usage data.
+Problems: the arrival time was often wrong and it wasn't clear when the rider's signal was too weak to track the bus; a single fixed number misled because the bus usually came earlier or later; there was no fallback after a missed bus. Found in App Store and Google Play reviews, then checked against the tracking screen; AI helped sort reviews, the reviews are the evidence. Shuttlers is well rated (4.6 on Google Play); the reviews point to tracking and what happens after a missed bus.
+Changes: 1) a time range (for example 7 to 9 min) instead of one number, because a range is right more often so riders can plan around it; 2) a "signal lost" state with a dashed route line and a tag, the position estimated from the bus's average speed before the signal dropped and the distance left; 3) a recovery path after a missed bus: rebook the next bus or get help.
+Rejected: predicting the exact arrival time, because network data in Nigeria is too unreliable to make it trustworthy.
+Unsure: the range might be too narrow (trip data would be needed to set it); the speed-based estimate can be wrong because of traffic, police stops and other delays.
+Test plan: a few office workers across good signal, weak signal, bus on time and bus late. Measure how often the bus arrives inside the range and whether riders understand "signal lost" without help. If the bus arrives outside the range more than 20% of the time, widen it. If the signal-lost estimate is off by more than a minute on about 30% of trips or more, rethink it, because riders get left behind over a single minute.

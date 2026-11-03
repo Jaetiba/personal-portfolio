@@ -31,6 +31,8 @@ type Props = {
   screens: CaseScreen[];
   /** Extra material after the last screen, inside "Final screens". */
   screensExtra?: ReactNode;
+  /** Extra material at the end of "Problem", after the evidence and quotes (e.g. process screenshots). */
+  problemExtra?: ReactNode;
   /** Whether the Problem section must carry evidence for a homepage claim (Carbon). */
   evidenceRequired?: boolean;
 };
@@ -72,9 +74,11 @@ function DraftBlock({ text = DRAFT }: { text?: string }) {
 }
 
 /** Shared case study layout: Context, Problem, Constraints, Decisions, Rejection states, Final screens, Outcome, What I would do differently. */
-export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, screens, screensExtra, evidenceRequired }: Props) {
+export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, screens, screensExtra, problemExtra, evidenceRequired }: Props) {
   const c = caseStudies[slug];
   const decisions = SHOW_DRAFTS ? c.decisions : c.decisions.filter(isCompleteDecision);
+  const changes = c.changes ?? [];
+  const quotes = c.quotes ?? [];
   const hasOutcome = filled(c.outcome) || c.outcomeLists.length > 0;
 
   // Which standard sections appear: filled ones always, empty ones only in dev (as drafts).
@@ -82,7 +86,7 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
     { id: "overview", label: "Overview", show: true },
     { id: "problem", label: "Problem", show: filled(c.problem) || SHOW_DRAFTS },
     { id: "constraints", label: "Constraints", show: filled(c.constraints) || SHOW_DRAFTS },
-    { id: "decisions", label: "Decisions", show: decisions.length > 0 || SHOW_DRAFTS },
+    { id: "decisions", label: "Decisions", show: decisions.length > 0 || changes.length > 0 || SHOW_DRAFTS },
     { id: "rejection-states", label: "Rejection and error states", show: filled(c.rejectionStates) },
     { id: "final-screens", label: "Final screens", show: true },
     { id: "outcome", label: "Outcome and status", show: hasOutcome || SHOW_DRAFTS },
@@ -186,6 +190,22 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
                   )}
                 </div>
               )}
+              {quotes.length > 0 && c.quotesLabel && (
+                <p className="mt-8 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">{c.quotesLabel}</p>
+              )}
+              {quotes.length > 0 && (
+                <ul className={`${c.quotesLabel ? "mt-4" : "mt-8"} grid gap-6 md:grid-cols-2`}>
+                  {quotes.map((q) => (
+                    <li key={q.name + q.date} className="border border-line bg-paper p-6">
+                      <blockquote className="font-serif text-xl font-light leading-snug text-burgundy">“{q.text}”</blockquote>
+                      <p className="mt-4 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">
+                        {q.name} · {q.store} · {q.date}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {problemExtra}
             </CaseSection>
           )}
 
@@ -197,6 +217,16 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
 
           {show("decisions") && (
             <CaseSection id="decisions" title="Decisions">
+              {changes.length > 0 && (
+                <>
+                  <p className="mt-6 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">What I changed</p>
+                  <ol className="mt-4 list-decimal space-y-3 pl-6 text-[1.0625rem] leading-[1.7] text-ink">
+                    {changes.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ol>
+                </>
+              )}
               {decisions.length > 0 ? (
                 <ul className="mt-8 space-y-6">
                   {decisions.map((d, i) => (
@@ -204,7 +234,7 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
                   ))}
                 </ul>
               ) : (
-                <DraftBlock />
+                changes.length === 0 && <DraftBlock />
               )}
             </CaseSection>
           )}

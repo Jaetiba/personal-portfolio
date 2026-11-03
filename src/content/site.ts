@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
 import { aboutHasContent } from "./about";
 
+import shuttlersPreview from "@/assets/work/shuttlers/shuttlers-redesign-1.png";
 import zenvyraPreview from "@/assets/work/Hero-Zenyra.png";
 import carbonPreview from "@/assets/work/carbon/carbon-redesign.png";
 import hslPreview from "@/assets/work/HSL-Hero-Light.png";
@@ -50,6 +51,17 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "shuttlers-teardown",
+    name: "Shuttlers Teardown",
+    tag: "Mobility · UX Teardown",
+    teaser: "What should a bus app say when it can’t tell where the bus is?",
+    href: "/work/shuttlers-teardown",
+    tone: "bg-[#22e884]",
+    toneText: "text-ink",
+    aspect: "aspect-[4/3]",
+    image: shuttlersPreview,
+  },
   {
     slug: "zenvyra",
     name: "Zenvyra",

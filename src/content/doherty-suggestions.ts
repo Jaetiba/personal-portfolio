@@ -54,6 +54,16 @@ const BY_PATH: Record<string, DohertySuggestions> = {
       "Tell me about this project",
     ],
   },
+  "/work/shuttlers-teardown": {
+    placeholder: "Ask about this project...",
+    starters: [
+      "Why a time range instead of one number?",
+    ],
+    followUps: [
+      "Tell me about this project",
+      "How would you test this?",
+    ],
+  },
   "/work/auratradebot": {
     placeholder: "Ask about this project...",
     starters: [
