@@ -40,24 +40,7 @@ export const about: AboutContent = {
       "I’m a second year computer science student at Covenant University in Ota, Nigeria. I design digital products from 0 to 1, and I specialise in fintech products and product redesigns.",
     lookingFor: "Part-time remote roles and freelance work.",
   },
-  principles: [
-    {
-      principle: "I give updates on progress and raise any blockers I hit.",
-      showedUp: "",
-      wentWrong: "",
-    },
-    {
-      principle: "I take feedback, think it over, and iterate if it makes sense.",
-      showedUp: "",
-      wentWrong: "",
-    },
-    {
-      principle:
-        "When I disagree with someone, I try to see it from their side and reason with them. If neither of us backs down, we find a middle ground or escalate it.",
-      showedUp: "",
-      wentWrong: "",
-    },
-  ],
+  principles: [],
   path: [
     {
       when: "Mar 2023 to Aug 2025",
@@ -81,7 +64,7 @@ export const about: AboutContent = {
     },
     {
       when: "Aug 2026 to now",
-      did: "I founded Retour, a fintech startup. I lead a 6-person team toward a pilot launch and own the Figma design system and core flows.",
+      did: "I founded Retour, a fintech startup. We are a team of two now, building toward a pilot launch, and I own the Figma design system and core flows.",
       changed: "",
     },
   ],
@@ -89,7 +72,7 @@ export const about: AboutContent = {
   scrapLab: [],
   now: {
     learning: "Time management and prioritisation, by balancing school, career, personal life and Retour.",
-    building: "Retour, a fintech startup. I lead a 6-person team toward a pilot launch.",
+    building: "Retour, a fintech startup. We are a team of two, working toward a pilot launch.",
     availability: "15 to 20 hours a week, for part-time remote roles and freelance work.",
   },
 };
