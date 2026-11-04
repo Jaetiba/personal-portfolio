@@ -46,6 +46,7 @@ const BY_PATH: Record<string, DohertySuggestions> = {
       "Tell me about this project",
       "What was broken before the redesign?",
       "What did you actually change?",
+      "Why show how to raise the limit, not only why it dropped?",
     ],
     followUps: [
       "What was your role on this?",

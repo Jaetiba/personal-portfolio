@@ -49,8 +49,10 @@ export const caseStudies: Record<string, CaseStudyContent> = {
     ],
     evidence: [],
     constraints: [
-      "Eight weeks, with two developers and me as the only designer.",
-      "Agents in Lagos are licensed and regulated, so verification had to rest on real credentials: license type, LASRERA permit and ESVARBON registration.",
+      "Time: school and classes took most of my week.",
+      "No budget.",
+      "No user access, so research was a quick survey, not interviews.",
+      "The client's brief was vague, so I had to define the problem myself.",
     ],
     decisions: [
       {
@@ -95,21 +97,33 @@ export const caseStudies: Record<string, CaseStudyContent> = {
       },
       { title: "In progress when it paused", items: ["Implementation handoff", "Production validation"] },
     ],
-    differently: [],
+    differently: [
+      "I would make the design system sleeker. I would also draw a user flow diagram at the start, to avoid the confusion the client's vague brief caused me.",
+    ],
   },
 
   "carbon-teardown": {
     status: "*This is an unsolicited design.",
-    context: ["Solo teardown, prompted by recurring app store complaints about unexplained limit cuts."],
+    context: [
+      "A teardown of Carbon’s loan limit reduction experience.",
+      "Solo teardown, prompted by recurring app store complaints about unexplained limit cuts.",
+      "The fix: A pill on the limit shows how much was removed, plus one line on why it dropped and how to raise it again.",
+    ],
     problem: [
-      "Borrowers on Carbon were seeing their loan limit drop between visits with nothing on screen to say why. No banner, no note, no link to an explanation, just a smaller number where a bigger one used to be. Reviews on the app store confirmed it wasn’t a one-off complaint: users assumed the app was broken, or worse, that the platform was quietly working against them.",
-      "A loan limit isn’t just a number. It’s a signal of trust between the platform and the borrower. Cutting it without saying why doesn’t just confuse someone, it makes them question whether the platform is being straight with them at all.",
+      "Loan limit drops come with no explanation, so users can’t tell why it happened or what to do.",
+      "What I noticed: Found in user reviews.",
+      "Why it matters (hypothesis, untested): Users feel confused when their limit drops. The question in their head is “why did my limit just drop?”",
     ],
     evidence: [
       "App index listing of Carbon on Google Play showing a 4.4 review score, checked 29 Oct 2026: https://index.interceptd.com/detail/app/com.lenddo.mobile.paylater",
       "Nairametrics, Aug 2022, “Review: Carbon is a great loan app but has issues with recent update”, which quotes three users reporting reduced loan limits or denied top-ups: https://nairametrics.com/2022/08/23/review-carbon-is-a-great-loan-app-but-has-issues-with-recent-update/",
     ],
     constraints: ["Solo, unsolicited teardown, done in under a day."],
+    changes: [
+      "Added a pill showing how much the limit was reduced.",
+      "Added one line on why it dropped.",
+      "Added a line on how to raise it back.",
+    ],
     decisions: [
       {
         chosen:
@@ -120,18 +134,34 @@ export const caseStudies: Record<string, CaseStudyContent> = {
       {
         chosen:
           "A limit deduction badge on the number itself. The dashboard shows the exact amount removed (-$100) directly next to the loan limit.",
-        rejected: "",
+        rejected: "A warning icon next to the limit. It cluttered the UI.",
         why: "The change is visible at a glance, not just explained in a sentence someone might skim past.",
       },
     ],
     rejectionStates: [],
     captions: {
       "before-after":
-        "Before, the limit was a smaller number with no explanation. After, a -$100 badge shows what was removed and a banner says why: “Repaid 4 days late. Pay on time to recover it.”",
+        "After the redesign, a pill shows how much the limit was reduced. One line says why it dropped. One line says how to raise it back.",
     },
-    outcome: [],
-    outcomeLists: [],
-    differently: [],
+    outcome: ["Untested and unsolicited. I have no data from Carbon, so nothing here is measured."],
+    outcomeLists: [
+      {
+        title: "What I’m unsure about",
+        items: [
+          "I would need interviews to understand exactly how users feel, and a walkthrough of exactly how the app handles limit reductions, not just reviews.",
+        ],
+      },
+      {
+        title: "How I would test it",
+        items: [
+          "Release it to a small group of users first.",
+          "A 50% drop in loan-limit complaints reaching support would tell me it worked.",
+        ],
+      },
+    ],
+    differently: [
+      "I would start with interviews and a walkthrough of how the app handles limit reductions, then design. This version started from reviews alone, and I built it in under a day.",
+    ],
   },
 
   "shuttlers-teardown": {
