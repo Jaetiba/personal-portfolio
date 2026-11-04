@@ -81,7 +81,7 @@ export const about: AboutContent = {
     },
     {
       when: "Aug 2026 to now",
-      did: "I founded Retour, a fintech startup. I lead a 6-person team toward a pilot launch and own the Figma design system and core flows.",
+      did: "I founded Retour, a fintech startup. There are two of us, working toward a pilot launch, and I own the Figma design system and core flows.",
       changed: "",
     },
   ],
@@ -89,7 +89,7 @@ export const about: AboutContent = {
   scrapLab: [],
   now: {
     learning: "Time management and prioritisation, by balancing school, career, personal life and Retour.",
-    building: "Retour, a fintech startup. I lead a 6-person team toward a pilot launch.",
+    building: "Retour, a fintech startup. There are two of us, working toward a pilot launch.",
     availability: "15 to 20 hours a week, for part-time remote roles and freelance work.",
   },
 };

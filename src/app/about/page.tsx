@@ -29,11 +29,14 @@ const card = "border border-line bg-paper p-6";
 export default function AboutPage() {
   const { opening, principles, path, offScreen, scrapLab, now } = about;
 
-  const principleCards = principles.filter((p) => filled(p.principle) || filled(p.showedUp) || filled(p.wentWrong)).slice(0, 3);
-  const pathItems = path.filter((p) => filled(p.when) || filled(p.did) || filled(p.changed));
+  // In production a card or entry needs its required fields; in dev any filled field keeps it visible so drafts show.
+  const principleCards = principles
+    .filter((p) => (SHOW_DRAFTS ? filled(p.principle) || filled(p.showedUp) || filled(p.wentWrong) : filled(p.principle) && filled(p.showedUp) && filled(p.wentWrong)))
+    .slice(0, 3);
+  const pathItems = path.filter((p) => (SHOW_DRAFTS ? filled(p.when) || filled(p.did) || filled(p.changed) : filled(p.when) && filled(p.did)));
   const blocks = offScreen.blocks.filter(filled);
   const labCards = scrapLab
-    .filter((c) => filled(c.name) || filled(c.what) || filled(c.learned) || filled(c.link) || c.image)
+    .filter((c) => (SHOW_DRAFTS ? filled(c.name) || filled(c.what) || filled(c.learned) || filled(c.link) || c.image : filled(c.name) && filled(c.what) && filled(c.learned)))
     .slice(0, 6);
 
   return (
@@ -235,7 +238,9 @@ export default function AboutPage() {
                     ["Building", now.building],
                     ["Availability", now.availability],
                   ] as const
-                ).map(([name, value]) => (
+                )
+                  .filter(([, value]) => SHOW_DRAFTS || filled(value))
+                  .map(([name, value]) => (
                   <div key={name}>
                     <dt className={label}>{name}</dt>
                     <dd className="mt-2">
