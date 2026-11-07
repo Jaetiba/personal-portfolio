@@ -8,6 +8,7 @@ import hslPreview from "@/assets/work/HSL-Hero-Light.png";
 import retourPreview from "@/assets/work/Retour-Preview.png";
 import taxnovaPreview from "@/assets/work/taxnova-hero (1).png";
 import auraPreview from "@/assets/work/aura-hero.png";
+import loopPreview from "@/assets/work/loop/loop-logo-green.png";
 
 // TODO: switch to the custom-domain address once it's set up.
 export const emailAddress = "nadetiba@gmail.com";
@@ -46,6 +47,10 @@ export type Project = {
   /** Tailwind aspect-ratio class; varies to create the staggered grid. */
   aspect: string;
   image?: StaticImageData;
+  /** How the image fills the card tile; "contain" keeps a logo from being cropped. Defaults to cover. */
+  fit?: "cover" | "contain";
+  /** Accessible description of the card image. Defaults to empty (decorative). */
+  imageAlt?: string;
   /** The teaser makes a factual claim; it stays hidden until the case study has evidence for it. */
   claimNeedsEvidence?: boolean;
 };
@@ -117,6 +122,19 @@ export const projects: Project[] = [
     toneText: "text-white",
     aspect: "aspect-[7/5]",
     image: auraPreview,
+  },
+  {
+    slug: "loop",
+    name: "Loop",
+    tag: "Product Design and Management",
+    teaser: "Tracking and proof of delivery for Nigerian sellers who use riders they already trust. I led product and design direction.",
+    href: "/work/loop",
+    tone: "bg-[#316c51]",
+    toneText: "text-white",
+    aspect: "aspect-[7/5]",
+    image: loopPreview,
+    fit: "contain",
+    imageAlt: "Loop logo",
   },
   {
     slug: "taxnova",
