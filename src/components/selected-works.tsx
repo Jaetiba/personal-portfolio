@@ -12,10 +12,10 @@ function ProjectCard({ project, wide, priority = false }: { project: Project; wi
   const tile = project.image ? (
     <Image
       src={project.image}
-      alt=""
+      alt={project.imageAlt ?? ""}
       fill
       sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
-      className="object-cover"
+      className={project.fit === "contain" ? "object-contain" : "object-cover"}
       priority={priority}
     />
   ) : (
