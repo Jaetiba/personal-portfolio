@@ -32,6 +32,15 @@ export type CaseStudyContent = {
   rejectionStates: string[];
   /** Your reasoning for each final screen, by screen id. Separate paragraphs with a blank line. */
   captions: Record<string, string>;
+  /** Optional: stat blocks shown after the overview, in the same style as Loop's Impact section. */
+  impact?: { numeral: string; label: string; count?: number }[];
+  /** Optional: a short research section after Constraints, with stat blocks in the Impact style. */
+  research?: {
+    heading: string;
+    intro: string;
+    stats: { numeral: string; label: string }[];
+    closing: string;
+  };
   /** Honest outcome. No invented KPIs. */
   outcome: string[];
   /** Optional titled lists shown with the outcome. */
@@ -41,7 +50,23 @@ export type CaseStudyContent = {
 
 export const caseStudies: Record<string, CaseStudyContent> = {
   zenvyra: {
-    status: "Design complete · Engagement paused before launch",
+    status: "Design delivered · Client owns the build",
+    impact: [
+      { numeral: "8", label: "weeks, solo designer, from vague brief to full flow", count: 8 },
+      { numeral: "5", label: "steps that make verification visible", count: 5 },
+      { numeral: "3", label: "regulatory credentials checked (license type, LASRERA permit, ESVARBON registration)", count: 3 },
+    ],
+    research: {
+      heading: "Eight answers, enough to point the design at trust",
+      intro:
+        "With no user access and no budget, I ran a short survey in early June 2026. Eight people answered, across Lagos, Abuja, Kaduna and Port Harcourt. It is directional, not proof, but the pattern was clear.",
+      stats: [
+        { numeral: "4 of 8", label: "had lost money to a real estate scam, or knew someone close who had" },
+        { numeral: "6 of 8", label: "named hidden fees as a top frustration with listings" },
+        { numeral: "5 of 8", label: "ranked verified agents or pre-verified documents as the most important feature" },
+      ],
+      closing: "That pointed me toward verification as the foundation under every other feature.",
+    },
     context: ["Sole product designer on a 3-person team, 8 weeks, mid-build engagement."],
     problem: [
       "Unverified agents make every listing a gamble. Buyers hesitate, deals slow, and the marketplace loses its one real advantage: confidence. Verification had to sit underneath every other feature: search, listings, agent profiles, so buyers could trust the platform before they trusted any individual agent.",
@@ -66,7 +91,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
         why: "Most platforms verify agents after a buyer has already fallen for a listing, when trust is no longer optional but urgent. This lets a buyer filter out unverified listings before they see a single photo.",
       },
       {
-        chosen: "The verification process shown as five visible steps, from submission to approval within 24 hours, with a short FAQ underneath.",
+        chosen: "The verification process shown as five visible steps, from submission, with a target of approval within 24 hours, and a short FAQ underneath.",
         rejected: "",
         why: "A badge earns trust only if people understand what it took to get there.",
       },
@@ -82,12 +107,12 @@ export const caseStudies: Record<string, CaseStudyContent> = {
       "built-for-agents":
         "A marketplace only works if both sides trust it. The agent-facing listing flow walks through media, property details, and location in the same clear, unhurried steps as the buyer experience, with a live preview panel so agents see exactly what a buyer will see before they publish. Nothing goes live without the agent knowing what it looks like first.",
       "trust-process":
-        "A badge earns trust only if people understand what it took to get there. The How Listing Works page breaks the verification process into five visible steps, from submission to approval within 24 hours, with a short FAQ underneath for the questions that come right after: how long does this take, is it free, can I edit a listing later. The process becomes the proof.",
+        "A badge earns trust only if people understand what it took to get there. The How Listing Works page breaks the verification process into five visible steps, from submission, with a target of approval within 24 hours, and a short FAQ underneath for the questions that come right after: how long does this take, is it free, can I edit a listing later. The process becomes the proof.",
     },
     outcome: [],
     outcomeLists: [
       {
-        title: "Fully designed, ready to build",
+        title: "Fully designed and delivered",
         items: [
           "Complete verification flow",
           "Status states and review hierarchy",
@@ -95,10 +120,13 @@ export const caseStudies: Record<string, CaseStudyContent> = {
           "Reusable trust components",
         ],
       },
-      { title: "In progress when it paused", items: ["Implementation handoff", "Production validation"] },
+      {
+        title: "Not part of my scope",
+        items: ["Development handoff and production validation", "The client did not request a handoff after delivery."],
+      },
     ],
     differently: [
-      "I would make the design system sleeker. I would also draw a user flow diagram at the start, to avoid the confusion the client's vague brief caused me.",
+      "I would follow the survey with a handful of interviews, since eight answers showed what worried people but not why. I would also draw a user flow before any screens, to avoid the confusion the client's vague brief caused me.",
     ],
   },
 

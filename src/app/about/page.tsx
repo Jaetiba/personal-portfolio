@@ -5,6 +5,7 @@ import { ExternalLink } from "lucide-react";
 import { CaseFooter } from "@/components/case-study/case-footer";
 import { ZoomImage } from "@/components/case-study/lightbox";
 import { AboutSection, DraftBlock, Field, filled } from "@/components/about/draft";
+import { WorkingWithMe } from "@/components/about/working-with-me";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { RevealSection } from "@/components/reveal-section";
@@ -27,12 +28,9 @@ const label = "font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em
 const card = "border border-line bg-paper p-6";
 
 export default function AboutPage() {
-  const { opening, principles, path, offScreen, scrapLab, now } = about;
+  const { opening, workingWithMe, path, offScreen, scrapLab, now, outsideDesign } = about;
 
-  // In production a card or entry needs its required fields; in dev any filled field keeps it visible so drafts show.
-  const principleCards = principles
-    .filter((p) => (SHOW_DRAFTS ? filled(p.principle) || filled(p.showedUp) || filled(p.wentWrong) : filled(p.principle) && filled(p.showedUp) && filled(p.wentWrong)))
-    .slice(0, 3);
+  const workRows = workingWithMe.filter((r) => filled(r.label) && filled(r.text));
   const pathItems = path.filter((p) => (SHOW_DRAFTS ? filled(p.when) || filled(p.did) || filled(p.changed) : filled(p.when) && filled(p.did)));
   const blocks = offScreen.blocks.filter(filled);
   const labCards = scrapLab
@@ -88,33 +86,9 @@ export default function AboutPage() {
 
         <div className="bg-cream">
           <Container className="pb-0">
-            {/* How I work */}
-            <AboutSection id="how-i-work" title="How I work" show={principleCards.length > 0}>
-              {principleCards.length > 0 ? (
-                <ul className="grid gap-6 md:grid-cols-3">
-                  {principleCards.map((p, i) => (
-                    <li key={i} className={card}>
-                      <Field value={p.principle} className="font-serif text-2xl font-light leading-snug text-burgundy" />
-                      <dl className="mt-6 space-y-5">
-                        <div>
-                          <dt className={label}>Where it showed up</dt>
-                          <dd className="mt-1.5">
-                            <Field value={p.showedUp} className="text-[0.9375rem] leading-relaxed text-ink" />
-                          </dd>
-                        </div>
-                        <div>
-                          <dt className={label}>A time it went wrong</dt>
-                          <dd className="mt-1.5">
-                            <Field value={p.wentWrong} className="text-[0.9375rem] leading-relaxed text-ink" />
-                          </dd>
-                        </div>
-                      </dl>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <DraftBlock text="[Draft: write this yourself] Three principle cards: principle, where it showed up, a time it went wrong." />
-              )}
+            {/* Working with me */}
+            <AboutSection id="working-with-me" title="Working with me" show={workRows.length > 0}>
+              <WorkingWithMe rows={workRows} />
             </AboutSection>
 
             {/* My path */}
@@ -249,6 +223,11 @@ export default function AboutPage() {
                   </div>
                 ))}
               </dl>
+            </AboutSection>
+
+            {/* Outside design */}
+            <AboutSection id="outside-design" title="Outside design" show={filled(outsideDesign)}>
+              <Field value={outsideDesign} className="max-w-2xl text-[1.0625rem] leading-relaxed text-ink" />
             </AboutSection>
 
             <div className="mt-24">

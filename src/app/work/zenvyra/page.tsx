@@ -144,7 +144,7 @@ function TrustProcess() {
       <ol className="grid gap-10 md:grid-cols-5 md:gap-0">
         {TRUST_STEPS.map(({ label, Icon }, i) => (
           <li key={label} className="relative flex items-center gap-5 md:flex-col md:gap-3.5">
-            <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-burgundy text-cream">
+            <span data-cursor="on-dark" className="flex size-14 shrink-0 items-center justify-center rounded-full bg-burgundy text-cream">
               <Icon aria-hidden className="size-6" strokeWidth={1.5} />
             </span>
             <span className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.08em] text-burgundy md:text-center">
