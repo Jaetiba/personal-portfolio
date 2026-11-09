@@ -10,7 +10,7 @@ export type ChatMessage = {
 export const SCROLL_TARGETS = ["selected-works", "about", "cta"] as const;
 export type ScrollTarget = (typeof SCROLL_TARGETS)[number];
 
-const MARKER = /\s*\[\[scroll:([a-z-]+)\]\]\s*/g;
+const MARKER = /\s*\[\[scroll:([A-Za-z-]+)\]\]\s*/gi;
 
 /**
  * Splits a (possibly partial) streamed reply into visible text and the first
@@ -20,7 +20,7 @@ const MARKER = /\s*\[\[scroll:([a-z-]+)\]\]\s*/g;
 export function parseReply(raw: string): { text: string; scrollTo?: ScrollTarget } {
   let scrollTo: ScrollTarget | undefined;
   let text = raw.replace(MARKER, (_, id: string) => {
-    if (!scrollTo && (SCROLL_TARGETS as readonly string[]).includes(id)) scrollTo = id as ScrollTarget;
+    if (!scrollTo && (SCROLL_TARGETS as readonly string[]).includes(id.toLowerCase())) scrollTo = id.toLowerCase() as ScrollTarget;
     return " ";
   });
   const open = text.lastIndexOf("[[");
@@ -42,21 +42,31 @@ export class DohertyError extends Error {
  * of the reply as it streams in. Throws DohertyError (user-facing message) on
  * API errors; network failures surface as regular errors.
  *
- * `projectSlug`, when the visitor is on a /work/[slug] case study page, tells
- * the server to scope the reply to that project instead of the whole site.
+ * `source` says where the question comes from: the page, the case study slug
+ * on a /work/[slug] page (so the reply is scoped to that project), and any
+ * highlighted or pasted text for the server to find in the case study.
  */
+export type DohertySource = {
+  page: string;
+  slug?: string;
+  selectedText?: string;
+  /** "paste" passages only count when the server finds them in a case study. */
+  via?: "selection" | "paste";
+};
+
 export async function streamDohertyReply(
   history: ChatMessage[],
   onText: (chunk: string) => void,
   signal?: AbortSignal,
-  projectSlug?: string,
+  source?: DohertySource,
 ): Promise<void> {
   const response = await fetch("/api/doherty", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
+      message: history.at(-1)?.content ?? "",
       messages: history.map(({ role, content }) => ({ role, content })),
-      ...(projectSlug ? { projectSlug } : {}),
+      ...(source ? { source } : {}),
     }),
     signal,
   });
