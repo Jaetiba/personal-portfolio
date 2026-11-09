@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { hasEvidence } from "@/content/case-studies";
@@ -5,9 +7,11 @@ import { worksSubtitle } from "@/content/home";
 import { projects, type Project } from "@/content/site";
 import { SHOW_DRAFTS } from "./case-study/blocks";
 import { ArrowLink, Container, Eyebrow } from "./ui";
+import { useTransitionLink } from "./page-transition";
 import { RevealSection } from "./reveal-section";
 
 function ProjectCard({ project, wide, priority = false }: { project: Project; wide: boolean; priority?: boolean }) {
+  const link = useTransitionLink(project.href);
   const tileClass = `relative block overflow-hidden aspect-[4/3] ${wide ? "md:aspect-[16/9] xl:aspect-[4/3]" : ""} ${project.tone}`;
   const tile = project.image ? (
     <Image
@@ -28,17 +32,22 @@ function ProjectCard({ project, wide, priority = false }: { project: Project; wi
   const claimHidden = project.claimNeedsEvidence && !hasEvidence(project.slug);
 
   return (
-    <article className={wide ? "md:col-span-2 xl:col-span-1" : ""}>
+    <article data-card className={`group/card ${wide ? "md:col-span-2 xl:col-span-1" : ""}`}>
       {/* The image link duplicates "View project" below, so it's left out of the tab
           order and the accessibility tree; mouse users can still click the tile. */}
-      <Link href={project.href} aria-hidden tabIndex={-1} className={tileClass}>
+      <Link href={project.href} aria-hidden tabIndex={-1} className={tileClass} {...link}>
         {tile}
       </Link>
 
       <Eyebrow className="mt-4 text-muted">{project.tag}</Eyebrow>
       <div className="mt-2 flex items-baseline justify-between gap-4">
         <h3 className="text-xl font-semibold tracking-tight text-ink">{project.name}</h3>
-        <ArrowLink href={project.href} className="text-burgundy">
+        <ArrowLink
+          href={project.href}
+          className="text-burgundy"
+          iconClassName="duration-[220ms] ease-[cubic-bezier(0.34,1.4,0.64,1)] group-hover/card:-rotate-45 group-has-[:focus-visible]/card:-rotate-45 motion-reduce:ease-out"
+          {...link}
+        >
           View project<span className="sr-only">: {project.name}</span>
         </ArrowLink>
       </div>
@@ -63,7 +72,7 @@ export function SelectedWorks() {
   const featureFirst = published.length % 2 === 1;
 
   return (
-    <RevealSection id="selected-works" className="scroll-mt-16 bg-cream">
+    <RevealSection id="selected-works" data-cursor="on-light" className="scroll-mt-16 bg-cream">
       <Container className="pt-14 pb-20 md:pb-28">
         <h2 data-reveal className="font-serif text-4xl font-light tracking-[-0.015em] text-burgundy md:text-5xl">
           Selected Works

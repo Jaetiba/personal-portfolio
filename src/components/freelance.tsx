@@ -1,11 +1,11 @@
 import { links, newTab } from "@/content/site";
-import { EmailLink } from "./email-link";
+import { CopyEmail } from "./copy-email";
 import { RevealSection } from "./reveal-section";
 import { ArrowLink, ButtonLink, Container } from "./ui";
 
 export function Freelance() {
   return (
-    <RevealSection id="freelance" className="scroll-mt-16 border-t border-line bg-paper">
+    <RevealSection id="freelance" data-cursor="on-light" className="scroll-mt-16 border-t border-line bg-paper">
       <Container className="py-16 md:py-20">
         <h2 data-reveal className="font-serif text-3xl font-light tracking-[-0.015em] text-burgundy md:text-4xl">
           Freelance
@@ -23,9 +23,9 @@ export function Freelance() {
           <ArrowLink href="/services" className="text-ink">
             Services &amp; process
           </ArrowLink>
-          <EmailLink arrow className="text-ink">
+          <CopyEmail textLink className="text-ink">
             Send an email
-          </EmailLink>
+          </CopyEmail>
         </div>
       </Container>
     </RevealSection>

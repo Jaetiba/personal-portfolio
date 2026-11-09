@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navItems } from "@/content/site";
@@ -45,6 +45,53 @@ function useActiveSection(ids: string[], enabled: boolean) {
 }
 
 /**
+ * One burgundy marker under the desktop nav that glides between items (transform
+ * only: translateX and scaleX, 260ms ease-out). It rests under the current item,
+ * follows hover and keyboard focus, and returns on leave. With no current item
+ * (over the hero, say) it fades out instead. Reduced motion: no sliding, a 120ms fade.
+ */
+function useNavMarker(deps: unknown[]) {
+  const marker = useRef<HTMLLIElement>(null);
+  const placed = useRef(false);
+
+  const currentLink = () => marker.current?.parentElement?.querySelector<HTMLElement>("a[aria-current]") ?? null;
+
+  const moveTo = (link: HTMLElement | null) => {
+    const el = marker.current;
+    const list = el?.parentElement;
+    if (!el || !list) return;
+    if (!link) {
+      el.style.opacity = "0";
+      return;
+    }
+    const a = link.getBoundingClientRect();
+    const l = list.getBoundingClientRect();
+    // The first placement (or a re-appearance) jumps; later ones slide.
+    const jump = !placed.current || el.style.opacity !== "1";
+    el.style.transition = jump ? "opacity 120ms" : "";
+    el.style.transform = `translateX(${a.left - l.left}px) scaleX(${a.width / 100})`;
+    el.style.opacity = "1";
+    placed.current = true;
+  };
+
+  useLayoutEffect(() => {
+    moveTo(currentLink());
+    const list = marker.current?.parentElement;
+    if (!list || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => moveTo(currentLink()));
+    ro.observe(list);
+    return () => ro.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+
+  return {
+    marker,
+    onEnter: (e: { currentTarget: HTMLElement }) => moveTo(e.currentTarget.querySelector("a")),
+    onLeave: () => moveTo(currentLink()),
+  };
+}
+
+/**
  * Nav items. On the homepage an item is highlighted only while its section is
  * in view; on a case study (/work/…) "Work" is highlighted as the current page.
  */
@@ -52,8 +99,9 @@ export function NavLinks({ variant }: { variant: "desktop" | "mobile" }) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const activeSection = useActiveSection(sectionIds, isHome);
+  const { marker, onEnter, onLeave } = useNavMarker([pathname, activeSection, variant]);
 
-  return navItems.map((item) => {
+  const items = navItems.map((item) => {
     const id = sectionId(item.href);
     const isPage = !item.href.includes("#");
     const current = isPage
@@ -63,7 +111,7 @@ export function NavLinks({ variant }: { variant: "desktop" | "mobile" }) {
         : pathname.startsWith("/work") && id === "selected-works" && "page";
 
     return (
-      <li key={item.href}>
+      <li key={item.href} onPointerEnter={onEnter} onFocus={onEnter} onPointerLeave={onLeave} onBlur={onLeave}>
         <Link
           href={item.href}
           aria-current={current || undefined}
@@ -78,4 +126,16 @@ export function NavLinks({ variant }: { variant: "desktop" | "mobile" }) {
       </li>
     );
   });
+
+  if (variant !== "desktop") return items;
+  return (
+    <>
+      {items}
+      <li
+        ref={marker}
+        aria-hidden
+        className="pointer-events-none absolute top-full left-0 mt-0.5 h-0.5 w-[100px] origin-left bg-burgundy opacity-0 transition-[transform,opacity] duration-[260ms] ease-out motion-reduce:transition-opacity motion-reduce:duration-[120ms]"
+      />
+    </>
+  );
 }

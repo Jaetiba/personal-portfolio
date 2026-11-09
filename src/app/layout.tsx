@@ -4,6 +4,10 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import { Analytics } from "@/components/analytics";
 import { AskDohertyProvider } from "@/components/ask-doherty/ask-doherty";
+import { AskSelectionPill } from "@/components/ask-doherty/ask-selection-pill";
+import { LightboxHost } from "@/components/case-study/lightbox";
+import { CustomCursor } from "@/components/custom-cursor";
+import { PageFrame, TransitionProvider } from "@/components/page-transition";
 import { pageMetadata, SITE_URL } from "@/lib/site-metadata";
 import "./globals.css";
 
@@ -48,17 +52,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <noscript>
-          <style>{"[data-reveal],[data-reveal-trail]{visibility:visible!important}"}</style>
+          <style>{"[data-reveal],[data-reveal-trail]{visibility:visible!important}.trust-underline::after{transform:none!important}"}</style>
         </noscript>
       </head>
-      <body className="min-h-full">
+      <body data-cursor="on-light" className="min-h-full">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:bg-paper focus:px-4 focus:py-3 focus:text-sm focus:font-medium focus:text-burgundy"
         >
           Skip to main content
         </a>
-        <AskDohertyProvider>{children}</AskDohertyProvider>
+        <TransitionProvider>
+          <AskDohertyProvider>
+            <PageFrame>{children}</PageFrame>
+            <AskSelectionPill />
+          </AskDohertyProvider>
+        </TransitionProvider>
+        <LightboxHost />
+        <CustomCursor />
         {umamiWebsiteId && (
           <>
             <Script src="https://cloud.umami.is/script.js" data-website-id={umamiWebsiteId} strategy="afterInteractive" />

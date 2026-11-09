@@ -1,5 +1,5 @@
 import { projects } from "@/content/site";
-import { EmailLink } from "../email-link";
+import { CopyEmail } from "../copy-email";
 import { ArrowLink, buttonClass } from "../ui";
 
 /** Quiet closing: one line, one primary action, and (on a case study) a link to the next one. */
@@ -13,10 +13,10 @@ export function CaseFooter({ slug }: { slug?: string }) {
         {slug ? "Want to talk about this work?" : "Want to talk?"}
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
-        {/* The shared email popover: copy, open in Gmail, or open in the mail app. */}
-        <EmailLink className={buttonClass()}>
+        {/* A click copies the address; right-click or middle-click opens the mailto link. */}
+        <CopyEmail data-cursor="on-dark" className={buttonClass()}>
           Email me
-        </EmailLink>
+        </CopyEmail>
         {next && next.slug !== slug && (
           <ArrowLink href={next.href} className="text-ink">
             Next case study: {next.name}

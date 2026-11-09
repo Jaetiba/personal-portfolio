@@ -27,7 +27,7 @@ const steps: { title: string; body: string; icon: LucideIcon }[] = [
 
 export function HowIWork() {
   return (
-    <RevealSection className="bg-burgundy text-cream">
+    <RevealSection data-cursor="on-dark" className="bg-burgundy text-cream">
       <Container className="py-20 md:py-24">
         <h2 data-reveal className="font-serif text-4xl font-light tracking-[-0.015em] md:text-5xl">
           How I Work

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { aboutHref, links, newTab } from "@/content/site";
-import { EmailLink } from "./email-link";
+import { CopyEmail } from "./copy-email";
 import { Container, Eyebrow, NewTabHint } from "./ui";
 import { RevealSection } from "./reveal-section";
 
@@ -20,7 +20,7 @@ const connect: FooterLink[] = [
   { label: "Resume (PDF)", href: links.resume, newTab: true },
 ];
 
-const footerLink = "inline-flex items-center text-cream/85 pointer-coarse:min-h-11 pointer-coarse:min-w-11 transition-colors hover:text-cream";
+const footerLink = "link-draw inline-flex items-center text-cream/85 pointer-coarse:min-h-11 pointer-coarse:min-w-11 transition-colors hover:text-cream";
 
 function LinkColumn({ title, items }: { title: string; items: FooterLink[] }) {
   return (
@@ -32,9 +32,7 @@ function LinkColumn({ title, items }: { title: string; items: FooterLink[] }) {
         {items.map((item) => (
           <li key={item.label}>
             {item.href === links.email ? (
-              <EmailLink tone="dark" className={footerLink}>
-                {item.label}
-              </EmailLink>
+              <CopyEmail className={footerLink}>{item.label}</CopyEmail>
             ) : !item.newTab && item.href.startsWith("/") ? (
               <Link href={item.href} className={footerLink}>
                 {item.label}
@@ -54,7 +52,7 @@ function LinkColumn({ title, items }: { title: string; items: FooterLink[] }) {
 
 export function SiteFooter() {
   return (
-    <footer data-track-location="footer" className="bg-night text-cream">
+    <footer data-track-location="footer" data-cursor="on-dark" className="bg-night text-cream">
       <Container className="pt-20 md:pt-24">
         <div className="grid gap-12 md:grid-cols-3">
           <div>

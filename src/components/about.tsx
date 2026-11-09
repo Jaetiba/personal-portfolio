@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { howIUseAi } from "@/content/about-ai";
 import { links, newTab } from "@/content/site";
-import { EmailLink } from "./email-link";
+import { CopyEmail } from "./copy-email";
 import { ButtonLink, Container, Eyebrow } from "./ui";
 import { RevealSection } from "./reveal-section";
 
@@ -16,7 +16,7 @@ const education = [
 
 export function About() {
   return (
-    <RevealSection id="about" className="scroll-mt-16 bg-cream">
+    <RevealSection id="about" data-cursor="on-light" className="scroll-mt-16 bg-cream">
       <Container className="grid gap-10 py-20 md:grid-cols-[minmax(0,14rem)_1fr] md:gap-12 md:py-24 lg:grid-cols-[minmax(0,16rem)_1fr] lg:gap-16">
         <div className="relative aspect-square w-full max-w-64 overflow-hidden">
           <Image
@@ -63,9 +63,9 @@ export function About() {
             <ButtonLink href={links.resume} {...newTab}>
               View resume
             </ButtonLink>
-            <EmailLink arrow className="text-ink">
+            <CopyEmail textLink className="text-ink">
               Email me
-            </EmailLink>
+            </CopyEmail>
           </div>
         </div>
       </Container>

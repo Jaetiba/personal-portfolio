@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
+import { whenRevealsReleased } from "./reveal-gate";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
@@ -56,9 +57,12 @@ export function whenMotionAllowed(setup: () => void | (() => void)) {
   mm.add("(prefers-reduced-motion: no-preference)", (context) => {
     let cancelled = false;
     // Wait for fonts so word boxes are measured with the final typeface.
-    document.fonts.ready.then(() => {
-      if (!cancelled) context.add(setup);
-    });
+    // Also wait out a page transition, so headings play after the wipe.
+    document.fonts.ready
+      .then(() => whenRevealsReleased())
+      .then(() => {
+        if (!cancelled) context.add(setup);
+      });
     return () => {
       cancelled = true;
     };

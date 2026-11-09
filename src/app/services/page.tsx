@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site-metadata";
 import { CapabilityFlow } from "@/components/capability-flow";
-import { EmailLink } from "@/components/email-link";
+import { CopyEmail } from "@/components/copy-email";
 import { HowIWork } from "@/components/how-i-work";
 import { RevealSection } from "@/components/reveal-section";
 import { SiteFooter } from "@/components/site-footer";
@@ -20,7 +20,7 @@ export default function ServicesPage() {
   return (
     <div id="top">
       <SiteHeader />
-      <main id="main-content" tabIndex={-1} className="focus:outline-none">
+      <main id="main-content" data-cursor="on-light" tabIndex={-1} className="focus:outline-none">
         <RevealSection as="header" className="bg-cream">
           <Container className="pt-20 pb-8 md:pt-24">
             <h1 data-reveal className="font-serif text-4xl font-light tracking-[-0.02em] text-burgundy md:text-6xl">
@@ -34,9 +34,9 @@ export default function ServicesPage() {
               <ButtonLink href={links.bookCall} {...newTab}>
                 Book a call
               </ButtonLink>
-              <EmailLink arrow className="text-ink">
+              <CopyEmail textLink className="text-ink">
                 Send an email
-              </EmailLink>
+              </CopyEmail>
             </div>
           </Container>
         </RevealSection>
