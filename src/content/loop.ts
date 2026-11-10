@@ -46,7 +46,7 @@ export const loopInsight = [
 
 /** One stat block each. `count` makes the numeral count up from 0; Week 4 is a label, so it stays still. */
 export const loopImpact: { numeral: string; label: string; count?: number }[] = [
-  { numeral: "32", label: "story points delivered in sprints 1 and 2, with no spillover", count: 32 },
+  { numeral: "40+", label: "story points delivered across the sprints before demo day", count: 40 },
   { numeral: "15", label: "UX decisions documented, each with the alternative I rejected", count: 15 },
   { numeral: "Week 4", label: "reached demo day with blockchain proof-of-delivery implemented" },
 ];

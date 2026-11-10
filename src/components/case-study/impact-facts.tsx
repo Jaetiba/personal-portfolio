@@ -37,7 +37,7 @@ export function ImpactFacts({ facts }: { facts: Fact[] }) {
             n: Number(slot.dataset.count),
             duration: DURATION,
             ease: "power2.out",
-            onUpdate: () => (overlay.textContent = String(Math.round(state.n))),
+            onUpdate: () => (overlay.textContent = `${Math.round(state.n)}${slot.dataset.suffix ?? ""}`),
             onComplete: () => {
               real.style.opacity = "1";
               overlay.style.display = "none";
@@ -50,7 +50,7 @@ export function ImpactFacts({ facts }: { facts: Fact[] }) {
     slots.forEach((slot) => {
       const { real, overlay } = parts(slot);
       real.style.opacity = "0";
-      overlay.textContent = "0";
+      overlay.textContent = `0${slot.dataset.suffix ?? ""}`;
       overlay.style.display = "";
     });
     const io = new IntersectionObserver(
@@ -81,13 +81,13 @@ export function ImpactFacts({ facts }: { facts: Fact[] }) {
       {facts.map(({ numeral, label, count }) => (
         <div key={numeral} className="py-8 md:px-8 md:py-10 md:first:pl-0 md:last:pr-0">
           <p
-            {...(count !== undefined ? { "data-count": count } : {})}
+            {...(count !== undefined ? { "data-count": count, "data-suffix": numeral.replace(/\d+/, "") } : {})}
             className="relative font-serif text-[3.5rem] leading-none font-light tracking-[-0.02em] text-burgundy tabular-nums in-data-[cursor=on-dark]:text-cream md:text-[4.5rem]"
           >
             <span data-real>{numeral}</span>
             {count !== undefined && (
               <span aria-hidden data-overlay style={{ display: "none" }} className="absolute top-0 left-0">
-                0
+                {`0${numeral.replace(/\d+/, "")}`}
               </span>
             )}
           </p>
