@@ -1,12 +1,11 @@
 import { Resend } from "resend";
+import { briefHtml, briefText, type Brief } from "./email-template";
 
 // The sender. Swap in a verified domain here once there is one, for example "Nifemi <hello@yourdomain.com>".
 const FROM = "Portfolio <onboarding@resend.dev>";
 
 const LIMITS = { name: 100, email: 200, building: 3000, audience: 1000, timeline: 200, budget: 200 };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-type Brief = { name: string; email: string; building: string; audience: string; timeline: string; budget: string };
 
 function reply(status: number, message: string) {
   return Response.json({ ok: status < 400, message }, { status });
@@ -55,19 +54,6 @@ export async function POST(request: Request) {
 
   // Names go into the subject line: keep it to one line so it cannot carry extra headers.
   const subjectName = brief.name.replace(/[\r\n]+/g, " ");
-  const text = [
-    `Name: ${brief.name}`,
-    `Email: ${brief.email}`,
-    "",
-    "What are you building?",
-    brief.building,
-    "",
-    "Who is it for?",
-    brief.audience || "(not given)",
-    "",
-    `Timeline: ${brief.timeline || "(not given)"}`,
-    `Budget range: ${brief.budget || "(not given)"}`,
-  ].join("\n");
 
   try {
     const { error } = await new Resend(apiKey).emails.send({
@@ -75,7 +61,8 @@ export async function POST(request: Request) {
       to,
       replyTo: brief.email,
       subject: `New project brief from ${subjectName}`,
-      text,
+      html: briefHtml(brief),
+      text: briefText(brief),
     });
     if (error) {
       // Only the error's name: never the visitor's answers.
