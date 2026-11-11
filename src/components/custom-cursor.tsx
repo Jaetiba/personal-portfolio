@@ -68,6 +68,27 @@ export function CustomCursor() {
     const html = document.documentElement;
     html.classList.add("has-custom-cursor");
 
+    // A modal <dialog> lives in the top layer, above any z-index. The cursor joins the top layer as a manual popover and
+    // is re-shown whenever a dialog opens (the last one shown is on top), so it stays visible over the dialog. Without
+    // popover support the CSS falls back to the native cursor inside dialogs.
+    const el = root.current;
+    let promote = () => {};
+    let watch: MutationObserver | undefined;
+    if (el && typeof el.showPopover === "function") {
+      promote = () => {
+        try {
+          if (el.matches(":popover-open")) el.hidePopover();
+          el.showPopover();
+        } catch {}
+      };
+      promote();
+      html.classList.add("cursor-top-layer");
+      watch = new MutationObserver((records) => {
+        if (records.some((r) => r.target instanceof HTMLDialogElement && r.target.open)) promote();
+      });
+      watch.observe(html, { subtree: true, attributes: true, attributeFilter: ["open"] });
+    }
+
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const layers = [dot.current, ring.current];
     gsap.set(layers, { opacity: 0 });
@@ -154,7 +175,8 @@ export function CustomCursor() {
     gsap.ticker.add(tick);
 
     return () => {
-      html.classList.remove("has-custom-cursor");
+      html.classList.remove("has-custom-cursor", "cursor-top-layer");
+      watch?.disconnect();
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);
@@ -170,7 +192,14 @@ export function CustomCursor() {
 
   const layer = "pointer-events-none fixed top-0 left-0 z-[200] opacity-0";
   return (
-    <div ref={root} aria-hidden style={{ "--cursor-color": "var(--color-burgundy)" } as React.CSSProperties}>
+    <div
+      ref={root}
+      popover="manual"
+      aria-hidden
+      style={{ "--cursor-color": "var(--color-burgundy)" } as React.CSSProperties}
+      // A popover's default box (centered, padded, bordered) is reset: this wrapper only carries the cursor layers.
+      className="pointer-events-none fixed inset-auto top-0 left-0 m-0 size-0 overflow-visible border-0 bg-transparent p-0"
+    >
       <div ref={dot} className={layer}>
         <div
           ref={dotInner}

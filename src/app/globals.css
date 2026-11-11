@@ -363,9 +363,10 @@ html.has-custom-cursor *:not(input, textarea, select, [contenteditable="true"], 
   }
 }
 
-/* Modal dialogs sit in the top layer, above the cursor, so they keep the native cursor. */
-html.has-custom-cursor dialog[open],
-html.has-custom-cursor dialog[open] * {
+/* Modal dialogs sit in the top layer. The cursor joins it too (.cursor-top-layer, see CustomCursor) and shows over
+   them; where popovers are unsupported, dialogs keep the native cursor instead. */
+html.has-custom-cursor:not(.cursor-top-layer) dialog[open],
+html.has-custom-cursor:not(.cursor-top-layer) dialog[open] * {
   cursor: auto !important;
 }
 

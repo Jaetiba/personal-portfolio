@@ -129,6 +129,8 @@ function BriefDialog({ onClose }: { onClose: () => void }) {
       ref={dialog}
       aria-modal="true"
       aria-labelledby="brief-title"
+      // The backdrop is dark, so the cursor is cream there; the cream modal body below says on-light.
+      data-cursor="on-dark"
       onClose={onClose}
       // A click that starts and ends on the backdrop closes it; a text selection dragged out of a field does not.
       onPointerDown={(e) => (pressedBackdrop.current = e.target === e.currentTarget)}
@@ -137,7 +139,7 @@ function BriefDialog({ onClose }: { onClose: () => void }) {
       }}
       className="brief-dialog m-auto max-h-[calc(100dvh-2.5rem)] w-[calc(100%-2.5rem)] max-w-xl overflow-y-auto overscroll-contain rounded-[3px] border border-burgundy bg-cream p-0 text-ink backdrop:bg-burgundy-deep/85"
     >
-      <div className="p-6 sm:p-8">
+      <div data-cursor="on-light" className="p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <h2
             id="brief-title"
@@ -261,7 +263,7 @@ function BriefDialog({ onClose }: { onClose: () => void }) {
             {status === "error" && (
               <p role="alert" className="text-sm leading-relaxed text-burgundy">
                 Something went wrong. You can email me directly at{" "}
-                <a href={links.email} className="link-draw font-medium">
+                <a href={links.email} className="link-draw cursor-pointer font-medium">
                   {emailAddress}
                 </a>
                 .
