@@ -1,13 +1,11 @@
-"use client";
-
-import { useRef, type ComponentProps } from "react";
-import { useSectionReveal } from "@/lib/reveal";
+import type { ComponentProps } from "react";
 
 type Props = Omit<ComponentProps<"section">, "ref"> & { as?: "section" | "div" | "header" | "figure" };
 
-/** A region whose `[data-reveal]` heading/subline animate in on scroll (the homepage reveal). */
+/**
+ * A page region. Its headings and blocks are revealed by the shared page reveal (PageReveal), so this is only a
+ * wrapper. `data-reveal-scope` is kept for the code that groups a region's own items.
+ */
 export function RevealSection({ as: Tag = "section", ...props }: Props) {
-  const ref = useRef<HTMLDivElement>(null);
-  useSectionReveal(ref);
-  return <Tag ref={ref} data-reveal-scope="" {...props} />;
+  return <Tag data-reveal-scope="" {...props} />;
 }
