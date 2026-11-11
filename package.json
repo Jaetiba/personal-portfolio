@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/check-placeholders.mjs",
     "build": "next build",
+    "postbuild": "node scripts/check-placeholders.mjs --output",
     "start": "next start",
     "lint": "eslint"
   },
