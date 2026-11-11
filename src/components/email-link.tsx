@@ -81,6 +81,7 @@ export function EmailLink({
         ref={trigger}
         type="button"
         data-menu-keep
+        data-cursor={arrow ? undefined : "on-dark"} // the plain trigger is a burgundy button; the arrow variant is a text link
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
