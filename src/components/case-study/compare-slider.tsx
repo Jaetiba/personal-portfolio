@@ -119,44 +119,48 @@ export function CompareSlider({
   const tag =
     "pointer-events-none absolute top-0 z-10 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-burgundy";
   return (
-    <div
-      ref={root}
-      data-cursor-drag
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      // pan-y keeps vertical scrolling alive on touch while horizontal drags move the handle
-      className="relative mx-auto w-full max-w-[424px] cursor-ew-resize touch-pan-y select-none pt-7"
-    >
-      {/* The screens; the labels sit in the strip above them. */}
-      <div className="relative">
-        <div>{after}</div>
-        <div ref={beforeLayer} className="absolute inset-0">
-          {before}
+    // The clip wrapper keeps the translated handle layer from widening the page. Its 20px side padding leaves room for
+    // the grip, which sits half outside the slider at the 0 and 100 ends, so nothing visible is cut.
+    <div className="-mx-5 overflow-x-clip px-5">
+      <div
+        ref={root}
+        data-cursor-drag
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        // pan-y keeps vertical scrolling alive on touch while horizontal drags move the handle
+        className="relative mx-auto w-full max-w-[424px] cursor-ew-resize touch-pan-y select-none pt-7"
+      >
+        {/* The screens; the labels sit in the strip above them. */}
+        <div className="relative">
+          <div>{after}</div>
+          <div ref={beforeLayer} className="absolute inset-0">
+            {before}
+          </div>
         </div>
-      </div>
-      <div ref={beforeTag} aria-hidden className="pointer-events-none absolute inset-0">
-        <span className={`${tag} left-0`}>Before</span>
-      </div>
-      <div ref={afterTag} aria-hidden className="pointer-events-none absolute inset-0">
-        <span className={`${tag} right-0`}>After</span>
-      </div>
+        <div ref={beforeTag} aria-hidden className="pointer-events-none absolute inset-0">
+          <span className={`${tag} left-0`}>Before</span>
+        </div>
+        <div ref={afterTag} aria-hidden className="pointer-events-none absolute inset-0">
+          <span className={`${tag} right-0`}>After</span>
+        </div>
 
-      <div ref={handleLayer} className="pointer-events-none absolute inset-0 will-change-transform">
-        <div className="absolute inset-y-0 left-0 w-[1.5px] -translate-x-1/2 bg-burgundy" />
-        <div
-          ref={grip}
-          role="slider"
-          tabIndex={0}
-          aria-label={label}
-          aria-orientation="horizontal"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={50}
-          onKeyDown={onKeyDown}
-          className="pointer-events-auto absolute top-1/2 left-0 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-burgundy text-cream shadow-[0_2px_10px_rgb(28_20_23/0.25)]"
-        >
-          <ChevronLeft aria-hidden className="-mr-1 size-3.5" strokeWidth={1.75} />
-          <ChevronRight aria-hidden className="-ml-1 size-3.5" strokeWidth={1.75} />
+        <div ref={handleLayer} className="pointer-events-none absolute inset-0 will-change-transform">
+          <div className="absolute inset-y-0 left-0 w-[1.5px] -translate-x-1/2 bg-burgundy" />
+          <div
+            ref={grip}
+            role="slider"
+            tabIndex={0}
+            aria-label={label}
+            aria-orientation="horizontal"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={50}
+            onKeyDown={onKeyDown}
+            className="pointer-events-auto absolute top-1/2 left-0 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-burgundy text-cream shadow-[0_2px_10px_rgb(28_20_23/0.25)]"
+          >
+            <ChevronLeft aria-hidden className="-mr-1 size-3.5" strokeWidth={1.75} />
+            <ChevronRight aria-hidden className="-ml-1 size-3.5" strokeWidth={1.75} />
+          </div>
         </div>
       </div>
     </div>

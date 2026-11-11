@@ -2,7 +2,7 @@
 import { emailAddress } from "./site";
 
 export const freelanceCta = {
-  primary: "Book a 20-minute call",
+  primary: "Book a 30-minute call",
   secondary: "Send a project brief",
   /** The line under the buttons. */
   expectation: "I reply within one working day.",
