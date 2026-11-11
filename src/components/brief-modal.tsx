@@ -158,11 +158,11 @@ function BriefDialog({ onClose }: { onClose: () => void }) {
             <X aria-hidden className="size-5" strokeWidth={1.5} />
           </button>
         </div>
-        <p className="mt-2 text-muted">{freelanceCta.expectation}</p>
+        {status !== "success" && <p className="mt-2 text-muted">{freelanceCta.expectation}</p>}
 
         {status === "success" ? (
           <div ref={message} tabIndex={-1} role="status" className="mt-8 focus:outline-none">
-            <p className="text-[1.0625rem] leading-relaxed text-ink">Thanks, I&rsquo;ll reply within one working day.</p>
+            <p className="text-[1.0625rem] leading-relaxed text-ink">{"Thank you! I'll reply within two working days."}</p>
             <button
               type="button"
               onClick={() => dialog.current?.close()}
