@@ -51,12 +51,12 @@ export function CaseTitle({ className = "", children }: { className?: string; ch
   );
 }
 
-/** Burgundy card used for the shipped/designed and founders/recruiters pairs. */
+/** A titled list block (outcome lists): no fill, a display title and hairline rows, like the Impact section. */
 export function CaseCard({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="bg-burgundy p-6 text-cream">
-      <h3 className="font-semibold">{title}</h3>
-      <div className="mt-3 text-[0.8125rem] leading-relaxed text-cream/80">{children}</div>
+    <div>
+      <h3 className="font-serif text-[1.5rem] leading-[1.25] font-light text-burgundy in-data-[cursor=on-dark]:text-cream">{title}</h3>
+      <div className="mt-5 text-[0.9375rem] leading-relaxed text-ink in-data-[cursor=on-dark]:text-cream">{children}</div>
     </div>
   );
 }

@@ -1,16 +1,16 @@
 import type { ReactNode } from "react";
 import Image, { type StaticImageData } from "next/image";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { caseStudies, hasEvidence } from "@/content/case-studies";
 import { RevealSection } from "../reveal-section";
 import { SiteFooter } from "../site-footer";
 import { SiteHeader } from "../site-header";
-import { CaseCard, CaseEyebrow, CaseSection, SHOW_DRAFTS } from "./blocks";
-import { CaseFooter } from "./case-footer";
+import { CaseCard, CaseSection, SHOW_DRAFTS } from "./blocks";
+import { NextCaseStudy } from "./next-case-study";
+import { KickerRow } from "./kicker-row";
 import { CaseStudySidebar, type CaseStudySection } from "./case-study-sidebar";
 import { CaseSummary } from "./case-summary";
 import { Decision, isCompleteDecision } from "./decision";
+import { ImpactFacts } from "./impact-facts";
 
 export type CaseScreen = {
   id: string;
@@ -84,8 +84,10 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
   // Which standard sections appear: filled ones always, empty ones only in dev (as drafts).
   const sections: (CaseStudySection & { show: boolean })[] = [
     { id: "overview", label: "Overview", show: true },
+    { id: "impact", label: "Impact", show: (c.impact ?? []).length > 0 },
     { id: "problem", label: "Problem", show: filled(c.problem) || SHOW_DRAFTS },
     { id: "constraints", label: "Constraints", show: filled(c.constraints) || SHOW_DRAFTS },
+    { id: "research", label: "Research", show: !!c.research },
     { id: "decisions", label: "Decisions", show: decisions.length > 0 || changes.length > 0 || SHOW_DRAFTS },
     { id: "rejection-states", label: "Rejection and error states", show: filled(c.rejectionStates) },
     { id: "final-screens", label: "Final screens", show: true },
@@ -98,32 +100,23 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
 
   return (
     <div id="top">
-      <SiteHeader />
+      <SiteHeader progress />
+      <KickerRow slug={slug} category={eyebrow} />
 
       <div className="mx-auto w-full max-w-[1440px] px-5 pb-24 sm:px-8 lg:grid lg:grid-cols-[240px_minmax(0,912px)] lg:gap-x-3 lg:px-9">
         {/* Sticky within the grid row: pinned below the 64px header while the
             article scrolls, and released (not overlapping) when the article ends. */}
         <aside className="hidden lg:sticky lg:top-24 lg:mt-14 lg:block lg:self-start">
-          <CaseStudySidebar sections={visible.map(({ id, label }) => ({ id, label }))} backHref="/#selected-works" />
+          <CaseStudySidebar sections={visible.map(({ id, label }) => ({ id, label }))} />
         </aside>
 
-        <main id="main-content" tabIndex={-1} className="min-w-0 focus:outline-none">
-          {/* Below lg the sidebar is hidden, so this is the way back on small screens. */}
-          <Link
-            href="/#selected-works"
-            className="mt-4 inline-flex items-center gap-2.5 pointer-coarse:min-h-11 font-mono text-xs font-medium uppercase tracking-[0.08em] text-muted transition-colors hover:text-ink lg:hidden"
-          >
-            <ArrowLeft aria-hidden className="size-4" strokeWidth={1.5} />
-            Back to selected work
-          </Link>
-
+        <main id="main-content" data-cursor="on-light" tabIndex={-1} className="min-w-0 focus:outline-none">
           <RevealSection as="header" data-spy-for="overview" className="pt-6 lg:pt-14">
-            <CaseEyebrow>{eyebrow}</CaseEyebrow>
-            <h1 data-reveal className="mt-5 max-w-3xl font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-burgundy sm:text-5xl lg:text-[4rem]">
+            <h1 data-reveal className="max-w-3xl font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-burgundy sm:text-5xl lg:text-[4rem]">
               {title}
             </h1>
             {c.status.trim() ? (
-              <p className="mt-6 inline-block rounded-full bg-burgundy px-4 py-2 font-mono text-[0.625rem] font-medium text-cream sm:text-[0.6875rem]">
+              <p data-cursor="on-dark" className="mt-6 inline-block rounded-full bg-burgundy px-4 py-2 font-mono text-[0.625rem] font-medium text-cream sm:text-[0.6875rem]">
                 {c.status}
               </p>
             ) : (
@@ -134,7 +127,7 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
               )
             )}
 
-            <div className={`mt-10 ${revealMask}`}>
+            <div data-reveal-block="meta" className={`mt-10 ${revealMask}`}>
               <dl className="grid grid-cols-2 gap-x-6 gap-y-8 md:flex md:justify-between">
                 {meta.map(({ label, value }) => (
                   <div key={label}>
@@ -154,6 +147,7 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
             <Image
               src={hero.src}
               alt={hero.alt}
+              data-reveal-block="cover"
               priority
               quality={90}
               unoptimized
@@ -167,6 +161,12 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
           <CaseSection id="overview" eyebrow="Overview" title={question}>
             {filled(c.context) ? <Paragraphs lines={c.context.slice(0, 3)} /> : <DraftBlock />}
           </CaseSection>
+
+          {show("impact") && (
+            <CaseSection id="impact" title="Impact">
+              <ImpactFacts facts={c.impact ?? []} />
+            </CaseSection>
+          )}
 
           {show("problem") && (
             <CaseSection id="problem" title="Problem">
@@ -194,9 +194,9 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
                 <p className="mt-8 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">{c.quotesLabel}</p>
               )}
               {quotes.length > 0 && (
-                <ul className={`${c.quotesLabel ? "mt-4" : "mt-8"} grid gap-6 md:grid-cols-2`}>
+                <ul className={`${c.quotesLabel ? "mt-4" : "mt-8"} grid gap-x-12 gap-y-10 md:grid-cols-2`}>
                   {quotes.map((q) => (
-                    <li key={q.name + q.date} className="border border-line bg-paper p-6">
+                    <li key={q.name + q.date} className="border-l-2 border-burgundy pl-6">
                       <blockquote className="font-serif text-xl font-light leading-snug text-burgundy">“{q.text}”</blockquote>
                       <p className="mt-4 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">
                         {q.name} · {q.store} · {q.date}
@@ -215,6 +215,14 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
             </CaseSection>
           )}
 
+          {show("research") && c.research && (
+            <CaseSection id="research" eyebrow="Research" title={c.research.heading}>
+              <Paragraphs lines={[c.research.intro]} />
+              <ImpactFacts facts={c.research.stats} />
+              <Paragraphs lines={[c.research.closing]} />
+            </CaseSection>
+          )}
+
           {show("decisions") && (
             <CaseSection id="decisions" title="Decisions">
               {changes.length > 0 && (
@@ -228,7 +236,7 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
                 </>
               )}
               {decisions.length > 0 ? (
-                <ul className="mt-8 space-y-6">
+                <ul className="mt-10">
                   {decisions.map((d, i) => (
                     <Decision key={i} decision={d} index={i} />
                   ))}
@@ -281,12 +289,14 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
             <CaseSection id="outcome" title="Outcome and status">
               {filled(c.outcome) && <Paragraphs lines={c.outcome} />}
               {c.outcomeLists.length > 0 && (
-                <div className="mt-8 grid gap-6 md:grid-cols-2">
+                <div className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
                   {c.outcomeLists.map(({ title: listTitle, items }) => (
                     <CaseCard key={listTitle} title={listTitle}>
-                      <ul className="list-disc space-y-0.5 pl-5 marker:text-cream/70">
+                      <ul className="divide-y divide-(--hairline) border-y border-(--hairline)">
                         {items.map((item) => (
-                          <li key={item}>{item}</li>
+                          <li key={item} className="py-4">
+                            {item}
+                          </li>
                         ))}
                       </ul>
                     </CaseCard>
@@ -304,10 +314,11 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
           )}
 
           {/* Everything below the last section still counts as it for the scroll-spy. */}
-          <div data-spy-for={lastId}>
-            <CaseFooter slug={slug} />
-          </div>
         </main>
+      </div>
+
+      <div data-spy-for={lastId}>
+        <NextCaseStudy slug={slug} />
       </div>
 
       <div data-spy-for={lastId}>

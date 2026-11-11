@@ -72,18 +72,23 @@ export function LoanDashboardPhone({ variant, label }: { variant: "before" | "af
         <span className="absolute uppercase leading-none text-[#4a4a4a]" style={{ left: cq(LEFT), fontSize: cq(12.5), ...place(124) }}>
           Loan limit
         </span>
-        <span className="absolute font-extrabold leading-none tracking-tight" style={{ left: cq(LEFT - 1), fontSize: cq(40), ...place(161) }}>
-          $4,000.00
-        </span>
-
-        {after && (
-          <>
+        {/* Amount and, after the redesign, the deduction pill sit in one row, the pill right after the amount. */}
+        <div className="absolute flex items-center whitespace-nowrap" style={{ left: cq(LEFT - 1), gap: cq(8), ...place(161) }}>
+          <span className="font-extrabold leading-none tracking-tight" style={{ fontSize: cq(40) }}>
+            $4,000.00
+          </span>
+          {after && (
             <span
-              className="absolute inline-flex items-center rounded-full border border-black font-semibold leading-none"
-              style={{ left: cq(257), height: cq(20), paddingInline: cq(8), fontSize: cq(11.5), ...place(147) }}
+              className="inline-flex items-center rounded-full border border-black font-semibold leading-none"
+              style={{ height: cq(20), paddingInline: cq(8), fontSize: cq(11.5) }}
             >
               -$100
             </span>
+          )}
+        </div>
+
+        {after && (
+          <>
             <Info className="absolute" style={{ left: cq(LEFT + 3), width: cq(14), height: cq(14), ...place(220) }} strokeWidth={2} />
             <span className="absolute leading-none text-[#222]" style={{ left: cq(LEFT + 20), fontSize: cq(13.5), ...place(220) }}>
               Repaid 4 days late. Pay on time to recover it.

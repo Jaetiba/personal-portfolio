@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
 import Image, { type StaticImageData } from "next/image";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import {
   loopChanged,
   loopDecisions,
@@ -18,10 +16,13 @@ import {
 import { RevealSection } from "../reveal-section";
 import { SiteFooter } from "../site-footer";
 import { SiteHeader } from "../site-header";
-import { CaseEyebrow, CaseSection } from "./blocks";
-import { CaseFooter } from "./case-footer";
+import { CaseSection } from "./blocks";
+import { NextCaseStudy } from "./next-case-study";
+import { KickerRow } from "./kicker-row";
 import { CaseStudySidebar } from "./case-study-sidebar";
 import { CaseTable } from "./case-table";
+import { DecisionBlock } from "./decision";
+import { ImpactFacts } from "./impact-facts";
 
 type Props = {
   slug: string;
@@ -74,29 +75,21 @@ function Bullets({ items }: { items: ReactNode[] }) {
 export function ProductCaseStudyPage({ slug, eyebrow, title, meta, hero }: Props) {
   return (
     <div id="top">
-      <SiteHeader />
+      <SiteHeader progress />
+      <KickerRow slug={slug} category={eyebrow} />
 
       <div className="mx-auto w-full max-w-[1440px] px-5 pb-24 sm:px-8 lg:grid lg:grid-cols-[240px_minmax(0,912px)] lg:gap-x-3 lg:px-9">
         <aside className="hidden lg:sticky lg:top-24 lg:mt-14 lg:block lg:self-start">
-          <CaseStudySidebar sections={SECTIONS} backHref="/#selected-works" />
+          <CaseStudySidebar sections={SECTIONS} />
         </aside>
 
-        <main id="main-content" tabIndex={-1} className="min-w-0 focus:outline-none">
-          <Link
-            href="/#selected-works"
-            className="mt-4 inline-flex items-center gap-2.5 pointer-coarse:min-h-11 font-mono text-xs font-medium uppercase tracking-[0.08em] text-muted transition-colors hover:text-ink lg:hidden"
-          >
-            <ArrowLeft aria-hidden className="size-4" strokeWidth={1.5} />
-            Back to selected work
-          </Link>
-
+        <main id="main-content" data-cursor="on-light" tabIndex={-1} className="min-w-0 focus:outline-none">
           <RevealSection as="header" data-spy-for="overview" className="pt-6 lg:pt-14">
-            <CaseEyebrow>{eyebrow}</CaseEyebrow>
-            <h1 data-reveal className="mt-5 max-w-3xl font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-burgundy sm:text-5xl lg:text-[4rem]">
+            <h1 data-reveal className="max-w-3xl font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-burgundy sm:text-5xl lg:text-[4rem]">
               {title}
             </h1>
 
-            <div className={`mt-10 ${revealMask}`}>
+            <div data-reveal-block="meta" className={`mt-10 ${revealMask}`}>
               <dl className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3">
                 {meta.map(({ label, value }) => (
                   <div key={label}>
@@ -116,6 +109,7 @@ export function ProductCaseStudyPage({ slug, eyebrow, title, meta, hero }: Props
             <Image
               src={hero.src}
               alt={hero.alt}
+              data-reveal-block="cover"
               priority
               quality={90}
               unoptimized
@@ -139,31 +133,14 @@ export function ProductCaseStudyPage({ slug, eyebrow, title, meta, hero }: Props
           </CaseSection>
 
           <CaseSection id="impact" title="Impact">
-            <ul className="mt-6 divide-y divide-line border-y border-line">
-              {loopImpact.map((fact) => (
-                <li key={fact} className="py-4 text-[1.0625rem] leading-snug text-ink">
-                  {fact}
-                </li>
-              ))}
-            </ul>
+            <ImpactFacts facts={loopImpact} />
           </CaseSection>
 
           <CaseSection id="decisions" title="Decisions">
             <Paragraphs lines={[loopDecisionsIntro]} />
-            <ul className="mt-8 space-y-6">
+            <ul className="mt-10">
               {loopDecisions.map((d, i) => (
-                <li key={d.title} className="border border-line bg-paper p-6">
-                  <p className={monoLabel}>Decision {i + 1}</p>
-                  <h3 className="mt-2 text-[1.0625rem] font-semibold leading-snug text-ink">{d.title}</h3>
-                  <dl className="mt-4 space-y-5">
-                    {d.fields.map(({ label, text }) => (
-                      <div key={label}>
-                        <dt className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-burgundy">{label}</dt>
-                        <dd className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink">{text}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </li>
+                <DecisionBlock key={d.title} index={i} title={d.title} rows={d.fields} />
               ))}
             </ul>
           </CaseSection>
@@ -199,10 +176,11 @@ export function ProductCaseStudyPage({ slug, eyebrow, title, meta, hero }: Props
             <Bullets items={loopDifferently} />
           </CaseSection>
 
-          <div data-spy-for="differently">
-            <CaseFooter slug={slug} />
-          </div>
         </main>
+      </div>
+
+      <div data-spy-for="differently">
+        <NextCaseStudy slug={slug} />
       </div>
 
       <div data-spy-for="differently">
