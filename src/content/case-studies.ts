@@ -101,7 +101,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
       "verification-lagos":
         "Designed for Lagos, where agents are licensed and regulated: license type, LASRERA permit, and ESVARBON registration separate a real agent from a listing name. The same flow adapts to any market that licenses its agents.",
       "entry-point":
-        "Most platforms verify agents after a buyer has already fallen for a listing, when trust is no longer optional but urgent. Zenvyra moves it earlier.\n\nThe Verified Only toggle sits inside the primary search bar itself, next to price and location filters, so a buyer can filter out unverified listings before they see a single photo. Trust becomes something buyers can act on at the very start of their search.",
+        "Most platforms verify agents after a buyer has already fallen for a listing, when trust is no longer optional but urgent. Zenvyra moves it earlier.\n\nThe Verified Only toggle sits inside the primary search bar itself, next to the price, beds and type filters, so a buyer can filter out unverified listings before they see a single photo. Trust becomes something buyers can act on at the very start of their search.",
       "find-a-verified-agent":
         "A verification badge on one profile is a promise. A directory of verified agents, searchable by location, specialty, and rating, is proof the promise holds at scale. Each card shows active listings and a verified rating up front, so a buyer can judge an agent’s track record before ever opening a conversation.",
       "built-for-agents":
