@@ -1,12 +1,13 @@
-import { freelanceCta, briefHref } from "@/content/freelance";
+import { freelanceCta } from "@/content/freelance";
 import { links, newTab } from "@/content/site";
+import { BriefButton } from "./brief-modal";
 import { ArrowLink, ButtonLink, NewTabHint } from "./ui";
 
 const mono = "font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em]";
 
 /**
  * The one freelance call to action, used everywhere: a primary button (book a call), a
- * secondary outlined button (send a brief), the expectation line and a small Telegram link.
+ * secondary outlined button (opens the project brief form), the expectation line and a small Telegram link.
  * The Freelance section also shows the three-step strip and the services link above the buttons.
  * `dark` is for dark surfaces (the footer): the primary fills cream and the secondary is outlined cream.
  */
@@ -43,9 +44,7 @@ export function FreelanceCta({
         <ButtonLink href={links.bookCall} variant={dark ? "cream" : "burgundy"} {...newTab}>
           {c.primary}
         </ButtonLink>
-        <ButtonLink href={briefHref} variant={dark ? "outline-cream" : "outline"}>
-          {c.secondary}
-        </ButtonLink>
+        <BriefButton variant={dark ? "outline-cream" : "outline"} />
       </div>
 
       <p className={`mt-4 text-sm ${dark ? "text-cream/70" : "text-muted"}`}>{c.expectation}</p>
