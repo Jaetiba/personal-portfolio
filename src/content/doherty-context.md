@@ -42,3 +42,10 @@ Changes: 1) a time range (for example 7 to 9 min) instead of one number, because
 Rejected: predicting the exact arrival time, because network data in Nigeria is too unreliable to make it trustworthy.
 Unsure: the range might be too narrow (trip data would be needed to set it); the speed-based estimate can be wrong because of traffic, police stops and other delays.
 Test plan: a few office workers across good signal, weak signal, bus on time and bus late. Measure how often the bus arrives inside the range and whether riders understand "signal lost" without help. If the bus arrives outside the range more than 20% of the time, widen it. If the signal-lost estimate is off by more than a minute on about 30% of trips or more, rethink it, because riders get left behind over a single minute.
+
+## Carbon Teardown case study (/work/carbon-teardown)
+Fintech UX, unsolicited teardown of Carbon's loan limit reduction experience. Solo, under 1 day. Nothing was tested: it was unsolicited, so no real result was measured.
+Problem: loan limit drops come with no explanation, so users can't tell why it happened or what to do. Found in user reviews on the app stores. Hypothesis, untested: users feel confused when their limit drops, and the question in their head is "why did my limit just drop?"
+The fix: a pill on the limit shows how much was removed, plus one line on why it dropped and how to raise it again. In the redesign the pill reads -$100 and the line reads "Repaid 4 days late. Pay on time to recover it."
+Unsure: interviews would be needed to understand exactly how users feel, and a walkthrough of exactly how the app handles limit reductions, not just reviews.
+Test plan: release it to a small group of users first. A 50% drop in loan-limit complaints reaching support would show it worked.
