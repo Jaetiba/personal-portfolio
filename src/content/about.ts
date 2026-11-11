@@ -19,8 +19,8 @@ export type AboutContent = {
     /** One line: what you are looking for. */
     lookingFor: string;
   };
-  /** Three cards. */
-  principles: { principle: string; showedUp: string; wentWrong: string }[];
+  /** "Working with me": a label and one or two plain sentences per row. */
+  workingWithMe: { label: string; text: string }[];
   /** Vertical timeline, oldest first. */
   path: { when: string; did: string; changed: string }[];
   offScreen: {
@@ -31,6 +31,8 @@ export type AboutContent = {
   /** Up to six cards. `link` is a URL; `image` is a screenshot. */
   scrapLab: { name: string; what: string; learned: string; link: string; image: Photo | null }[];
   now: { learning: string; building: string; availability: string };
+  /** One short paragraph, shown after "Right now". */
+  outsideDesign: string;
 };
 
 export const about: AboutContent = {
@@ -40,23 +42,17 @@ export const about: AboutContent = {
       "I’m a second year computer science student at Covenant University in Ota, Nigeria. I design digital products from 0 to 1, and I specialise in fintech products and product redesigns.",
     lookingFor: "Part-time remote roles and freelance work.",
   },
-  principles: [
+  workingWithMe: [
+    { label: "Availability", text: "15 to 20 hours a week for part-time remote roles, contracts and freelance projects." },
     {
-      principle: "I give updates on progress and raise any blockers I hit.",
-      showedUp: "",
-      wentWrong: "",
+      label: "Time zone",
+      text: "West Africa Time (UTC+1). Overlaps with the UK and Europe, and with US East Coast mornings.",
     },
     {
-      principle: "I take feedback, think it over, and iterate if it makes sense.",
-      showedUp: "",
-      wentWrong: "",
+      label: "Communication",
+      text: "I give written updates on progress and raise blockers the same day. I take feedback, think it over and iterate when it makes sense. If I disagree, I explain my side, and if we still differ we find a middle ground or escalate.",
     },
-    {
-      principle:
-        "When I disagree with someone, I try to see it from their side and reason with them. If neither of us backs down, we find a middle ground or escalate it.",
-      showedUp: "",
-      wentWrong: "",
-    },
+    { label: "Best fit", text: "Early-stage fintech, product redesigns and trust-heavy flows." },
   ],
   path: [
     {
@@ -75,13 +71,18 @@ export const about: AboutContent = {
       changed: "",
     },
     {
-      when: "Jul 2026 to now",
-      did: "I’m the product manager on Loop, a courier-agnostic tracking and proof-of-delivery layer for Nigerian social sellers. I lead 12 people in 1-week sprints.",
+      when: "2026 to now",
+      did: "I lead the UI/UX track at GDG and serve as General Secretary of Korabytes at Covenant University.",
+      changed: "",
+    },
+    {
+      when: "Jul 2026 to Sep 2026",
+      did: "I was the product manager on Loop, a courier-agnostic tracking and proof-of-delivery layer for Nigerian social sellers. I led 12 people in 1-week sprints and took it to a week-4 demo day before the cohort ended.",
       changed: "",
     },
     {
       when: "Aug 2026 to now",
-      did: "I founded Retour, a fintech startup. I lead a 6-person team toward a pilot launch and own the Figma design system and core flows.",
+      did: "I founded Retour, a fintech startup. There are two of us, working toward a pilot launch, and I own the Figma design system and core flows.",
       changed: "",
     },
   ],
@@ -89,20 +90,22 @@ export const about: AboutContent = {
   scrapLab: [],
   now: {
     learning: "Time management and prioritisation, by balancing school, career, personal life and Retour.",
-    building: "Retour, a fintech startup. I lead a 6-person team toward a pilot launch.",
+    building: "Retour, working toward a pilot launch.",
     availability: "15 to 20 hours a week, for part-time remote roles and freelance work.",
   },
+  outsideDesign:
+    "I bake, mostly for family and friends, and I’m happiest when someone asks for a second slice. I also go for the occasional jog, which is where a lot of my layout problems get solved.",
 };
 
 const any = (...values: (string | null | undefined)[]) => values.some((v) => v && v.trim());
 
 /** True once any /about field is filled. Until then the nav points at the homepage About section and /about stays out of the sitemap. */
 export function aboutHasContent() {
-  const { opening, principles, path, offScreen, scrapLab, now } = about;
+  const { opening, workingWithMe, path, offScreen, scrapLab, now, outsideDesign } = about;
   return Boolean(
     opening.photo ||
-      any(opening.intro, opening.lookingFor, now.learning, now.building, now.availability) ||
-      principles.some((p) => any(p.principle, p.showedUp, p.wentWrong)) ||
+      any(opening.intro, opening.lookingFor, now.learning, now.building, now.availability, outsideDesign) ||
+      workingWithMe.some((r) => any(r.label, r.text)) ||
       path.some((p) => any(p.when, p.did, p.changed)) ||
       offScreen.blocks.some((b) => any(b)) ||
       offScreen.photos.length > 0 ||

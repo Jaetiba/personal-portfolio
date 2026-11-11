@@ -4,7 +4,13 @@ import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import { CaseFooter } from "@/components/case-study/case-footer";
 import { ZoomImage } from "@/components/case-study/lightbox";
-import { AboutSection, DraftBlock, Field, filled } from "@/components/about/draft";
+import {
+  AboutSection,
+  DraftBlock,
+  Field,
+  filled,
+} from "@/components/about/draft";
+import { WorkingWithMe } from "@/components/about/working-with-me";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { RevealSection } from "@/components/reveal-section";
@@ -16,25 +22,50 @@ import { newTab } from "@/content/site";
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "About | Nifemi Adetiba",
-    description: "About Nifemi Adetiba, a product designer and founder of Retour.",
+    description:
+      "About Nifemi Adetiba, a product designer and founder of Retour.",
     path: "/about",
   }),
   // Stays out of search until there is something on it.
   robots: aboutHasContent() ? undefined : { index: false },
 };
 
-const label = "font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted";
+const label =
+  "font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted";
 const card = "border border-line bg-paper p-6";
 
 export default function AboutPage() {
-  const { opening, principles, path, offScreen, scrapLab, now } = about;
+  const { opening, workingWithMe, path, offScreen, scrapLab, now, outsideDesign } = about;
 
-  const principleCards = principles.filter((p) => filled(p.principle) || filled(p.showedUp) || filled(p.wentWrong)).slice(0, 3);
-  const pathItems = path.filter((p) => filled(p.when) || filled(p.did) || filled(p.changed));
+  // In production an entry needs all its required fields; in dev any
+  // filled field keeps it visible so the missing ones show as drafts.
+  const workRows = workingWithMe.filter((r) => filled(r.label) && filled(r.text));
+  // "What it changed" is optional: its label hides when it is empty.
+  const pathItems = path.filter((p) =>
+    SHOW_DRAFTS
+      ? filled(p.when) || filled(p.did) || filled(p.changed)
+      : filled(p.when) && filled(p.did)
+  );
   const blocks = offScreen.blocks.filter(filled);
+  // Link and image are optional extras; name, what and learned are required.
   const labCards = scrapLab
-    .filter((c) => filled(c.name) || filled(c.what) || filled(c.learned) || filled(c.link) || c.image)
+    .filter((c) =>
+      SHOW_DRAFTS
+        ? filled(c.name) ||
+          filled(c.what) ||
+          filled(c.learned) ||
+          filled(c.link) ||
+          c.image
+        : filled(c.name) && filled(c.what) && filled(c.learned)
+    )
     .slice(0, 6);
+  const nowItems = (
+    [
+      ["Learning", now.learning],
+      ["Building", now.building],
+      ["Availability", now.availability],
+    ] as const
+  ).filter(([, value]) => SHOW_DRAFTS || filled(value));
 
   return (
     <div id="top">
@@ -42,12 +73,18 @@ export default function AboutPage() {
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
         <RevealSection className="bg-cream">
           <Container className="pt-16 pb-24 md:pt-20">
-            <h1 data-reveal className="font-serif text-4xl font-light tracking-[-0.02em] text-burgundy md:text-6xl">
+            <h1
+              data-reveal
+              className="font-serif text-4xl font-light tracking-[-0.02em] text-burgundy md:text-6xl"
+            >
               About
             </h1>
 
             {/* Opening */}
-            {(opening.photo || filled(opening.intro) || filled(opening.lookingFor) || SHOW_DRAFTS) && (
+            {(opening.photo ||
+              filled(opening.intro) ||
+              filled(opening.lookingFor) ||
+              SHOW_DRAFTS) && (
               <div className="mt-12 grid gap-10 md:grid-cols-[minmax(0,18rem)_1fr] md:gap-14">
                 <div>
                   {opening.photo ? (
@@ -68,12 +105,18 @@ export default function AboutPage() {
                   )}
                 </div>
                 <div className="space-y-6">
-                  <Field value={opening.intro} className="font-serif text-2xl font-light leading-snug text-ink md:text-3xl" />
+                  <Field
+                    value={opening.intro}
+                    className="font-serif text-2xl font-light leading-snug text-ink md:text-3xl"
+                  />
                   {(filled(opening.lookingFor) || SHOW_DRAFTS) && (
                     <div>
                       <p className={label}>Looking for</p>
                       <div className="mt-2">
-                        <Field value={opening.lookingFor} className="text-[1.0625rem] leading-relaxed text-ink" />
+                        <Field
+                          value={opening.lookingFor}
+                          className="text-[1.0625rem] leading-relaxed text-ink"
+                        />
                       </div>
                     </div>
                   )}
@@ -85,50 +128,42 @@ export default function AboutPage() {
 
         <div className="bg-cream">
           <Container className="pb-0">
-            {/* How I work */}
-            <AboutSection id="how-i-work" title="How I work" show={principleCards.length > 0}>
-              {principleCards.length > 0 ? (
-                <ul className="grid gap-6 md:grid-cols-3">
-                  {principleCards.map((p, i) => (
-                    <li key={i} className={card}>
-                      <Field value={p.principle} className="font-serif text-2xl font-light leading-snug text-burgundy" />
-                      <dl className="mt-6 space-y-5">
-                        <div>
-                          <dt className={label}>Where it showed up</dt>
-                          <dd className="mt-1.5">
-                            <Field value={p.showedUp} className="text-[0.9375rem] leading-relaxed text-ink" />
-                          </dd>
-                        </div>
-                        <div>
-                          <dt className={label}>A time it went wrong</dt>
-                          <dd className="mt-1.5">
-                            <Field value={p.wentWrong} className="text-[0.9375rem] leading-relaxed text-ink" />
-                          </dd>
-                        </div>
-                      </dl>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <DraftBlock text="[Draft: write this yourself] Three principle cards: principle, where it showed up, a time it went wrong." />
-              )}
+            {/* Working with me */}
+            <AboutSection id="working-with-me" title="Working with me" show={workRows.length > 0}>
+              <WorkingWithMe rows={workRows} />
             </AboutSection>
 
             {/* My path */}
-            <AboutSection id="my-path" title="My path" show={pathItems.length > 0}>
+            <AboutSection
+              id="my-path"
+              title="My path"
+              show={pathItems.length > 0}
+            >
               {pathItems.length > 0 ? (
                 <ol className="relative ml-2 space-y-12 border-l border-burgundy/40 pl-8">
                   {pathItems.map((item, i) => (
                     <li key={i} className="relative">
-                      <span aria-hidden className="absolute top-1.5 -left-[2.4rem] size-3 rounded-full bg-burgundy" />
-                      <Field value={item.when} className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-burgundy" />
+                      <span
+                        aria-hidden
+                        className="absolute top-1.5 -left-[2.4rem] size-3 rounded-full bg-burgundy"
+                      />
+                      <Field
+                        value={item.when}
+                        className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-burgundy"
+                      />
                       <div className="mt-3 max-w-2xl space-y-4">
-                        <Field value={item.did} className="text-[1.0625rem] leading-relaxed text-ink" />
+                        <Field
+                          value={item.did}
+                          className="text-[1.0625rem] leading-relaxed text-ink"
+                        />
                         {(filled(item.changed) || SHOW_DRAFTS) && (
                           <div>
                             <p className={label}>What it changed</p>
                             <div className="mt-1.5">
-                              <Field value={item.changed} className="text-[0.9375rem] leading-relaxed text-ink" />
+                              <Field
+                                value={item.changed}
+                                className="text-[0.9375rem] leading-relaxed text-ink"
+                              />
                             </div>
                           </div>
                         )}
@@ -142,11 +177,18 @@ export default function AboutPage() {
             </AboutSection>
 
             {/* Off the screen */}
-            <AboutSection id="off-the-screen" title="Off the screen" show={blocks.length > 0 || offScreen.photos.length > 0}>
+            <AboutSection
+              id="off-the-screen"
+              title="Off the screen"
+              show={blocks.length > 0 || offScreen.photos.length > 0}
+            >
               {blocks.length > 0 ? (
                 <div className="max-w-2xl space-y-4">
                   {blocks.map((text) => (
-                    <p key={text} className="text-[1.0625rem] leading-relaxed text-ink">
+                    <p
+                      key={text}
+                      className="text-[1.0625rem] leading-relaxed text-ink"
+                    >
                       {text}
                     </p>
                   ))}
@@ -158,7 +200,12 @@ export default function AboutPage() {
                 <ul className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
                   {offScreen.photos.map(({ src, alt }) => (
                     <li key={alt}>
-                      <ZoomImage cover src={src} alt={alt} sizes="(min-width: 768px) 400px, 50vw" />
+                      <ZoomImage
+                        cover
+                        src={src}
+                        alt={alt}
+                        sizes="(min-width: 768px) 400px, 50vw"
+                      />
                     </li>
                   ))}
                 </ul>
@@ -172,7 +219,11 @@ export default function AboutPage() {
             </AboutSection>
 
             {/* The scrap lab */}
-            <AboutSection id="scrap-lab" title="The scrap lab" show={labCards.length > 0}>
+            <AboutSection
+              id="scrap-lab"
+              title="The scrap lab"
+              show={labCards.length > 0}
+            >
               {labCards.length > 0 ? (
                 <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                   {labCards.map((c, i) => (
@@ -191,19 +242,31 @@ export default function AboutPage() {
                         </div>
                       )}
                       <Field value={c.name}>
-                        {(name) => <h3 className="text-xl font-semibold tracking-tight text-ink">{name}</h3>}
+                        {(name) => (
+                          <h3 className="text-xl font-semibold tracking-tight text-ink">
+                            {name}
+                          </h3>
+                        )}
                       </Field>
                       <dl className="mt-4 space-y-4">
                         <div>
                           <dt className={label}>What it was</dt>
                           <dd className="mt-1.5">
-                            <Field value={c.what} className="text-[0.9375rem] leading-relaxed text-ink" />
+                            <Field
+                              value={c.what}
+                              className="text-[0.9375rem] leading-relaxed text-ink"
+                            />
                           </dd>
                         </div>
                         <div>
-                          <dt className={label}>Why it stopped, what I learned</dt>
+                          <dt className={label}>
+                            Why it stopped, what I learned
+                          </dt>
                           <dd className="mt-1.5">
-                            <Field value={c.learned} className="text-[0.9375rem] leading-relaxed text-ink" />
+                            <Field
+                              value={c.learned}
+                              className="text-[0.9375rem] leading-relaxed text-ink"
+                            />
                           </dd>
                         </div>
                       </dl>
@@ -214,7 +277,11 @@ export default function AboutPage() {
                           className="mt-auto inline-flex items-center gap-1 pt-6 text-sm font-medium text-burgundy pointer-coarse:min-h-11"
                         >
                           View
-                          <ExternalLink aria-hidden className="size-3.5" strokeWidth={1.75} />
+                          <ExternalLink
+                            aria-hidden
+                            className="size-3.5"
+                            strokeWidth={1.75}
+                          />
                           <NewTabHint target="_blank" />
                         </a>
                       )}
@@ -227,23 +294,33 @@ export default function AboutPage() {
             </AboutSection>
 
             {/* Right now */}
-            <AboutSection id="right-now" title="Right now" show={filled(now.learning) || filled(now.building) || filled(now.availability)}>
+            <AboutSection
+              id="right-now"
+              title="Right now"
+              show={
+                filled(now.learning) ||
+                filled(now.building) ||
+                filled(now.availability)
+              }
+            >
               <dl className="grid gap-8 md:grid-cols-3 md:gap-6">
-                {(
-                  [
-                    ["Learning", now.learning],
-                    ["Building", now.building],
-                    ["Availability", now.availability],
-                  ] as const
-                ).map(([name, value]) => (
+                {nowItems.map(([name, value]) => (
                   <div key={name}>
                     <dt className={label}>{name}</dt>
                     <dd className="mt-2">
-                      <Field value={value} className="text-[1.0625rem] leading-relaxed text-ink" />
+                      <Field
+                        value={value}
+                        className="text-[1.0625rem] leading-relaxed text-ink"
+                      />
                     </dd>
                   </div>
                 ))}
               </dl>
+            </AboutSection>
+
+            {/* Outside design */}
+            <AboutSection id="outside-design" title="Outside design" show={filled(outsideDesign)}>
+              <Field value={outsideDesign} className="max-w-2xl text-[1.0625rem] leading-relaxed text-ink" />
             </AboutSection>
 
             <div className="mt-24">

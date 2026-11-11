@@ -6,7 +6,11 @@
 export type CaseSummary = { problem: string; did: string; result: string };
 
 export const caseSummaries: Record<string, CaseSummary> = {
-  "carbon-teardown": { problem: "", did: "", result: "" },
+  "carbon-teardown": {
+    problem: "Loan limit drops come with no explanation, so users can’t tell why it happened or what to do.",
+    did: "I added a pill showing how much the limit was reduced, with a short line on why and how to raise it back.",
+    result: "Untested and unsolicited, so no real result was measured.",
+  },
   "shuttlers-teardown": {
     problem: "Riders can’t trust the arrival time, can’t tell when tracking has stopped working, and have no way to recover if they miss the bus.",
     did: "Replaced the single arrival time with a range, added a clear “signal lost” state with an estimated position, and added a recovery path after a missed bus.",

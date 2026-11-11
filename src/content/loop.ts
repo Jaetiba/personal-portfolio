@@ -44,10 +44,11 @@ export const loopInsight = [
   "This idea drove most decisions, including rejecting a rider marketplace.",
 ];
 
-export const loopImpact = [
-  "Sprints 1 and 2 (32 story points) completed with no spillover",
-  "15 UX decisions documented with the alternative I rejected",
-  "Reached week-4 demo day with blockchain proof-of-delivery implemented",
+/** One stat block each. `count` makes the numeral count up from 0; Week 4 is a label, so it stays still. */
+export const loopImpact: { numeral: string; label: string; count?: number }[] = [
+  { numeral: "40+", label: "story points delivered across the sprints before demo day", count: 40 },
+  { numeral: "15", label: "UX decisions documented, each with the alternative I rejected", count: 15 },
+  { numeral: "Week 4", label: "reached demo day with blockchain proof-of-delivery implemented" },
 ];
 
 export const loopDecisionsIntro = "Three decisions carry the story.";

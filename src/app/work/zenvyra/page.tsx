@@ -10,8 +10,7 @@ import hero from "@/assets/work/zenvyra/hero.webp";
 import verificationLagos from "@/assets/work/zenvyra/agent-flow-3.webp";
 import documentUpload from "@/assets/work/zenvyra/agent-flow-4.webp";
 import verifiedProfile from "@/assets/work/zenvyra/agent-snapshot.webp";
-// TODO: still the 908px-wide export; swap in the original when it's added.
-import entryPoint from "@/assets/work/zenvyra/entry-point-results.webp";
+import entryPoint from "@/assets/work/zenvyra/map-interface.webp";
 import findVerifiedAgent from "@/assets/work/zenvyra/agent-directory.webp";
 import builtForAgents from "@/assets/work/zenvyra/agent-profile-edit.webp";
 
@@ -100,13 +99,10 @@ const SCREENS = [
     id: "entry-point",
     title: "Verification starts before you click a single listing.",
     media: (
-      <Image
+      <ZoomImage
         src={entryPoint}
-        alt="Zenvyra search results with the Verified Only toggle in the top bar beside the price, beds and type filters, above a grid of listing cards."
-        quality={90}
-        unoptimized
-        sizes="(min-width: 640px) 520px, 100vw"
-        className="h-auto w-full max-w-[520px] border border-burgundy"
+        sizes={wide}
+        alt="Zenvyra search results for Lekki, Lagos with a map and verified listings."
       />
     ),
   },
@@ -144,7 +140,7 @@ function TrustProcess() {
       <ol className="grid gap-10 md:grid-cols-5 md:gap-0">
         {TRUST_STEPS.map(({ label, Icon }, i) => (
           <li key={label} className="relative flex items-center gap-5 md:flex-col md:gap-3.5">
-            <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-burgundy text-cream">
+            <span data-cursor="on-dark" className="flex size-14 shrink-0 items-center justify-center rounded-full bg-burgundy text-cream">
               <Icon aria-hidden className="size-6" strokeWidth={1.5} />
             </span>
             <span className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.08em] text-burgundy md:text-center">

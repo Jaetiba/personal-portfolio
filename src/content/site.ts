@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import { aboutHasContent } from "./about";
+import { caseStudyOrder } from "./home";
 
 import shuttlersPreview from "@/assets/work/shuttlers/shuttlers-redesign-1.png";
 import zenvyraPreview from "@/assets/work/Hero-Zenyra.png";
@@ -13,13 +14,19 @@ import loopPreview from "@/assets/work/loop/loop-logo-green.png";
 // TODO: switch to the custom-domain address once it's set up.
 export const emailAddress = "nadetiba@gmail.com";
 
+/**
+ * The one resume PDF (public/Nifemi_Adetiba_Resume.pdf). Every resume link reads this. The ?v= query
+ * busts browser and CDN caches: change it whenever the PDF is replaced.
+ */
+export const resumePath = "/Nifemi_Adetiba_Resume.pdf?v=20261110";
+
 export const links = {
   bookCall: "https://calendly.com/nadetiba/30min",
   telegram: "https://t.me/nifemi_adetiba",
   email: `mailto:${emailAddress}`,
   linkedin: "https://linkedin.com/in/nifemi-adetiba-b17476321",
   github: "https://github.com/Jaetiba",
-  resume: "/resume.pdf",
+  resume: resumePath,
 };
 
 /** For links that open in a new tab: Calendly, LinkedIn, and the resume PDF (viewed in-browser, not downloaded). */
@@ -148,3 +155,10 @@ export const projects: Project[] = [
     image: taxnovaPreview,
   },
 ];
+
+/** Published case studies in the fixed order from caseStudyOrder (home.ts); any published one not listed there follows. */
+export function orderedCaseStudies(): Project[] {
+  const published = projects.filter((p) => p.href.startsWith("/"));
+  const listed = caseStudyOrder.flatMap((slug) => published.filter((p) => p.slug === slug));
+  return [...listed, ...published.filter((p) => !listed.includes(p))];
+}

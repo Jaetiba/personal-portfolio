@@ -32,6 +32,15 @@ export type CaseStudyContent = {
   rejectionStates: string[];
   /** Your reasoning for each final screen, by screen id. Separate paragraphs with a blank line. */
   captions: Record<string, string>;
+  /** Optional: stat blocks shown after the overview, in the same style as Loop's Impact section. */
+  impact?: { numeral: string; label: string; count?: number }[];
+  /** Optional: a short research section after Constraints, with stat blocks in the Impact style. */
+  research?: {
+    heading: string;
+    intro: string;
+    stats: { numeral: string; label: string }[];
+    closing: string;
+  };
   /** Honest outcome. No invented KPIs. */
   outcome: string[];
   /** Optional titled lists shown with the outcome. */
@@ -41,7 +50,23 @@ export type CaseStudyContent = {
 
 export const caseStudies: Record<string, CaseStudyContent> = {
   zenvyra: {
-    status: "Design complete · Engagement paused before launch",
+    status: "Design delivered · Client owns the build",
+    impact: [
+      { numeral: "8", label: "weeks, solo designer, from vague brief to full flow", count: 8 },
+      { numeral: "5", label: "steps that make verification visible", count: 5 },
+      { numeral: "3", label: "regulatory credentials checked (license type, LASRERA permit, ESVARBON registration)", count: 3 },
+    ],
+    research: {
+      heading: "Eight answers, enough to point the design at trust",
+      intro:
+        "With no user access and no budget, I ran a short survey in early June 2026. Eight people answered, across Lagos, Abuja, Kaduna and Port Harcourt. It is directional, not proof, but the pattern was clear.",
+      stats: [
+        { numeral: "4 of 8", label: "had lost money to a real estate scam, or knew someone close who had" },
+        { numeral: "6 of 8", label: "named hidden fees as a top frustration with listings" },
+        { numeral: "5 of 8", label: "ranked verified agents or pre-verified documents as the most important feature" },
+      ],
+      closing: "That pointed me toward verification as the foundation under every other feature.",
+    },
     context: ["Sole product designer on a 3-person team, 8 weeks, mid-build engagement."],
     problem: [
       "Unverified agents make every listing a gamble. Buyers hesitate, deals slow, and the marketplace loses its one real advantage: confidence. Verification had to sit underneath every other feature: search, listings, agent profiles, so buyers could trust the platform before they trusted any individual agent.",
@@ -49,8 +74,10 @@ export const caseStudies: Record<string, CaseStudyContent> = {
     ],
     evidence: [],
     constraints: [
-      "Eight weeks, with two developers and me as the only designer.",
-      "Agents in Lagos are licensed and regulated, so verification had to rest on real credentials: license type, LASRERA permit and ESVARBON registration.",
+      "Time: school and classes took most of my week.",
+      "No budget.",
+      "No user access, so research was a quick survey, not interviews.",
+      "The client's brief was vague, so I had to define the problem myself.",
     ],
     decisions: [
       {
@@ -64,7 +91,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
         why: "Most platforms verify agents after a buyer has already fallen for a listing, when trust is no longer optional but urgent. This lets a buyer filter out unverified listings before they see a single photo.",
       },
       {
-        chosen: "The verification process shown as five visible steps, from submission to approval within 24 hours, with a short FAQ underneath.",
+        chosen: "The verification process shown as five visible steps, from submission, with a target of approval within 24 hours, and a short FAQ underneath.",
         rejected: "",
         why: "A badge earns trust only if people understand what it took to get there.",
       },
@@ -74,18 +101,18 @@ export const caseStudies: Record<string, CaseStudyContent> = {
       "verification-lagos":
         "Designed for Lagos, where agents are licensed and regulated: license type, LASRERA permit, and ESVARBON registration separate a real agent from a listing name. The same flow adapts to any market that licenses its agents.",
       "entry-point":
-        "Most platforms verify agents after a buyer has already fallen for a listing, when trust is no longer optional but urgent. Zenvyra moves it earlier.\n\nThe Verified Only toggle sits inside the primary search bar itself, next to price and location filters, so a buyer can filter out unverified listings before they see a single photo. Trust becomes something buyers can act on at the very start of their search.",
+        "Most platforms verify agents after a buyer has already fallen for a listing, when trust is no longer optional but urgent. Zenvyra moves it earlier.\n\nThe Verified Only toggle sits inside the primary search bar itself, next to the price, beds and type filters, so a buyer can filter out unverified listings before they see a single photo. Trust becomes something buyers can act on at the very start of their search.",
       "find-a-verified-agent":
         "A verification badge on one profile is a promise. A directory of verified agents, searchable by location, specialty, and rating, is proof the promise holds at scale. Each card shows active listings and a verified rating up front, so a buyer can judge an agent’s track record before ever opening a conversation.",
       "built-for-agents":
         "A marketplace only works if both sides trust it. The agent-facing listing flow walks through media, property details, and location in the same clear, unhurried steps as the buyer experience, with a live preview panel so agents see exactly what a buyer will see before they publish. Nothing goes live without the agent knowing what it looks like first.",
       "trust-process":
-        "A badge earns trust only if people understand what it took to get there. The How Listing Works page breaks the verification process into five visible steps, from submission to approval within 24 hours, with a short FAQ underneath for the questions that come right after: how long does this take, is it free, can I edit a listing later. The process becomes the proof.",
+        "A badge earns trust only if people understand what it took to get there. The How Listing Works page breaks the verification process into five visible steps, from submission, with a target of approval within 24 hours, and a short FAQ underneath for the questions that come right after: how long does this take, is it free, can I edit a listing later. The process becomes the proof.",
     },
     outcome: [],
     outcomeLists: [
       {
-        title: "Fully designed, ready to build",
+        title: "Fully designed and delivered",
         items: [
           "Complete verification flow",
           "Status states and review hierarchy",
@@ -93,23 +120,38 @@ export const caseStudies: Record<string, CaseStudyContent> = {
           "Reusable trust components",
         ],
       },
-      { title: "In progress when it paused", items: ["Implementation handoff", "Production validation"] },
+      {
+        title: "Not part of my scope",
+        items: ["Development handoff and production validation", "The client did not request a handoff after delivery."],
+      },
     ],
-    differently: [],
+    differently: [
+      "I would follow the survey with a handful of interviews, since eight answers showed what worried people but not why. I would also draw a user flow before any screens, to avoid the confusion the client's vague brief caused me.",
+    ],
   },
 
   "carbon-teardown": {
     status: "*This is an unsolicited design.",
-    context: ["Solo teardown, prompted by recurring app store complaints about unexplained limit cuts."],
+    context: [
+      "A teardown of Carbon’s loan limit reduction experience.",
+      "Solo teardown, prompted by recurring app store complaints about unexplained limit cuts.",
+      "The fix: A pill on the limit shows how much was removed, plus one line on why it dropped and how to raise it again.",
+    ],
     problem: [
-      "Borrowers on Carbon were seeing their loan limit drop between visits with nothing on screen to say why. No banner, no note, no link to an explanation, just a smaller number where a bigger one used to be. Reviews on the app store confirmed it wasn’t a one-off complaint: users assumed the app was broken, or worse, that the platform was quietly working against them.",
-      "A loan limit isn’t just a number. It’s a signal of trust between the platform and the borrower. Cutting it without saying why doesn’t just confuse someone, it makes them question whether the platform is being straight with them at all.",
+      "Loan limit drops come with no explanation, so users can’t tell why it happened or what to do.",
+      "What I noticed: Found in user reviews.",
+      "Why it matters (hypothesis, untested): Users feel confused when their limit drops. The question in their head is “why did my limit just drop?”",
     ],
     evidence: [
       "App index listing of Carbon on Google Play showing a 4.4 review score, checked 29 Oct 2026: https://index.interceptd.com/detail/app/com.lenddo.mobile.paylater",
       "Nairametrics, Aug 2022, “Review: Carbon is a great loan app but has issues with recent update”, which quotes three users reporting reduced loan limits or denied top-ups: https://nairametrics.com/2022/08/23/review-carbon-is-a-great-loan-app-but-has-issues-with-recent-update/",
     ],
     constraints: ["Solo, unsolicited teardown, done in under a day."],
+    changes: [
+      "Added a pill showing how much the limit was reduced.",
+      "Added one line on why it dropped.",
+      "Added a line on how to raise it back.",
+    ],
     decisions: [
       {
         chosen:
@@ -120,18 +162,34 @@ export const caseStudies: Record<string, CaseStudyContent> = {
       {
         chosen:
           "A limit deduction badge on the number itself. The dashboard shows the exact amount removed (-$100) directly next to the loan limit.",
-        rejected: "",
+        rejected: "A warning icon next to the limit. It cluttered the UI.",
         why: "The change is visible at a glance, not just explained in a sentence someone might skim past.",
       },
     ],
     rejectionStates: [],
     captions: {
       "before-after":
-        "Before, the limit was a smaller number with no explanation. After, a -$100 badge shows what was removed and a banner says why: “Repaid 4 days late. Pay on time to recover it.”",
+        "After the redesign, a pill shows how much the limit was reduced. One line says why it dropped. One line says how to raise it back.",
     },
-    outcome: [],
-    outcomeLists: [],
-    differently: [],
+    outcome: ["Untested and unsolicited. I have no data from Carbon, so nothing here is measured."],
+    outcomeLists: [
+      {
+        title: "What I’m unsure about",
+        items: [
+          "I would need interviews to understand exactly how users feel, and a walkthrough of exactly how the app handles limit reductions, not just reviews.",
+        ],
+      },
+      {
+        title: "How I would test it",
+        items: [
+          "Release it to a small group of users first.",
+          "A 50% drop in loan-limit complaints reaching support would tell me it worked.",
+        ],
+      },
+    ],
+    differently: [
+      "I would start with interviews and a walkthrough of how the app handles limit reductions, then design. This version started from reviews alone, and I built it in under a day.",
+    ],
   },
 
   "shuttlers-teardown": {

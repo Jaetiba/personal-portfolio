@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site-metadata";
 import { CaseStudyPage } from "@/components/case-study/case-study-page";
-import { CompareRow } from "@/components/case-study/compare-row";
+import { CompareSlider } from "@/components/case-study/compare-slider";
 import { LoanDashboardPhone } from "@/components/case-study/loan-dashboard";
 
 import hero from "@/assets/work/carbon/carbon-redesign.webp";
@@ -52,12 +52,10 @@ export default function CarbonTeardownCaseStudy() {
           id: "before-after",
           title: "Before and after",
           media: (
-            <CompareRow
-              states={SCREENS.map(({ variant, title, label }) => ({
-                id: variant,
-                label: title,
-                media: <LoanDashboardPhone variant={variant} label={label} />,
-              }))}
+            <CompareSlider
+              label="Carbon loan dashboard: before and after the redesign"
+              before={<LoanDashboardPhone variant="before" label={SCREENS[0].label} />}
+              after={<LoanDashboardPhone variant="after" label={SCREENS[1].label} />}
             />
           ),
         },
