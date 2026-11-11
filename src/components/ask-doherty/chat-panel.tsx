@@ -14,7 +14,10 @@ import { suggestionsFor } from "@/content/doherty-suggestions";
 
 export const PANEL_ID = "ask-doherty-panel";
 
-type Props = { open: boolean; modal: boolean; onClose: () => void };
+/** Text sent in from outside the panel (the selection pill). `id` changes on every request. */
+export type Prefill = { id: number; text: string; selectedText?: string };
+
+type Props = { open: boolean; modal: boolean; onClose: () => void; prefill?: Prefill | null };
 
 /** Scrolls the main page (not the chat) to a section; the panel stays open. */
 function scrollToSection(id: ScrollTarget) {
@@ -65,12 +68,14 @@ function Chip({ children, onClick }: { children: string; onClick: () => void }) 
   );
 }
 
-export function ChatPanel({ open, modal, onClose }: Props) {
+export function ChatPanel({ open, modal, onClose, prefill }: Props) {
   const pathname = usePathname();
   const suggestions = suggestionsFor(pathname);
   // On a /work/[slug] case study page, every message carries this so Doherty
   // scopes its answer to the project the visitor is actually looking at.
   const projectSlug = pathname.startsWith("/work/") ? pathname.slice("/work/".length).split("/")[0] : undefined;
+  // Highlighted or pasted text waiting to go with the next question that contains `marker`.
+  const attach = useRef<{ text: string; marker: string; via: "selection" | "paste" } | null>(null);
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -99,6 +104,21 @@ export function ChatPanel({ open, modal, onClose }: Props) {
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
+  // A prefilled prompt is sent at once, unless there is already an unsent message or a reply
+  // streaming; then it is appended to the input instead, never sent.
+  function receive(text: string, selectedText?: string) {
+    if (input.trim() || pending) {
+      if (selectedText) attach.current = { text: selectedText, marker: text.slice(0, 40), via: "selection" };
+      setInput((prev) => (prev.trim() ? `${prev.trimEnd()} ${text}` : text));
+    } else void ask(text, selectedText ? { text: selectedText, via: "selection" } : undefined);
+  }
+  useEffect(() => {
+    // Reacting to an outside request (the selection pill), so the effect is the right place for it.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (prefill) receive(prefill.text, prefill.selectedText);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prefill?.id]);
+
   // Escape closes the panel from anywhere on the page, not just from inside it.
   useEffect(() => {
     if (!open) return;
@@ -115,9 +135,15 @@ export function ChatPanel({ open, modal, onClose }: Props) {
     list.scrollTo({ top: list.scrollHeight, behavior: reduced || pending ? "auto" : "smooth" });
   }, [messages, pending]);
 
-  async function ask(question: string) {
+  async function ask(question: string, selection?: { text: string; via: "selection" | "paste" }) {
     const content = question.trim();
     if (!content || pending) return;
+
+    // The visible bubble stays short; the full text rides along in the request only.
+    let selected = selection;
+    const held = attach.current;
+    if (!selected && held && content.includes(held.marker)) selected = { text: held.text, via: held.via };
+    attach.current = null;
 
     const history: ChatMessage[] = [...messages, { id: `m${nextId.current++}`, role: "user", content }];
     const replyId = `m${nextId.current++}`;
@@ -148,7 +174,7 @@ export function ChatPanel({ open, modal, onClose }: Props) {
           }
         },
         controller.signal,
-        projectSlug,
+        { page: pathname, slug: projectSlug, ...(selected ? { selectedText: selected.text, via: selected.via } : {}) },
       );
       if (!parseReply(received).text) throw new DohertyError();
     } catch (error) {
@@ -208,6 +234,9 @@ export function ChatPanel({ open, modal, onClose }: Props) {
             <h2 id="ask-doherty-title" className="text-xs font-semibold uppercase tracking-[0.18em] text-ink">
               Doherty
             </h2>
+            <span className="ml-1.5 rounded-[3px] bg-burgundy px-1.5 py-0.5 font-mono text-[0.625rem] font-medium leading-none text-cream">
+              AI
+            </span>
             <button
               type="button"
               onClick={() => setInfoOpen((v) => !v)}
@@ -234,6 +263,7 @@ export function ChatPanel({ open, modal, onClose }: Props) {
             </button>
           </div>
         </div>
+        <p className="-mt-1 px-5 pb-3 text-xs text-muted">Answers from my published work.</p>
         {infoOpen && (
           <p id="doherty-info" className="px-5 pb-4 text-xs leading-relaxed text-muted">
             Doherty is an AI assistant that answers questions about Nifemi&rsquo;s work using what&rsquo;s on
@@ -328,6 +358,11 @@ export function ChatPanel({ open, modal, onClose }: Props) {
             autoComplete="off"
             value={input}
             onChange={(e) => setInput(e.target.value)}
+            onPaste={(e) => {
+              // Pasted text of 20+ characters rides along; the server attaches it only if it matches a case study.
+              const pasted = e.clipboardData.getData("text").trim();
+              if (pasted.length >= 20) attach.current = { text: pasted.slice(0, 1200), marker: pasted.slice(0, 20), via: "paste" };
+            }}
             placeholder={suggestions.placeholder}
             className="w-full bg-transparent py-4 pr-14 pl-4 sm:py-3.5 sm:pr-12 text-sm text-ink caret-burgundy placeholder:text-muted focus:outline-none"
           />

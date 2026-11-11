@@ -11,13 +11,14 @@ import {
   type ComponentProps,
   type ReactNode,
 } from "react";
-import { ChatPanel, PANEL_ID } from "./chat-panel";
+import { ChatPanel, PANEL_ID, type Prefill } from "./chat-panel";
+import { DohertyButton } from "./doherty-button";
 
-type AskDohertyContext = { open: boolean; openPanel: () => void };
+type AskDohertyContext = { open: boolean; openPanel: () => void; askAbout: (text: string, selectedText?: string) => void };
 
 const Context = createContext<AskDohertyContext | null>(null);
 
-function useAskDoherty() {
+export function useAskDoherty() {
   const ctx = useContext(Context);
   if (!ctx) throw new Error("useAskDoherty must be used inside <AskDohertyProvider>");
   return ctx;
@@ -32,10 +33,12 @@ const subscribeNarrow = (onChange: () => void) => {
 };
 const isNarrow = () => window.matchMedia(NARROW).matches;
 
-/** Owns the panel state and renders the chat panel once for the page. Opened only from in-page triggers (case studies). */
+/** Owns the panel state and renders the chat panel once for the page. Opened from in-page triggers (case studies) and the floating button. */
 export function AskDohertyProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const returnFocus = useRef<HTMLElement | null>(null);
+  const [prefill, setPrefill] = useState<Prefill | null>(null);
+  const prefillId = useRef(0);
   const modal = useSyncExternalStore(subscribeNarrow, isNarrow, () => false) && open;
 
   const openPanel = useCallback(() => {
@@ -47,6 +50,14 @@ export function AskDohertyProvider({ children }: { children: ReactNode }) {
     setOpen(true);
   }, []);
   const closePanel = useCallback(() => setOpen(false), []);
+  /** Opens the panel with a prompt: sent at once, or appended to an unsent message. */
+  const askAbout = useCallback(
+    (text: string, selectedText?: string) => {
+      setPrefill({ id: ++prefillId.current, text, selectedText });
+      openPanel();
+    },
+    [openPanel],
+  );
 
   // Hand focus back to whatever opened the panel.
   useEffect(() => {
@@ -57,10 +68,13 @@ export function AskDohertyProvider({ children }: { children: ReactNode }) {
   }, [open]);
 
   return (
-    <Context.Provider value={{ open, openPanel }}>
+    <Context.Provider value={{ open, openPanel, askAbout }}>
       {/* inert while the full-screen panel is open, so focus can't wander behind it */}
-      <div inert={modal}>{children}</div>
-      <ChatPanel open={open} modal={modal} onClose={closePanel} />
+      <div inert={modal}>
+        {children}
+        <DohertyButton open={open} />
+      </div>
+      <ChatPanel open={open} modal={modal} onClose={closePanel} prefill={prefill} />
     </Context.Provider>
   );
 }

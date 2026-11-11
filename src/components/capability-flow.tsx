@@ -11,12 +11,12 @@ const capabilities: { label: string; icon: LucideIcon }[] = [
 
 export function CapabilityFlow() {
   return (
-    <RevealSection className="bg-cream">
+    <RevealSection data-cursor="on-light" className="bg-cream">
       <Container className="pb-20 pt-4 md:pb-28">
         <h2 data-reveal className="font-serif text-4xl font-light tracking-[-0.015em] text-burgundy md:text-5xl">
-          More than one <em>lens</em> on the product.
+          More than one lens on the product.
         </h2>
-        <p data-reveal className="mt-4 max-w-2xl text-muted">
+        <p className="mt-4 max-w-2xl text-muted">
           I bring product, data, design, and AI thinking to the moments where a
           product needs clearer direction.
         </p>
@@ -42,7 +42,7 @@ export function CapabilityFlow() {
           <ol className="relative grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
             {capabilities.map(({ label, icon: Icon }) => (
               <li key={label} className="flex flex-col items-center text-center">
-                <span className="flex size-14 items-center justify-center rounded-full bg-burgundy text-cream">
+                <span data-cursor="on-dark" className="flex size-14 items-center justify-center rounded-full bg-burgundy text-cream">
                   <Icon aria-hidden className="size-5" strokeWidth={1.25} />
                 </span>
                 <Eyebrow className="mt-5 text-[10px] text-burgundy">{label}</Eyebrow>

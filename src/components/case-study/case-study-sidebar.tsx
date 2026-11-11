@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 
 export type CaseStudySection = { id: string; label: string };
 
@@ -21,10 +19,26 @@ const SPY_LINE = "-33% 0px -66.9% 0px";
  */
 type Hold = { id: string; phase: "scrolling" | "holding" } | null;
 
-export function CaseStudySidebar({ sections, backHref }: { sections: CaseStudySection[]; backHref: string }) {
+export function CaseStudySidebar({ sections }: { sections: CaseStudySection[] }) {
   const [active, setActive] = useState(sections[0]?.id);
   const hold = useRef<Hold>(null);
   const onLine = useRef<string | null>(null); // section currently crossing the spy line
+  const list = useRef<HTMLUListElement>(null);
+  const bar = useRef<HTMLSpanElement>(null);
+  const barPlaced = useRef(false);
+
+  // A thin burgundy bar slides to the active item (translateY, 240ms ease-out). It is placed
+  // without a transition the first time, so it never slides in from the top on load.
+  useLayoutEffect(() => {
+    const el = bar.current;
+    const item = list.current?.querySelector<HTMLElement>(`[data-section="${active}"]`);
+    if (!el || !item) return;
+    const y = item.offsetTop + item.offsetHeight / 2 - el.offsetHeight / 2;
+    el.style.transition = barPlaced.current ? "" : "none";
+    el.style.transform = `translateY(${y}px)`;
+    el.style.opacity = "1";
+    barPlaced.current = true;
+  }, [active]);
 
   useEffect(() => {
     // One observer per section (watching the section plus any stand-in regions).
@@ -90,21 +104,19 @@ export function CaseStudySidebar({ sections, backHref }: { sections: CaseStudySe
 
   return (
     <nav aria-label="Case study sections" className="text-[0.9375rem]">
-      <Link
-        href={backHref}
-        className="inline-flex items-center gap-2.5 pointer-coarse:min-h-11 font-mono text-xs font-medium uppercase tracking-[0.08em] text-muted transition-colors hover:text-ink"
-      >
-        <ArrowLeft aria-hidden className="size-4" strokeWidth={1.5} />
-        Back<span className="sr-only"> to selected work</span>
-      </Link>
-      <ul className="mt-12 flex flex-col gap-5 pointer-coarse:mt-8 pointer-coarse:gap-0">
+      <ul ref={list} className="relative flex flex-col gap-5 pointer-coarse:gap-0">
+        <span
+          ref={bar}
+          aria-hidden
+          className="pointer-events-none absolute top-0 -left-3.5 h-5 w-0.5 bg-burgundy opacity-0 transition-transform duration-240 ease-out motion-reduce:transition-none"
+        />
         {sections.map(({ id, label }) => (
-          <li key={id}>
+          <li key={id} data-section={id}>
             <a
               href={`#${id}`}
               onClick={(e) => handleClick(e, id)}
               aria-current={active === id ? "location" : undefined}
-              className="inline-block font-normal text-mutedpointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center transition-colors hover:text-ink aria-[current=location]:font-semibold aria-[current=location]:text-burgundy"
+              className="inline-block font-normal text-muted pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center transition-colors hover:text-ink aria-[current=location]:font-semibold aria-[current=location]:text-burgundy"
             >
               {label}
             </a>

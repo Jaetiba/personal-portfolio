@@ -50,22 +50,400 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Reveal text: hidden until GSAP has split it, to avoid a flash of the final
-   state. Reduced motion and no-JS (see layout <noscript>) keep it visible. */
+/* Reveals (headings and blocks) are handled by script (PageReveal): the server HTML is always fully visible. */
+
+/* Selection colours follow the nearest [data-cursor] surface: cream on burgundy,
+   burgundy on cream. Custom properties inherit into ::selection, so the closest
+   marker wins even when a dark card sits inside a light page. */
+[data-cursor="on-dark"] {
+  --selection-bg: var(--color-cream);
+  --selection-fg: var(--color-burgundy);
+}
+[data-cursor="on-light"] {
+  --selection-bg: var(--color-burgundy);
+  --selection-fg: var(--color-cream);
+}
+::selection {
+  background: var(--selection-bg, var(--color-burgundy));
+  color: var(--selection-fg, var(--color-cream));
+}
+
+/* The underline under "trust" in the hero headline draws left to right once the
+   headline has entered (hero.tsx sets data-underline="on"). It stays drawn when
+   motion is reduced or scripting is off. Only transform animates. */
+.trust-underline {
+  position: relative;
+}
+.trust-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.15em;
+  height: 2px;
+  background: currentColor;
+  transform-origin: left center;
+}
 @media (prefers-reduced-motion: no-preference) {
-  [data-reveal],
-  [data-reveal-trail] {
-    visibility: hidden;
+  .trust-underline::after {
+    transform: scaleX(0);
+  }
+  [data-underline="on"] .trust-underline::after {
+    transform: scaleX(1);
+    transition: transform 700ms ease-out;
   }
 }
 
-/* SplitText word masks: extra room so descenders and italic overhangs aren't clipped. */
-.reveal-word-mask {
-  padding: 0 0.06em 0.12em;
-  margin: 0 -0.06em -0.12em;
+/* Hairlines for case study blocks and tables: the same line colour as the Impact section on
+   light surfaces, cream at 20 percent on dark ones. Custom properties inherit, so the nearest
+   [data-cursor] marker wins. */
+:root {
+  --hairline: var(--color-line);
+}
+[data-cursor="on-light"] {
+  --hairline: var(--color-line);
+}
+[data-cursor="on-dark"] {
+  --hairline: color-mix(in srgb, var(--color-cream) 20%, transparent);
 }
 
-::selection {
+/* Link underline: draws left to right on hover and keyboard focus (260ms), retracts to the
+   right on leave (200ms). A pseudo-element, never text-decoration. Cards are excluded, and
+   the header nav has its own sliding marker. Reduced motion: a 120ms opacity change. */
+.link-draw {
+  position: relative;
+}
+.link-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.1em;
+  height: 1px;
+  background: currentColor;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 200ms ease-out;
+}
+.link-draw:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition-duration: 260ms;
+}
+@media (hover: hover) {
+  .link-draw:hover::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+    transition-duration: 260ms;
+  }
+}
+[data-card] .link-draw::after {
+  display: none;
+}
+
+/* Case study tables, side-by-side layout only: the hovered or keyboard-focused row gets a 2px
+   burgundy bar on its left edge that grows from the middle (180ms), and the other rows dim to
+   55% (150ms). The bar lives in the row's first cell, so no text moves. Touch screens skip the
+   dimming and show just the bar on tap. Reduced motion: the bar appears without growing. */
+@media (min-width: 768px) {
+  .case-table tbody tr {
+    outline: none;
+    transition: opacity 150ms ease-out;
+  }
+  .case-table tbody tr td:first-child {
+    position: relative;
+  }
+  .case-table tbody tr td:first-child::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 2px;
+    background: var(--color-burgundy);
+    transform: scaleY(0);
+    transform-origin: center;
+    transition: transform 180ms ease-out;
+  }
+  .case-table tbody tr:focus-visible td:first-child::before {
+    transform: scaleY(1);
+  }
+  @media (hover: hover) {
+    .case-table tbody tr:hover td:first-child::before {
+      transform: scaleY(1);
+    }
+    .case-table tbody:has(tr:hover, tr:focus-visible) tr:not(:hover, :focus-visible) {
+      opacity: 0.55;
+    }
+  }
+  @media (hover: none) {
+    .case-table tbody tr:focus td:first-child::before {
+      transform: scaleY(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .case-table tbody tr td:first-child::before {
+      transition: none;
+    }
+  }
+}
+
+/* Buttons: a fill rises from the bottom on hover (220ms, clip-path) and the label colour follows.
+   Burgundy buttons fill cream, cream buttons fill burgundy. The 1px outline keeps the button
+   visible once filled; it yields to the focus ring. Press scales to 0.97. */
+.btn-fill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    color var(--motion-hover) var(--motion-ease),
+    transform var(--motion-press) var(--motion-ease);
+}
+.btn-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-fill);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--motion-hover) var(--motion-ease);
+}
+.btn-fill:active {
+  transform: scale(0.97);
+}
+.btn-fill-burgundy {
+  --btn-fill: var(--color-cream);
   background: var(--color-burgundy);
   color: var(--color-cream);
+}
+.btn-fill-cream {
+  --btn-fill: var(--color-burgundy);
+  background: var(--color-cream);
+  color: var(--color-burgundy);
+}
+.btn-fill-outline {
+  --btn-fill: var(--color-burgundy);
+  background: transparent;
+  color: var(--color-burgundy);
+}
+.btn-fill-outline-cream {
+  --btn-fill: var(--color-cream);
+  background: transparent;
+  color: var(--color-cream);
+}
+.btn-fill-outline:not(:focus-visible) {
+  outline: 1px solid var(--color-burgundy);
+  outline-offset: -1px;
+}
+.btn-fill-outline-cream:not(:focus-visible) {
+  outline: 1px solid var(--color-cream);
+  outline-offset: -1px;
+}
+.btn-fill-burgundy:not(:focus-visible) {
+  outline: 1px solid var(--color-burgundy);
+  outline-offset: -1px;
+}
+.btn-fill-cream:not(:focus-visible) {
+  outline: 1px solid var(--color-cream);
+  outline-offset: -1px;
+}
+@media (hover: hover) {
+  .btn-fill:hover::before {
+    clip-path: inset(0 0 0 0);
+  }
+  .btn-fill-burgundy:hover {
+    color: var(--color-burgundy);
+  }
+  .btn-fill-cream:hover {
+    color: var(--color-cream);
+  }
+  .btn-fill-outline:hover {
+    color: var(--color-cream);
+  }
+  .btn-fill-outline-cream:hover {
+    color: var(--color-burgundy);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-draw::after {
+    transform: none;
+    opacity: 0;
+    transition: opacity 120ms;
+  }
+  .link-draw:focus-visible::after {
+    opacity: 1;
+  }
+  .btn-fill {
+    transition: color 120ms;
+  }
+  .btn-fill::before {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 120ms;
+  }
+  .btn-fill:active {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (hover: hover) {
+  .link-draw:hover::after {
+    opacity: 1;
+  }
+  .btn-fill:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Letter-by-letter heading roll (PageReveal). Each letter sits in a clipped window; it rolls up from below, one after
+   another. The window is taller than the line, with soft fades at its top and bottom edges, and its margins undo the
+   extra height, so the line does not grow and descenders (g, p, y, j) are never cut off. Words are nowrap inline
+   blocks, so natural line wrapping is unchanged. */
+.rl-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.rl-win {
+  /* One source for the window's padding: the padding, the negative margins and the letters' start offset all read it. */
+  --rl-pad-top: 0.2em;
+  --rl-pad-bottom: 0.32em;
+  display: inline-block;
+  vertical-align: top;
+  overflow: hidden;
+  padding: var(--rl-pad-top) 0 var(--rl-pad-bottom);
+  margin: calc(var(--rl-pad-top) * -1) 0 calc(var(--rl-pad-bottom) * -1);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
+.rl-ch {
+  /* Fully below the window: the letter's height, the bottom padding and 0.1em more, so not even the edge fade shows
+     it. Hidden until its own roll begins (the animation fills backwards and sets opacity itself). */
+  --rl-start: calc(100% + var(--rl-pad-bottom) + 0.1em);
+  display: inline-block;
+  transform: translateY(var(--rl-start));
+  opacity: 0;
+}
+
+/* Custom cursor: the script adds .has-custom-cursor only on fine pointers. Form
+   fields keep the native cursor. The focus ring is never touched. */
+html.has-custom-cursor,
+html.has-custom-cursor *:not(input, textarea, select, [contenteditable="true"], [contenteditable=""]) {
+  cursor: none !important;
+}
+/* Modal dialogs sit in the top layer, above the cursor, so they keep the native cursor. */
+html.has-custom-cursor dialog[open],
+html.has-custom-cursor dialog[open] * {
+  cursor: auto !important;
+}
+
+/* The Doherty idle tooltip: fades in with a 4px rise over 150ms, holds, and fades out when removed.
+   Reduced motion: a plain fade. */
+@keyframes doherty-tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.doherty-tip {
+  animation: doherty-tip-in 150ms ease-out both;
+}
+.doherty-tip-out {
+  animation: doherty-tip-fade-out 200ms ease-out both;
+}
+@keyframes doherty-tip-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .doherty-tip {
+    animation-name: doherty-tip-fade;
+  }
+  @keyframes doherty-tip-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/* Page transitions (View Transitions API; durations, easing and parallax come from src/lib/motion.ts via
+   the --motion-* variables on <html>).
+   Forward: the new page slides in from the left over the old page, which moves a little (parallax) in the
+   same direction. Back: the old page slides off to the right, and the page underneath moves a little in the
+   same direction. Transform only: no fades, colours, shadows or dimming. Each page carries its text with it.
+   Without the API, or with reduced motion, there is no slide. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root) {
+    animation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  :root[data-vt="forward"]::view-transition-new(root) {
+    z-index: 2;
+    animation: vt-slide-in var(--motion-forward) var(--motion-ease) both;
+  }
+  :root[data-vt="forward"]::view-transition-old(root) {
+    z-index: 1;
+    animation: vt-parallax-out var(--motion-forward) var(--motion-ease) both;
+  }
+  :root[data-vt="back"]::view-transition-old(root) {
+    z-index: 2;
+    animation: vt-slide-out var(--motion-back) var(--motion-ease) both;
+  }
+  :root[data-vt="back"]::view-transition-new(root) {
+    z-index: 1;
+    animation: vt-parallax-in var(--motion-back) var(--motion-ease) both;
+  }
+}
+/* Direction comes from DIRECTION in src/lib/motion.ts: --motion-slide is the side a page enters from, and
+   --motion-shift is how far the page underneath drifts in the direction of travel. Back reverses forward. */
+@keyframes vt-parallax-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--motion-shift));
+  }
+}
+@keyframes vt-parallax-in {
+  from {
+    transform: translateX(var(--motion-shift));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+/* While a page transition runs, scroll jumps instantly (a restored position or the top of a new page). */
+:root[data-vt] {
+  scroll-behavior: auto;
+}
+@keyframes vt-slide-in {
+  from {
+    transform: translateX(var(--motion-slide));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes vt-slide-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--motion-slide));
+  }
 }

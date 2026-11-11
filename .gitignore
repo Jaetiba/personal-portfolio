@@ -42,3 +42,12 @@ next-env.d.ts
 
 # design references (local only)
 /design-reference/
+
+# keep the example file tracked
+!.env.example
+
+# local tooling and scratch (not part of the site)
+/.claude/
+/.agents/
+/skills-lock.json
+/pdfhi-test.png

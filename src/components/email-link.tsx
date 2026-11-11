@@ -1,69 +1,118 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
 import { emailAddress } from "@/content/site";
+import { NewTabHint } from "./ui";
+
+const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(emailAddress)}`;
+
+const item =
+  "flex min-h-10 w-full cursor-pointer items-center px-4 py-2 text-left text-sm text-ink transition-colors hover:bg-cream pointer-coarse:min-h-11";
 
 /**
- * A mailto link that also copies the address on click. `mailto:` silently does
- * nothing when the visitor has no default mail app (common with webmail), so
- * the copy + confirmation guarantees they still get the address.
+ * Email popover: one trigger (styled by the caller) that opens three choices,
+ * since `mailto:` alone does nothing for visitors without a default mail app.
+ * Escape closes it and returns focus to the trigger; so does moving focus
+ * or clicking outside.
  */
 export function EmailLink({
   children,
   className = "",
   arrow = false,
-  tone = "light",
+  align = "start",
 }: {
   children: ReactNode;
   className?: string;
-  /** Match ArrowLink's trailing ↗ icon. */
+  /** Show a trailing chevron. */
   arrow?: boolean;
-  /** Background the confirmation sits on. */
+  /** Which edge of the trigger the panel lines up with. */
+  align?: "start" | "end";
+  /** Kept for existing call sites; the panel is always a light surface. */
   tone?: "light" | "dark";
 }) {
+  const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const root = useRef<HTMLSpanElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
   const timer = useRef<number | undefined>(undefined);
+  const panelId = useId();
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  function handleClick() {
-    // No preventDefault: visitors with a mail app still get the compose window.
-    navigator.clipboard
-      ?.writeText(emailAddress)
-      .then(() => {
-        setCopied(true);
-        window.clearTimeout(timer.current);
-        timer.current = window.setTimeout(() => setCopied(false), 2500);
-      })
-      .catch(() => {});
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      trigger.current?.focus();
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [open]);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+      setCopied(true);
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Clipboard blocked: the address is still shown in the panel.
+    }
   }
 
   return (
-    <span className="relative inline-flex">
-      <a
-        href={`mailto:${emailAddress}`}
-        onClick={handleClick}
-        title={emailAddress}
-        className={arrow ? `group inline-flex items-center gap-1 text-sm font-medium pointer-coarse:min-h-11 ${className}` : className}
+    <span
+      ref={root}
+      className="relative inline-flex"
+      onBlur={(event) => {
+        if (open && !root.current?.contains(event.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
+      <button
+        ref={trigger}
+        type="button"
+        data-menu-keep
+        data-cursor={arrow ? undefined : "on-dark"} // the plain trigger is a burgundy button; the arrow variant is a text link
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((v) => !v)}
+        className={`cursor-pointer ${arrow ? "group inline-flex items-center gap-1 text-sm font-medium pointer-coarse:min-h-11" : ""} ${className}`}
       >
         {children}
-        {arrow && (
-          <ArrowUpRight
-            aria-hidden
-            className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
-            strokeWidth={1.75}
-          />
-        )}
-      </a>
-      <span
-        role="status"
-        className={`pointer-events-none absolute bottom-full left-0 mb-2 rounded-md px-2.5 py-1.5 text-xs whitespace-nowrap transition-opacity duration-150 ${
-          tone === "light" ? "bg-ink text-cream" : "bg-cream text-ink"
-        } ${copied ? "opacity-100" : "opacity-0"}`}
+        {arrow && <ChevronDown aria-hidden className="size-3.5" strokeWidth={1.75} />}
+      </button>
+
+      <div
+        id={panelId}
+        hidden={!open}
+        role="group"
+        aria-label="Email options"
+        className={`absolute top-full z-50 mt-2 w-60 border border-line bg-paper py-1 shadow-[0_6px_20px_rgb(28_20_23/0.15)] ${align === "end" ? "right-0" : "left-0"}`}
       >
-        {copied ? `Email copied: ${emailAddress}` : ""}
-      </span>
+        <p className="px-4 pt-2 pb-1 font-mono text-[0.6875rem] text-muted">{emailAddress}</p>
+        <button type="button" onClick={copy} className={item}>
+          {copied ? "Copied" : "Copy email"}
+        </button>
+        <a href={gmailUrl} target="_blank" rel="noopener noreferrer" className={item} onClick={() => setOpen(false)}>
+          Open in Gmail
+          <NewTabHint target="_blank" />
+        </a>
+        <a href={`mailto:${emailAddress}`} className={item} onClick={() => setOpen(false)}>
+          Open in mail app
+        </a>
+        <span role="status" className="sr-only">
+          {copied ? `Email address copied: ${emailAddress}` : ""}
+        </span>
+      </div>
     </span>
   );
 }

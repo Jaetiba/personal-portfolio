@@ -1,5 +1,6 @@
 import { projects } from "@/content/site";
-import { getSystemPrompt } from "./system-prompt";
+import { findPassage } from "@/lib/case-study-text";
+import { getSystemPrompt, type Highlight } from "./system-prompt";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 // llama-3.3-70b-versatile is no longer served by Groq; override with GROQ_MODEL if this one is retired too.
@@ -7,6 +8,8 @@ const MODEL = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
 
 const MAX_MESSAGES = 20; // most recent turns sent to the model
 const MAX_CHARS = 2000; // per message
+const MAX_SELECTED = 1200; // highlighted or pasted text
+const MIN_PASTED = 20;
 
 // Basic per-IP limit so a public endpoint can't drain the free-tier quota.
 // In-memory, so it's per server instance — enough for a portfolio site.
@@ -40,12 +43,27 @@ function parseMessages(body: unknown): ChatTurn[] | null {
   return messages.at(-1)?.role === "user" ? messages : null;
 }
 
-/** The project matching the client's `projectSlug` (a /work/[slug] page), if any. */
+/** The project matching the client's `source.slug` (a /work/[slug] page), if any. */
 function parsePageProject(body: unknown) {
-  const slug = (body as { projectSlug?: unknown })?.projectSlug;
+  const slug = (body as { source?: { slug?: unknown } })?.source?.slug;
   if (typeof slug !== "string" || !slug) return undefined;
   const project = projects.find((p) => p.slug === slug);
-  return project ? { name: project.name, path: project.href } : undefined;
+  return project ? { name: project.name, path: project.href, slug: project.slug } : undefined;
+}
+
+/**
+ * The highlighted or pasted passage in `source.selectedText`, matched against the
+ * case studies on the server (no extra model call). A pasted passage only counts
+ * when it matches one; a highlight is passed along even when it does not.
+ */
+function parseHighlight(body: unknown, slug: string | undefined): Highlight | undefined {
+  const source = (body as { source?: { selectedText?: unknown; via?: unknown } })?.source;
+  if (typeof source?.selectedText !== "string") return undefined;
+  const text = source.selectedText.replace(/\s+/g, " ").trim().slice(0, MAX_SELECTED);
+  if (text.length < 8) return undefined;
+  const match = findPassage(text, slug);
+  if (source.via === "paste") return text.length >= MIN_PASTED && match ? { text, match } : undefined;
+  return { text, match };
 }
 
 function errorResponse(status: number, error: string) {
@@ -108,6 +126,7 @@ export async function POST(request: Request) {
   const messages = parseMessages(body);
   if (!messages) return errorResponse(400, "Invalid request.");
   const pageProject = parsePageProject(body);
+  const highlight = parseHighlight(body, (body as { source?: { slug?: unknown } })?.source?.slug as string | undefined);
 
   let upstream: Response;
   try {
@@ -116,7 +135,7 @@ export async function POST(request: Request) {
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         model: MODEL,
-        messages: [{ role: "system", content: await getSystemPrompt(pageProject) }, ...messages],
+        messages: [{ role: "system", content: await getSystemPrompt(pageProject, highlight) }, ...messages],
         stream: true,
         temperature: 0.5,
         // gpt-oss is a reasoning model: keep thinking short and out of the stream.

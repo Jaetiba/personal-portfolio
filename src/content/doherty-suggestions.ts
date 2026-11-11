@@ -46,12 +46,23 @@ const BY_PATH: Record<string, DohertySuggestions> = {
       "Tell me about this project",
       "What was broken before the redesign?",
       "What did you actually change?",
+      "Why show how to raise the limit, not only why it dropped?",
     ],
     followUps: [
       "What was your role on this?",
       "Why was this an unsolicited teardown?",
       "What's the before and after?",
       "Tell me about this project",
+    ],
+  },
+  "/work/shuttlers-teardown": {
+    placeholder: "Ask about this project...",
+    starters: [
+      "Why a time range instead of one number?",
+    ],
+    followUps: [
+      "Tell me about this project",
+      "How would you test this?",
     ],
   },
   "/work/auratradebot": {
@@ -66,6 +77,21 @@ const BY_PATH: Record<string, DohertySuggestions> = {
       "How is this different from typical trading bots?",
       "What did the final screens include?",
       "Tell me about this project",
+    ],
+  },
+  "/work/loop": {
+    placeholder: "Ask about this project...",
+    starters: [
+      "Why can't riders create accounts?",
+      "Walk me through the Undo decision",
+      "What did you change your mind on?",
+    ],
+    followUps: [
+      "Tell me about this project",
+      "Why does Delivered need a photo and a code?",
+      "What was your role on this?",
+      "Why did the project stop?",
+      "What was wrong with the original dashboard?",
     ],
   },
 };

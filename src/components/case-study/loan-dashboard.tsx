@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { ArrowLeft, BatteryFull, EllipsisVertical, Info, Signal, Wifi } from "lucide-react";
+import { ArrowLeft, EllipsisVertical, Info } from "lucide-react";
 import phoneFrame from "@/assets/work/carbon/phone-frame.webp";
+import { IosStatusBar } from "./ios-status-bar";
 
 // The mockup is laid out in px measured on a 424px-wide phone, then expressed
 // in container units (cqw) so it scales with the frame at any width.
@@ -9,6 +10,8 @@ const cq = (px: number) => `${((px / 424) * 100).toFixed(2)}cqw`;
 const LEFT = 38;
 const RIGHT = 38;
 const ROW_PITCH = 65.5;
+/** Visible phone height in px (of 424 wide): the last After row ends near 650. */
+const CROP_HEIGHT = 700;
 
 type Status = "Active" | "Due" | "Settled" | "Overdue";
 const REPAYMENTS: { amount: string; due: string; settled?: string; status: Status; late?: boolean }[] = [
@@ -47,27 +50,17 @@ export function LoanDashboardPhone({ variant, label }: { variant: "before" | "af
   const place = (centerY: number) => ({ top: cq(centerY), transform: "translateY(-50%)" }) as const;
 
   return (
-    <div
-      role="img"
-      aria-label={label}
-      className="relative mx-auto w-full max-w-[424px] select-none"
-      style={{ aspectRatio: "1736 / 3528", containerType: "inline-size" }}
-    >
+    // Both states are cropped to the same height, just below the last repayment
+    // row, so neither shows a large empty screen. The phone is never stretched.
+    <div role="img" aria-label={label} className="relative mx-auto w-full max-w-[424px] select-none overflow-hidden" style={{ aspectRatio: `424 / ${CROP_HEIGHT}` }}>
+    <div className="relative w-full" style={{ aspectRatio: "1736 / 3528", containerType: "inline-size" }}>
       {/* The bezel's screen is transparent; this is the white glass under it. */}
       <div aria-hidden className="absolute bg-white" style={{ inset: "2.18% 5.18%" }} />
-      <Image src={phoneFrame} alt="" fill sizes="(min-width: 768px) 424px, 90vw" className="pointer-events-none" />
+      <Image src={phoneFrame} alt="" fill quality={90} unoptimized sizes="(min-width: 768px) 424px, 90vw" className="pointer-events-none" />
+
+      <IosStatusBar />
 
       <div aria-hidden className="absolute inset-0 font-sans text-black" style={{ fontSize: cq(14) }}>
-        {/* Status bar */}
-        <span className="absolute font-semibold leading-none" style={{ left: cq(42), fontSize: cq(14), ...place(49) }}>
-          9:41
-        </span>
-        <span className="absolute flex items-center" style={{ right: cq(RIGHT - 2), gap: cq(5), ...place(49) }}>
-          <Signal style={{ width: cq(15), height: cq(15) }} strokeWidth={2.5} />
-          <Wifi style={{ width: cq(15), height: cq(15) }} strokeWidth={2.5} />
-          <BatteryFull style={{ width: cq(20), height: cq(20) }} strokeWidth={2} />
-        </span>
-
         {/* Nav */}
         <ArrowLeft className="absolute" style={{ left: cq(41), width: cq(18), height: cq(18), ...place(83) }} strokeWidth={2.25} />
         <span className="absolute inset-x-0 text-center font-semibold leading-none" style={{ fontSize: cq(16), ...place(83) }}>
@@ -79,18 +72,23 @@ export function LoanDashboardPhone({ variant, label }: { variant: "before" | "af
         <span className="absolute uppercase leading-none text-[#4a4a4a]" style={{ left: cq(LEFT), fontSize: cq(12.5), ...place(124) }}>
           Loan limit
         </span>
-        <span className="absolute font-extrabold leading-none tracking-tight" style={{ left: cq(LEFT - 1), fontSize: cq(40), ...place(161) }}>
-          $4,000.00
-        </span>
-
-        {after && (
-          <>
+        {/* Amount and, after the redesign, the deduction pill sit in one row, the pill right after the amount. */}
+        <div className="absolute flex items-center whitespace-nowrap" style={{ left: cq(LEFT - 1), gap: cq(8), ...place(161) }}>
+          <span className="font-extrabold leading-none tracking-tight" style={{ fontSize: cq(40) }}>
+            $4,000.00
+          </span>
+          {after && (
             <span
-              className="absolute inline-flex items-center rounded-full border border-black font-semibold leading-none"
-              style={{ left: cq(257), height: cq(20), paddingInline: cq(8), fontSize: cq(11.5), ...place(147) }}
+              className="inline-flex items-center rounded-full border border-black font-semibold leading-none"
+              style={{ height: cq(20), paddingInline: cq(8), fontSize: cq(11.5) }}
             >
               -$100
             </span>
+          )}
+        </div>
+
+        {after && (
+          <>
             <Info className="absolute" style={{ left: cq(LEFT + 3), width: cq(14), height: cq(14), ...place(220) }} strokeWidth={2} />
             <span className="absolute leading-none text-[#222]" style={{ left: cq(LEFT + 20), fontSize: cq(13.5), ...place(220) }}>
               Repaid 4 days late. Pay on time to recover it.
@@ -143,6 +141,8 @@ export function LoanDashboardPhone({ variant, label }: { variant: "before" | "af
           );
         })}
       </div>
+    </div>
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[8%] bg-gradient-to-t from-cream to-transparent" />
     </div>
   );
 }

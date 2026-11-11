@@ -1,64 +1,99 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { createWordReveal, REVEAL_START, whenMotionAllowed } from "@/lib/reveal";
-import { Container } from "./ui";
+import { useEffect, useRef } from "react";
+import { heroEyebrow } from "@/content/home";
+import { MOTION } from "@/lib/motion";
+import { whenPageReady } from "@/lib/page-ready";
+import { SHOW_DRAFTS } from "./case-study/blocks";
+import { links, newTab } from "@/content/site";
+import { ArrowLink, ButtonLink, Container } from "./ui";
 
 /**
- * Headline, availability line and (via `children`) the two-door audience
- * splitter. Everything a visitor needs is visible without scrolling or waiting
- * on an animation; only the headline and subhead words slide in.
+ * Eyebrow, headline, subhead and the primary calls to action. Everything a visitor needs is visible without
+ * waiting on an animation. After a swipe, the shared page reveal brings in the eyebrow, headline and subhead
+ * (see PageReveal); the underline under "trust" then draws once the page is ready.
  */
-export function Hero({ children }: { children?: ReactNode }) {
+export function Hero() {
   const root = useRef<HTMLElement>(null);
 
-  useGSAP(
-    () => {
-      whenMotionAllowed(() => {
-        const el = root.current!;
-        const headline = el.querySelector<HTMLElement>("[data-hero-headline]")!;
-        const subhead = el.querySelector<HTMLElement>("[data-hero-subhead]")!;
-
-        const { tl: reveal, split } = createWordReveal([headline, subhead]);
-        ScrollTrigger.create({
-          trigger: el,
-          start: REVEAL_START,
-          once: true,
-          onEnter: () => reveal.play(),
-        });
-
-        return () => split.revert();
-      });
-    },
-    { scope: root },
-  );
+  useEffect(() => {
+    const el = root.current!;
+    let timer: number | undefined;
+    const cancel = whenPageReady(() => {
+      // The headline's sequence slot ends a little after the page is ready; the underline follows it.
+      timer = window.setTimeout(() => el.setAttribute("data-underline", "on"), MOTION.sequenceStagger * 3);
+    });
+    return () => {
+      cancel();
+      window.clearTimeout(timer);
+      el.removeAttribute("data-underline");
+    };
+  }, []);
 
   return (
-    <section ref={root} className="bg-burgundy text-cream">
-      <Container className="py-16 md:py-20 lg:py-24">
-        <p className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-cream/85">
-          <span aria-hidden className="size-1.5 rounded-full bg-cream" />
-          Open to full-time and internship roles. Also taking select freelance projects.
-        </p>
+    <section ref={root} id="hero" data-cursor="on-dark" className="bg-burgundy text-cream">
+      <Container className="py-14 md:py-[72px] lg:py-[100px]">
+        {heroEyebrow ? (
+          <p data-reveal-block="kicker" className="text-sm text-cream/85">{heroEyebrow}</p>
+        ) : (
+          SHOW_DRAFTS && (
+            <p className="text-sm text-cream/60">[Draft, dev only: fill heroEyebrow in src/content/home.ts]</p>
+          )
+        )}
         <h1
           data-hero-headline
           data-reveal
           className="mt-6 max-w-4xl font-serif text-[clamp(1.875rem,8vw,2.5rem)] font-light leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-[4rem]"
         >
-          I turn confusing money moments into <em>clear product decisions.</em>
+          I turn confusing money moments into screens people{" "}
+          <span className="trust-underline">trust</span>.
         </h1>
-        <p
-          data-hero-subhead
-          data-reveal
-          className="mt-6 max-w-xl text-base text-cream/80 md:text-lg"
-        >
+        <p data-reveal-block="meta" className="mt-6 max-w-xl text-base text-cream/80 md:text-lg">
           I&rsquo;m Nifemi, a product designer and founder of Retour, a fintech
           speeding up airline refunds. I design the flows, and I help decide
           what gets built.
         </p>
-        {children}
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <ButtonLink
+            href="/#selected-works"
+            variant="cream"
+            onClick={(e) => {
+              if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              const section = document.getElementById("selected-works");
+              if (!section) return;
+              e.preventDefault();
+              const featured = document.getElementById("featured-case-study");
+              history.replaceState(null, "", "#selected-works");
+              // Reduced motion jumps; otherwise the page's normal smooth scroll runs (html scroll-behavior,
+              // with the section's scroll margin clearing the sticky header).
+              const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              section.scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "start" });
+              // Focus goes to the featured card once the scroll has finished, without moving the page.
+              // Only a keyboard-triggered click (Enter on the button has detail 0) moves focus, so a mouse or
+              // touch click never leaves a focus ring on the card. Keyboard users get the :focus-visible ring.
+              const fromKeyboard = e.detail === 0;
+              const focusFeatured = () => {
+                if (fromKeyboard) featured?.focus({ preventScroll: true });
+              };
+              if (reduced) return focusFeatured();
+              let done = false;
+              const finish = () => {
+                if (done) return;
+                done = true;
+                window.removeEventListener("scrollend", finish);
+                window.clearTimeout(timer);
+                focusFeatured();
+              };
+              const timer = window.setTimeout(finish, 900);
+              window.addEventListener("scrollend", finish, { once: true });
+            }}
+          >
+            View work
+          </ButtonLink>
+          <ArrowLink href={links.resume} {...newTab} className="text-cream">
+            Resume
+          </ArrowLink>
+        </div>
       </Container>
     </section>
   );
