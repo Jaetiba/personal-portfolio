@@ -9,7 +9,7 @@ const FIELDS = [
 
 export const isCompleteDecision = (d: CaseDecision) => FIELDS.every(({ key }) => d[key].trim());
 
-const mono = "font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted";
+const mono = "font-mono text-[13px] leading-snug tracking-[0.01em] text-muted";
 
 /**
  * One decision, drawn like the Impact section: no fill, hairlines, display type.

@@ -43,7 +43,7 @@ export default function ShuttlersTeardownCaseStudy() {
       evidenceRequired
       problemExtra={
         <figure className="mt-10">
-          <p className="mb-4 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">Process: the reviews</p>
+          <p className="mb-4 font-mono text-[13px] leading-snug tracking-[0.01em] text-muted">Process: the reviews</p>
           <ZoomImage src={reviews} sizes={wide} alt={REVIEWS_ALT} />
         </figure>
       }

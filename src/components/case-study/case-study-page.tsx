@@ -116,12 +116,12 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
               {title}
             </h1>
             {c.status.trim() ? (
-              <p data-cursor="on-dark" className="mt-6 inline-block rounded-full bg-burgundy px-4 py-2 font-mono text-[0.625rem] font-medium text-cream sm:text-[0.6875rem]">
+              <p data-cursor="on-dark" className="mt-6 inline-block rounded-full bg-burgundy px-4 py-2 font-mono text-[13px] font-medium text-cream">
                 {c.status}
               </p>
             ) : (
               SHOW_DRAFTS && (
-                <p className="mt-6 inline-block rounded-full border border-dashed border-burgundy/60 px-4 py-2 font-mono text-[0.625rem] text-burgundy sm:text-[0.6875rem]">
+                <p className="mt-6 inline-block rounded-full border border-dashed border-burgundy/60 px-4 py-2 font-mono text-[13px] text-burgundy">
                   [Draft: set status (live, waitlist, concept) in src/content/case-studies.ts]
                 </p>
               )
@@ -131,7 +131,7 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
               <dl className="grid grid-cols-2 gap-x-6 gap-y-8 md:flex md:justify-between">
                 {meta.map(({ label, value }) => (
                   <div key={label}>
-                    <dt className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">{label}</dt>
+                    <dt className="font-mono text-[13px] leading-snug tracking-[0.01em] text-muted">{label}</dt>
                     <dd className="mt-3 text-[0.8125rem] leading-snug text-ink">
                       {value.map((line) => (
                         <span key={line} className="block">
@@ -173,7 +173,7 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
               {filled(c.problem) ? <Paragraphs lines={c.problem} /> : <DraftBlock />}
               {evidenceRequired && (
                 <div className="mt-8 border-l-2 border-burgundy pl-5">
-                  <p className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">Evidence</p>
+                  <p className="font-mono text-[13px] leading-snug tracking-[0.01em] text-muted">Evidence</p>
                   {hasEvidence(slug) ? (
                     <>
                       <ul className="mt-4 space-y-3 text-[0.9375rem] leading-relaxed text-ink">
@@ -191,14 +191,14 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
                 </div>
               )}
               {quotes.length > 0 && c.quotesLabel && (
-                <p className="mt-8 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">{c.quotesLabel}</p>
+                <p className="mt-8 font-mono text-[13px] leading-snug tracking-[0.01em] text-muted">{c.quotesLabel}</p>
               )}
               {quotes.length > 0 && (
                 <ul className={`${c.quotesLabel ? "mt-4" : "mt-8"} grid gap-x-12 gap-y-10 md:grid-cols-2`}>
                   {quotes.map((q) => (
                     <li key={q.name + q.date} className="border-l-2 border-burgundy pl-6">
                       <blockquote className="font-serif text-xl font-light leading-snug text-burgundy">“{q.text}”</blockquote>
-                      <p className="mt-4 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">
+                      <p className="mt-4 font-mono text-[13px] leading-snug tracking-[0.01em] text-muted">
                         {q.name} · {q.store} · {q.date}
                       </p>
                     </li>
@@ -227,7 +227,7 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
             <CaseSection id="decisions" title="Decisions">
               {changes.length > 0 && (
                 <>
-                  <p className="mt-6 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">What I changed</p>
+                  <p className="mt-6 font-mono text-[13px] leading-snug tracking-[0.01em] text-muted">What I changed</p>
                   <ol className="mt-4 list-decimal space-y-3 pl-6 text-[1.0625rem] leading-[1.7] text-ink">
                     {changes.map((line) => (
                       <li key={line}>{line}</li>

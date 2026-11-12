@@ -17,7 +17,7 @@ export function CaseSummary({ slug }: { slug: string }) {
       <dl className="divide-y divide-line">
         {rows.map(({ key, label }) => (
           <div key={key} className="grid gap-1 py-4 md:grid-cols-[8rem_1fr] md:gap-6">
-            <dt className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">{label}</dt>
+            <dt className="font-mono text-[13px] leading-snug tracking-[0.01em] text-muted">{label}</dt>
             <dd className="text-[1.0625rem] leading-snug text-ink">{summary[key]}</dd>
           </div>
         ))}

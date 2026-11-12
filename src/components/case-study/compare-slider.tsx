@@ -117,7 +117,7 @@ export function CompareSlider({
   };
 
   const tag =
-    "pointer-events-none absolute top-0 z-10 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-burgundy";
+    "pointer-events-none absolute top-0 z-10 font-mono text-[13px] leading-snug tracking-[0.01em] text-burgundy";
   return (
     // The clip wrapper keeps the translated handle layer from widening the page. Its 20px side padding leaves room for
     // the grip, which sits half outside the slider at the 0 and 100 ends, so nothing visible is cut.

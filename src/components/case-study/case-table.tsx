@@ -34,7 +34,7 @@ export function CaseTable({ headers, rows, caption }: CaseTableData & { caption:
               <th
                 key={h}
                 scope="col"
-                className={`border-y border-(--hairline) py-3 pr-6 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted ${i === 0 ? "pl-5" : ""}`}
+                className={`border-y border-(--hairline) py-3 pr-6 font-mono text-[13px] leading-snug tracking-[0.01em] text-muted ${i === 0 ? "pl-5" : ""}`}
               >
                 {h}
               </th>
@@ -58,7 +58,7 @@ export function CaseTable({ headers, rows, caption }: CaseTableData & { caption:
                           : ""
                     }`}
                   >
-                    <span className="mb-0.5 block font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted md:hidden">
+                    <span className="mb-0.5 block font-mono text-[13px] leading-snug tracking-[0.01em] text-muted md:hidden">
                       {headers[i]}
                     </span>
                     {cell}

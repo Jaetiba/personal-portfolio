@@ -69,7 +69,7 @@ export function DraftNote({ prompts }: { prompts: string[] }) {
   if (!SHOW_DRAFTS) return null;
   return (
     <div className="mt-6 border border-dashed border-burgundy/50 bg-paper p-5 text-sm text-ink">
-      <p className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-burgundy">
+      <p className="font-mono text-[13px] leading-snug tracking-[0.01em] text-burgundy">
         Draft note. Visible in dev only, hidden in production.
       </p>
       <ul className="mt-3 list-disc space-y-1.5 pl-5">

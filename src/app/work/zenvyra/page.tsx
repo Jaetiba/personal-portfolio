@@ -143,7 +143,7 @@ function TrustProcess() {
             <span data-cursor="on-dark" className="flex size-14 shrink-0 items-center justify-center rounded-full bg-burgundy text-cream">
               <Icon aria-hidden className="size-6" strokeWidth={1.5} />
             </span>
-            <span className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.08em] text-burgundy md:text-center">
+            <span className="font-mono text-[13px] leading-snug tracking-[0.01em] text-burgundy md:text-center">
               <span className="sr-only">Step {i + 1}: </span>
               {label}
             </span>
@@ -189,7 +189,7 @@ export default function ZenvyraCaseStudy() {
   return (
     <CaseStudyPage
       slug="zenvyra"
-      eyebrow="Zenvyra · Real Estate Proptech · 2026"
+      eyebrow="Zenvyra · Real estate proptech · 2026"
       title="Designing the trust layer for modern real estate."
       meta={META}
       hero={{

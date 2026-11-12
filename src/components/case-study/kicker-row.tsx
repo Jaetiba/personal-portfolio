@@ -15,7 +15,7 @@ export function KickerRow({ slug, category }: { slug: string; category: string }
   const index = order.findIndex((p) => p.slug === slug);
   return (
     <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-9">
-      <div data-reveal-block="kicker" className="mt-6 h-12 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">
+      <div data-reveal-block="kicker" className="mt-6 h-12 font-mono text-[13px] leading-snug tracking-[0.01em] text-muted">
         <div className="flex h-full items-center justify-between whitespace-nowrap lg:grid lg:grid-cols-[240px_minmax(0,1fr)_auto] lg:gap-x-3">
           <BackLink />
           <span className="hidden truncate lg:block">{category}</span>

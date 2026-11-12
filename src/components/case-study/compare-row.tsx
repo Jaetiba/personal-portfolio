@@ -19,7 +19,7 @@ export function CompareRow({ states }: { states: CompareState[] }) {
     >
       {states.map(({ id, label, media }) => (
         <div key={id} className={`flex flex-col items-center ${swipe ? "w-[78%] shrink-0 snap-center md:w-auto" : ""}`}>
-          <p className="mb-5 text-center font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-burgundy">{label}</p>
+          <p className="mb-5 text-center font-mono text-[13px] leading-snug tracking-[0.01em] text-burgundy">{label}</p>
           <div className="w-full">{media}</div>
         </div>
       ))}

@@ -58,7 +58,7 @@ export function NextCaseStudyBlock({ project, minutes }: { project: Project; min
                 className="grid items-center gap-10 md:grid-cols-[3fr_2fr] md:gap-16"
               >
                 <span className="flex flex-col items-start gap-5">
-                  <span className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-cream/70">
+                  <span className="font-mono text-[13px] leading-snug tracking-[0.01em] text-cream/70">
                     Up next{minutes ? ` · ${minutes} min read` : ""}
                   </span>
                   <span

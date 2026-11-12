@@ -46,7 +46,7 @@ const SECTIONS = [
 ];
 
 const revealMask = "-mb-[0.12em] overflow-clip pb-[0.12em]";
-const monoLabel = "font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted";
+const monoLabel = "font-mono text-[13px] leading-snug tracking-[0.01em] text-muted";
 
 function Paragraphs({ lines }: { lines: string[] }) {
   return lines
