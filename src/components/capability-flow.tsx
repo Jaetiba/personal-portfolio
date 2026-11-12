@@ -45,7 +45,7 @@ export function CapabilityFlow() {
                 <span data-cursor="on-dark" className="flex size-14 items-center justify-center rounded-full bg-burgundy text-cream">
                   <Icon aria-hidden className="size-5" strokeWidth={1.25} />
                 </span>
-                <Eyebrow className="mt-5 text-[10px] text-burgundy">{label}</Eyebrow>
+                <Eyebrow className="mt-5 text-burgundy">{label}</Eyebrow>
               </li>
             ))}
           </ol>

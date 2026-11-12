@@ -25,7 +25,7 @@ function Tile({ project, sizes, priority }: { project: Project; sizes: string; p
       priority={priority}
     />
   ) : (
-    <span className={`absolute inset-0 flex items-center justify-center font-mono text-[11px] uppercase tracking-[0.14em] ${project.toneText}`}>
+    <span className={`absolute inset-0 flex items-center justify-center font-mono text-[13px] tracking-[0.01em] ${project.toneText}`}>
       [{project.name} image]
     </span>
   );
@@ -52,7 +52,7 @@ function FeaturedCard({ project, minutes }: { project: Project; minutes?: number
         <Tile project={project} sizes="(min-width: 1280px) 720px, (min-width: 768px) 55vw, 100vw" priority />
       </Link>
       <div>
-        <p className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em]">
+        <p className="font-mono text-[13px] leading-snug tracking-[0.01em]">
           <span className="text-burgundy">Start here</span>
           {minutes ? <span className="text-muted"> · {minutes} min read</span> : null}
         </p>

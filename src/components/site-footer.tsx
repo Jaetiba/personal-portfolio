@@ -26,7 +26,7 @@ const footerLink = "link-draw inline-flex items-center text-cream/85 pointer-coa
 function LinkColumn({ title, items }: { title: string; items: FooterLink[] }) {
   return (
     <nav aria-labelledby={`footer-${title}`}>
-      <Eyebrow id={`footer-${title}`} className="text-cream/50">
+      <Eyebrow id={`footer-${title}`} className="text-cream/60">
         {title}
       </Eyebrow>
       <ul className="mt-4 space-y-2.5 text-sm pointer-coarse:mt-2 pointer-coarse:space-y-0">
@@ -76,7 +76,7 @@ export function SiteFooter() {
           </div>
         </RevealSection>
 
-        <div className="mt-10 flex items-center justify-between pt-8 pb-24 font-mono text-[11px] uppercase tracking-[0.14em] text-cream/50">
+        <div className="mt-10 flex items-center justify-between pt-8 pb-24 font-mono text-[13px] tracking-[0.01em] text-cream/60">
           <p>&copy; 2026 Nifemi Adetiba.</p>
           <a href="#top" className="inline-flex items-center gap-1.5 transition-colors hover:text-cream pointer-coarse:min-h-11">
             Back to top

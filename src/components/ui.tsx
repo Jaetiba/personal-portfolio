@@ -13,7 +13,7 @@ export function Container({ className = "", ...props }: ComponentProps<"div">) {
 export function Eyebrow({ className = "", ...props }: ComponentProps<"p">) {
   return (
     <p
-      className={`font-mono text-[11px] uppercase tracking-[0.14em] ${className}`}
+      className={`font-mono text-[13px] leading-snug tracking-[0.01em] ${className}`}
       {...props}
     />
   );

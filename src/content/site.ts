@@ -66,7 +66,7 @@ export const projects: Project[] = [
   {
     slug: "shuttlers-teardown",
     name: "Shuttlers Teardown",
-    tag: "Mobility · UX Teardown",
+    tag: "Mobility · UX teardown",
     teaser: "What should a bus app say when it can’t tell where the bus is?",
     href: "/work/shuttlers-teardown",
     tone: "bg-[#22e884]",
@@ -77,7 +77,7 @@ export const projects: Project[] = [
   {
     slug: "zenvyra",
     name: "Zenvyra",
-    tag: "Proptech · Trust & Verification",
+    tag: "Proptech · Trust & verification",
     teaser: "How do you get strangers to trust an agent they've never met?",
     href: "/work/zenvyra",
     tone: "bg-[#ece8df]",
@@ -88,7 +88,7 @@ export const projects: Project[] = [
   {
     slug: "carbon-teardown",
     name: "Carbon Teardown",
-    tag: "Fintech · UX Teardown",
+    tag: "Fintech · UX teardown",
     teaser: "Rated 4.4 on Google Play, yet users kept reporting loan limit cuts with no explanation.",
     claimNeedsEvidence: true,
     href: "/work/carbon-teardown",
@@ -100,7 +100,7 @@ export const projects: Project[] = [
   {
     slug: "hsl-hub",
     name: "HSL Hub",
-    tag: "Startup Community · Dashboard",
+    tag: "Startup community · Dashboard",
     teaser: "Rebuilding a community's home base from the ground up.",
     href: "#",
     tone: "bg-[#2a2a2a]",
@@ -122,7 +122,7 @@ export const projects: Project[] = [
   {
     slug: "auratradebot",
     name: "AURA TradeBot",
-    tag: "Fintech · Trading Platform",
+    tag: "Fintech · Trading platform",
     teaser: "Designing a trading bot platform Nigerian traders can actually trust.",
     href: "/work/auratradebot",
     tone: "bg-[#111827]",
@@ -133,7 +133,7 @@ export const projects: Project[] = [
   {
     slug: "loop",
     name: "Loop",
-    tag: "Product Design and Management",
+    tag: "Product design and management",
     teaser: "Tracking and proof of delivery for Nigerian sellers who use riders they already trust. I led product and design direction.",
     href: "/work/loop",
     tone: "bg-[#316c51]",
@@ -146,7 +146,7 @@ export const projects: Project[] = [
   {
     slug: "taxnova",
     name: "Taxnova",
-    tag: "Tax-tech · UX Audit",
+    tag: "Tax-tech · UX audit",
     teaser: "A cold outreach audit turned into a redesign proposal for a US R&D tax-credit platform.",
     href: "#",
     tone: "bg-[#f5f4f1]",

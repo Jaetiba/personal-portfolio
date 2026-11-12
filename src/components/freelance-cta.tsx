@@ -3,7 +3,7 @@ import { links, newTab } from "@/content/site";
 import { BriefButton } from "./brief-modal";
 import { ArrowLink, ButtonLink, NewTabHint } from "./ui";
 
-const mono = "font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em]";
+const mono = "font-mono text-[13px] font-medium tracking-[0.01em]";
 
 /**
  * The one freelance call to action, used everywhere: a primary button (book a call), a
