@@ -23,7 +23,7 @@ export function DohertyButton() {
       <AskDohertyTrigger
         ref={button}
         aria-label="Ask Doherty, AI assistant"
-        className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-[10px] border-coal/10 px-3 text-sm font-medium whitespace-nowrap text-ink transition-colors hover:bg-coal/6 md:mr-2 md:px-4 pointer-coarse:h-11"
+        className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-[10px] border-coal/10 px-3 text-sm font-medium whitespace-nowrap text-ink md:mr-2 md:px-4 pointer-coarse:h-11"
       >
         <MessageCircle aria-hidden className="size-4" strokeWidth={1.75} />
         Ask Doherty
