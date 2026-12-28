@@ -45,8 +45,9 @@ export function createStage(q: Query, root: SVGSVGElement, palettes: [Palette, P
     morph: (from: number, to: number, at: number, duration = 0.9, ease = "expo.inOut") =>
       tl.set(state, { from, to, k: 0 }, at).fromTo(state, { k: 0 }, { k: 1, duration, ease, immediateRender: false }, at),
     light: (to: 0 | 1, at: number, duration = 1.6) => tl.to(state, { light: to, duration, ease: "power2.inOut" }, at),
+    /** Grows from the centre and fades. The plain attribute always scales around 0,0; GSAP's own scale loses its origin when the timeline repeats. */
     ping: (selector: string, at: number, scale: number, duration = 1.9, stagger = 0.35) =>
-      tl.fromTo(q(selector), { opacity: 0.55, scale: 1, svgOrigin: "0 0" }, { opacity: 0, scale, duration, stagger, ease: "power2.out", immediateRender: false }, at),
+      tl.fromTo(q(selector), { opacity: 0.55, attr: { transform: "scale(1)" } }, { opacity: 0, attr: { transform: `scale(${scale})` }, duration, stagger, ease: "power2.out", immediateRender: false }, at),
     press: (selector: string, at: number) =>
       tl.to(q(selector), { scale: 0.92, transformOrigin: "50% 50%", duration: 0.12, ease: "power2.out" }, at).to(q(selector), { scale: 1, duration: 0.35, ease: "back.out(3)" }, at + 0.12),
   };
