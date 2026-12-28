@@ -59,7 +59,7 @@ function Chip({ children, onClick }: { children: string; onClick: () => void }) 
       >
         <CornerDownRight
           aria-hidden
-          className="mt-[0.2rem] size-3.5 shrink-0 text-muted/70 transition-colors duration-150 group-hover:text-burgundy"
+          className="mt-[0.2rem] size-3.5 shrink-0 text-muted/70 transition-colors duration-150 group-hover:text-coal"
           strokeWidth={1.5}
         />
         {children}
@@ -203,7 +203,7 @@ export function ChatPanel({ open, modal, onClose, prefill }: Props) {
   }
 
   const iconButton =
-    "flex size-11 items-center justify-center rounded-md text-muted sm:size-8 transition-colors duration-150 hover:bg-burgundy hover:text-[#FAFAFA] disabled:pointer-events-none disabled:opacity-40";
+    "flex size-11 items-center justify-center rounded-md text-muted sm:size-8 transition-colors duration-150 hover:bg-lime hover:text-coal disabled:pointer-events-none disabled:opacity-40";
 
   // What a screen reader announces: a note while the reply streams in (announcing
   // every chunk would be unreadable), then the finished reply once.
@@ -222,7 +222,7 @@ export function ChatPanel({ open, modal, onClose, prefill }: Props) {
       inert={!open}
       // Visibility flips immediately on open (so the input can take focus) but
       // is transitioned on close so the panel stays visible while sliding out.
-      className={`fixed inset-y-0 right-0 z-50 flex w-full flex-col border-l border-line bg-cream duration-300 ease-out motion-reduce:transition-none sm:w-[400px] ${
+      className={`fixed inset-y-0 right-0 z-50 flex w-full flex-col border-l border-line bg-stone duration-300 ease-out motion-reduce:transition-none sm:w-[400px] ${
         open
           ? "visible translate-x-0 transition-[translate]"
           : "invisible translate-x-full transition-[translate,visibility]"
@@ -234,7 +234,7 @@ export function ChatPanel({ open, modal, onClose, prefill }: Props) {
             <h2 id="ask-doherty-title" className="text-xs font-semibold uppercase tracking-[0.18em] text-ink">
               Doherty
             </h2>
-            <span className="ml-1.5 rounded-[3px] bg-burgundy px-1.5 py-0.5 font-mono text-[0.625rem] font-medium leading-none text-cream">
+            <span className="ml-1.5 rounded-[3px] bg-coal px-1.5 py-0.5 font-mono text-[0.625rem] font-medium leading-none text-stone">
               AI
             </span>
             <button
@@ -283,7 +283,7 @@ export function ChatPanel({ open, modal, onClose, prefill }: Props) {
           // since the suggestion list below it takes up room).
           <div className="flex flex-1 flex-col">
             <div className="flex-[5]" />
-            <p className="font-serif text-[1.75rem] font-light text-burgundy">Hey, ask away.</p>
+            <p className="font-serif text-[1.75rem] font-light text-coal">Hey, ask away.</p>
             <ul aria-label="Suggested questions" className="mt-5 space-y-1">
               {suggestions.starters.map((q) => (
                 <Chip key={q} onClick={() => ask(q)}>
@@ -350,7 +350,7 @@ export function ChatPanel({ open, modal, onClose, prefill }: Props) {
         <label htmlFor="ask-doherty-input" className="sr-only">
           Message Doherty
         </label>
-        <div className="relative rounded-xl border border-muted bg-paper transition-colors duration-150 focus-within:border-burgundy focus-within:ring-1 focus-within:ring-burgundy">
+        <div className="relative rounded-xl border border-muted bg-paper transition-colors duration-150 focus-within:border-coal focus-within:ring-1 focus-within:ring-coal">
           <input
             ref={inputRef}
             id="ask-doherty-input"
@@ -364,13 +364,13 @@ export function ChatPanel({ open, modal, onClose, prefill }: Props) {
               if (pasted.length >= 20) attach.current = { text: pasted.slice(0, 1200), marker: pasted.slice(0, 20), via: "paste" };
             }}
             placeholder={suggestions.placeholder}
-            className="w-full bg-transparent py-4 pr-14 pl-4 sm:py-3.5 sm:pr-12 text-sm text-ink caret-burgundy placeholder:text-muted focus:outline-none"
+            className="w-full bg-transparent py-4 pr-14 pl-4 sm:py-3.5 sm:pr-12 text-sm text-ink caret-coal placeholder:text-muted focus:outline-none"
           />
           <button
             type="submit"
             disabled={!input.trim() || pending}
             aria-label="Send message"
-            className="absolute top-1/2 right-2 flex size-11 -translate-y-1/2 sm:size-8 items-center justify-center rounded-lg bg-burgundy text-cream transition-colors duration-150 hover:bg-burgundy-deep disabled:bg-transparent disabled:text-muted"
+            className="absolute top-1/2 right-2 flex size-11 -translate-y-1/2 sm:size-8 items-center justify-center rounded-lg bg-coal text-stone transition-colors duration-150 hover:bg-lime hover:text-coal disabled:bg-transparent disabled:text-muted"
           >
             <ArrowUp aria-hidden className="size-4" strokeWidth={1.75} />
           </button>

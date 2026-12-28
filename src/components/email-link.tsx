@@ -8,7 +8,7 @@ import { NewTabHint } from "./ui";
 const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(emailAddress)}`;
 
 const item =
-  "flex min-h-10 w-full cursor-pointer items-center px-4 py-2 text-left text-sm text-ink transition-colors hover:bg-cream pointer-coarse:min-h-11";
+  "flex min-h-10 w-full cursor-pointer items-center px-4 py-2 text-left text-sm text-ink transition-colors hover:bg-lime pointer-coarse:min-h-11";
 
 /**
  * Email popover: one trigger (styled by the caller) that opens three choices,
@@ -21,6 +21,7 @@ export function EmailLink({
   className = "",
   arrow = false,
   align = "start",
+  side = "bottom",
 }: {
   children: ReactNode;
   className?: string;
@@ -28,6 +29,8 @@ export function EmailLink({
   arrow?: boolean;
   /** Which edge of the trigger the panel lines up with. */
   align?: "start" | "end";
+  /** Whether the panel opens below the trigger or above it (the dock). */
+  side?: "bottom" | "top";
   /** Kept for existing call sites; the panel is always a light surface. */
   tone?: "light" | "dark";
 }) {
@@ -81,7 +84,7 @@ export function EmailLink({
         ref={trigger}
         type="button"
         data-menu-keep
-        data-cursor={arrow ? undefined : "on-dark"} // the plain trigger is a burgundy button; the arrow variant is a text link
+        data-cursor="on-light"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
@@ -96,7 +99,7 @@ export function EmailLink({
         hidden={!open}
         role="group"
         aria-label="Email options"
-        className={`absolute top-full z-50 mt-2 w-60 border border-line bg-paper py-1 shadow-[0_6px_20px_rgb(28_20_23/0.15)] ${align === "end" ? "right-0" : "left-0"}`}
+        className={`absolute z-50 w-60 overflow-hidden border border-line bg-paper py-1 ${side === "top" ? "bottom-full mb-4 rounded-xl" : "top-full mt-2"} shadow-[0_6px_20px_rgb(28_20_23/0.15)] ${align === "end" ? "right-0" : "left-0"}`}
       >
         <p className="px-4 pt-2 pb-1 font-mono text-[0.6875rem] text-muted">{emailAddress}</p>
         <button type="button" onClick={copy} className={item}>

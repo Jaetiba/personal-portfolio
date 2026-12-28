@@ -24,29 +24,31 @@ export function NewTabHint({ target }: { target?: string }) {
   return target === "_blank" ? <span className="sr-only"> (opens in a new tab)</span> : null;
 }
 
-type Variant = "burgundy" | "cream" | "outline" | "outline-cream";
+type Variant = "lime" | "coal" | "stone" | "outline" | "outline-stone";
 
 const buttonVariants: Record<Variant, string> = {
-  burgundy: "btn-fill btn-fill-burgundy",
-  cream: "btn-fill btn-fill-cream",
-  // Outlined: the secondary button. "outline-cream" is the same on dark surfaces.
+  // The loudest one: the main action on a page.
+  lime: "btn-fill btn-fill-lime",
+  coal: "btn-fill btn-fill-coal",
+  stone: "btn-fill btn-fill-stone",
+  // Outlined: the secondary button. "outline-stone" is the same on dark surfaces.
   outline: "btn-fill btn-fill-outline",
-  "outline-cream": "btn-fill btn-fill-outline-cream",
+  "outline-stone": "btn-fill btn-fill-outline-stone",
 };
 
 /** Class string for anything that should look like a ButtonLink (e.g. the email popover trigger). */
-export function buttonClass(variant: Variant = "burgundy", extra = "") {
+export function buttonClass(variant: Variant = "coal", extra = "") {
   return `inline-flex items-center justify-center rounded-[3px] px-4 py-2.5 text-sm font-medium pointer-coarse:min-h-11 ${buttonVariants[variant]} ${extra}`;
 }
 
 export function ButtonLink({
-  variant = "burgundy",
+  variant = "coal",
   className = "",
   ...props
 }: ComponentProps<"a"> & { variant?: Variant }) {
   return (
     <a
-      data-cursor={variant === "burgundy" || variant === "outline-cream" ? "on-dark" : "on-light"}
+      data-cursor={variant === "coal" || variant === "outline-stone" ? "on-dark" : "on-light"}
       className={`inline-flex items-center justify-center rounded-[3px] px-4 py-2.5 text-sm font-medium pointer-coarse:min-h-11 ${buttonVariants[variant]} ${className}`}
       {...props}
     >

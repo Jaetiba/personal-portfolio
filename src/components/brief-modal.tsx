@@ -6,7 +6,7 @@ import { freelanceCta } from "@/content/freelance";
 import { emailAddress, links } from "@/content/site";
 import { buttonClass } from "./ui";
 
-type Variant = "outline" | "outline-cream";
+type Variant = "outline" | "outline-stone";
 type Status = "idle" | "submitting" | "success" | "error";
 type Errors = Partial<Record<"name" | "email" | "building", string>>;
 
@@ -14,7 +14,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const label = "block text-sm font-medium text-ink";
 const control =
-  "mt-1.5 w-full rounded-[3px] border border-line bg-paper px-3 py-2.5 text-base text-ink placeholder:text-muted/70 aria-[invalid=true]:border-burgundy";
+  "mt-1.5 w-full rounded-[3px] border border-line bg-paper px-3 py-2.5 text-base text-ink placeholder:text-muted/70 aria-[invalid=true]:border-coal";
 
 /** "Send a project brief": a button that opens the brief form in a modal. The dialog only exists while it is open. */
 export function BriefButton({ variant = "outline" }: { variant?: Variant }) {
@@ -26,7 +26,7 @@ export function BriefButton({ variant = "outline" }: { variant?: Variant }) {
       <button
         ref={trigger}
         type="button"
-        data-cursor={variant === "outline-cream" ? "on-dark" : "on-light"}
+        data-cursor={variant === "outline-stone" ? "on-dark" : "on-light"}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
         className={buttonClass(variant, "cursor-pointer")}
@@ -118,7 +118,7 @@ function BriefDialog({ onClose }: { onClose: () => void }) {
 
   const fieldError = (key: keyof Errors) =>
     errors[key] ? (
-      <p id={`brief-${key}-error`} className="mt-1.5 text-sm text-burgundy">
+      <p id={`brief-${key}-error`} className="mt-1.5 text-sm text-coal">
         {errors[key]}
       </p>
     ) : null;
@@ -129,7 +129,7 @@ function BriefDialog({ onClose }: { onClose: () => void }) {
       ref={dialog}
       aria-modal="true"
       aria-labelledby="brief-title"
-      // The backdrop is dark, so the cursor is cream there; the cream modal body below says on-light.
+      // The backdrop is dark, so the cursor is stone there; the stone modal body below says on-light.
       data-cursor="on-dark"
       onClose={onClose}
       // A click that starts and ends on the backdrop closes it; a text selection dragged out of a field does not.
@@ -137,7 +137,7 @@ function BriefDialog({ onClose }: { onClose: () => void }) {
       onClick={(e) => {
         if (pressedBackdrop.current && e.target === e.currentTarget) e.currentTarget.close();
       }}
-      className="brief-dialog m-auto max-h-[calc(100dvh-2.5rem)] w-[calc(100%-2.5rem)] max-w-xl overflow-y-auto overscroll-contain rounded-[3px] border border-burgundy bg-cream p-0 text-ink backdrop:bg-burgundy-deep/85"
+      className="brief-dialog m-auto max-h-[calc(100dvh-2.5rem)] w-[calc(100%-2.5rem)] max-w-xl overflow-y-auto overscroll-contain rounded-[3px] border border-coal bg-stone p-0 text-ink backdrop:bg-coal-deep/85"
     >
       <div data-cursor="on-light" className="p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4">
@@ -145,7 +145,7 @@ function BriefDialog({ onClose }: { onClose: () => void }) {
             id="brief-title"
             ref={title}
             tabIndex={-1}
-            className="font-serif text-3xl font-light leading-tight tracking-[-0.01em] text-burgundy focus:outline-none sm:text-4xl"
+            className="font-serif text-3xl font-light leading-tight tracking-[-0.01em] text-coal focus:outline-none sm:text-4xl"
           >
             {freelanceCta.secondary}
           </h2>
@@ -153,7 +153,7 @@ function BriefDialog({ onClose }: { onClose: () => void }) {
             type="button"
             aria-label="Close"
             onClick={() => dialog.current?.close()}
-            className="-mt-1 -mr-2 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-[3px] text-muted transition-colors hover:text-burgundy"
+            className="-mt-1 -mr-2 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-[3px] text-muted transition-colors hover:text-coal"
           >
             <X aria-hidden className="size-5" strokeWidth={1.5} />
           </button>
@@ -166,7 +166,7 @@ function BriefDialog({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               onClick={() => dialog.current?.close()}
-              className={buttonClass("burgundy", "mt-6 cursor-pointer")}
+              className={buttonClass("coal", "mt-6 cursor-pointer")}
             >
               Close
             </button>
@@ -261,7 +261,7 @@ function BriefDialog({ onClose }: { onClose: () => void }) {
             </div>
 
             {status === "error" && (
-              <p role="alert" className="text-sm leading-relaxed text-burgundy">
+              <p role="alert" className="text-sm leading-relaxed text-coal">
                 Something went wrong. You can email me directly at{" "}
                 <a href={links.email} className="link-draw cursor-pointer font-medium">
                   {emailAddress}
@@ -273,7 +273,7 @@ function BriefDialog({ onClose }: { onClose: () => void }) {
             <button
               type="submit"
               disabled={status === "submitting"}
-              className={buttonClass("burgundy", "w-full cursor-pointer disabled:cursor-default disabled:opacity-60 sm:w-auto")}
+              className={buttonClass("coal", "w-full cursor-pointer disabled:cursor-default disabled:opacity-60 sm:w-auto")}
             >
               {status === "submitting" ? "Sending..." : "Send brief"}
             </button>

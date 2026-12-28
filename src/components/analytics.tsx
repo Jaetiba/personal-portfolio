@@ -40,7 +40,7 @@ function track(event: string, data?: Data) {
 /** Turns a clicked link into a named conversion event, or null if it isn't one we track. */
 function classify(href: string): { event: string; data?: Data } | null {
   if (href.startsWith("mailto:")) return { event: "email_click" };
-  if (href.includes("Resume.pdf")) return { event: "resume_click" };
+  if (href.includes("Nifemi_Adetiba_CV.pdf")) return { event: "resume_click" };
   if (href.includes("calendly.com")) return { event: "book_call_click" };
   if (href.includes("linkedin.com")) return { event: "linkedin_click" };
   if (href.includes("github.com")) return { event: "github_click" };

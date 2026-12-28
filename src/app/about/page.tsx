@@ -71,11 +71,11 @@ export default function AboutPage() {
     <div id="top">
       <SiteHeader />
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
-        <RevealSection className="bg-cream">
+        <RevealSection className="bg-stone">
           <Container className="pt-16 pb-24 md:pt-20">
             <h1
               data-reveal
-              className="font-serif text-4xl font-light tracking-[-0.02em] text-burgundy md:text-6xl"
+              className="font-serif text-4xl font-light tracking-[-0.02em] text-coal md:text-6xl"
             >
               About
             </h1>
@@ -126,7 +126,7 @@ export default function AboutPage() {
           </Container>
         </RevealSection>
 
-        <div className="bg-cream">
+        <div className="bg-stone">
           <Container className="pb-0">
             {/* Working with me */}
             <AboutSection id="working-with-me" title="Working with me" show={workRows.length > 0}>
@@ -140,16 +140,16 @@ export default function AboutPage() {
               show={pathItems.length > 0}
             >
               {pathItems.length > 0 ? (
-                <ol className="relative ml-2 space-y-12 border-l border-burgundy/40 pl-8">
+                <ol className="relative ml-2 space-y-12 border-l border-coal/40 pl-8">
                   {pathItems.map((item, i) => (
                     <li key={i} className="relative">
                       <span
                         aria-hidden
-                        className="absolute top-1.5 -left-[2.4rem] size-3 rounded-full bg-burgundy"
+                        className="absolute top-1.5 -left-[2.4rem] size-3 rounded-full bg-coal"
                       />
                       <Field
                         value={item.when}
-                        className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-burgundy"
+                        className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-coal"
                       />
                       <div className="mt-3 max-w-2xl space-y-4">
                         <Field
@@ -274,7 +274,7 @@ export default function AboutPage() {
                         <a
                           href={c.link}
                           {...newTab}
-                          className="mt-auto inline-flex items-center gap-1 pt-6 text-sm font-medium text-burgundy pointer-coarse:min-h-11"
+                          className="mt-auto inline-flex items-center gap-1 pt-6 text-sm font-medium text-coal pointer-coarse:min-h-11"
                         >
                           View
                           <ExternalLink

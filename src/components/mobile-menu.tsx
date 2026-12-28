@@ -6,7 +6,7 @@ import { Menu, X } from "lucide-react";
 const MENU_ID = "mobile-menu";
 
 /**
- * Disclosure menu for small screens. Escape or a click outside closes it (Escape
+ * Disclosure menu for small screens, opening upwards from the dock. Escape or a click outside closes it (Escape
  * returns focus to the toggle), and choosing anything inside closes it too.
  */
 export function MobileMenu({ children }: { children: ReactNode }) {
@@ -57,7 +57,7 @@ export function MobileMenu({ children }: { children: ReactNode }) {
           const hit = (event.target as HTMLElement).closest("a, button");
           if (hit && !hit.hasAttribute("data-menu-keep")) setOpen(false);
         }}
-        className="absolute top-12 right-0 w-60 border border-line bg-paper p-5"
+        className="absolute right-0 bottom-full mb-4 w-52 rounded-xl border border-line bg-paper px-5 py-3 shadow-[0_6px_20px_rgb(28_20_23/0.15)]"
       >
         {children}
       </div>

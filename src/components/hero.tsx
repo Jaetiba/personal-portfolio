@@ -1,17 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { heroEyebrow } from "@/content/home";
 import { MOTION } from "@/lib/motion";
 import { whenPageReady } from "@/lib/page-ready";
-import { SHOW_DRAFTS } from "./case-study/blocks";
-import { links, newTab } from "@/content/site";
-import { ArrowLink, ButtonLink, Container } from "./ui";
+import { Container } from "./ui";
 
 /**
- * Eyebrow, headline, subhead and the primary calls to action. Everything a visitor needs is visible without
- * waiting on an animation. After a swipe, the shared page reveal brings in the eyebrow, headline and subhead
- * (see PageReveal); the underline under "trust" then draws once the page is ready.
+ * One headline and one line about me, then straight into the work: on a laptop the first covers are already on
+ * screen. After a swipe, the shared page reveal brings in the headline and the line (see PageReveal); the lime
+ * highlight behind "trust" then sweeps in once the page is ready.
  */
 export function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -20,7 +17,7 @@ export function Hero() {
     const el = root.current!;
     let timer: number | undefined;
     const cancel = whenPageReady(() => {
-      // The headline's sequence slot ends a little after the page is ready; the underline follows it.
+      // The headline's sequence slot ends a little after the page is ready; the highlight follows it.
       timer = window.setTimeout(() => el.setAttribute("data-underline", "on"), MOTION.sequenceStagger * 3);
     });
     return () => {
@@ -31,69 +28,20 @@ export function Hero() {
   }, []);
 
   return (
-    <section ref={root} id="hero" data-cursor="on-dark" className="bg-burgundy text-cream">
-      <Container className="py-14 md:py-[72px] lg:py-[100px]">
-        {heroEyebrow ? (
-          <p data-reveal-block="kicker" className="text-sm text-cream/85">{heroEyebrow}</p>
-        ) : (
-          SHOW_DRAFTS && (
-            <p className="text-sm text-cream/60">[Draft, dev only: fill heroEyebrow in src/content/home.ts]</p>
-          )
-        )}
+    <section ref={root} id="hero" data-cursor="on-light" className="bg-stone text-coal">
+      <Container className="grid gap-5 pt-14 pb-10 md:pt-20 md:pb-14 lg:grid-cols-[1fr_22rem] lg:items-end lg:gap-10">
         <h1
           data-hero-headline
           data-reveal
-          className="mt-6 max-w-4xl font-serif text-[clamp(1.875rem,8vw,2.5rem)] font-light leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-[4rem]"
+          className="font-serif text-[clamp(2.125rem,9vw,2.75rem)] font-light leading-[1.06] tracking-[-0.02em] sm:text-5xl xl:text-[3.75rem]"
         >
-          I turn confusing money moments into screens people{" "}
-          <span className="trust-underline">trust</span>.
+          I make complex products <br className="hidden sm:block" />
+          easy to use and <span className="trust-underline">trust</span>.
         </h1>
-        <p data-reveal-block="meta" className="mt-6 max-w-xl text-base text-cream/80 md:text-lg">
-          I&rsquo;m Nifemi, a product designer and founder of Retour, a fintech
-          speeding up airline refunds. I design the flows, and I help decide
-          what gets built.
+        <p data-reveal-block="meta" className="max-w-xl text-base leading-relaxed text-muted lg:pb-1.5">
+          I&rsquo;m Nifemi, a product designer who can build. I design websites and
+          products for real estate, transport, delivery, finance and communities.
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
-          <ButtonLink
-            href="/#selected-works"
-            variant="cream"
-            onClick={(e) => {
-              if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-              const section = document.getElementById("selected-works");
-              if (!section) return;
-              e.preventDefault();
-              const featured = document.getElementById("featured-case-study");
-              history.replaceState(null, "", "#selected-works");
-              // Reduced motion jumps; otherwise the page's normal smooth scroll runs (html scroll-behavior,
-              // with the section's scroll margin clearing the sticky header).
-              const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-              section.scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "start" });
-              // Focus goes to the featured card once the scroll has finished, without moving the page.
-              // Only a keyboard-triggered click (Enter on the button has detail 0) moves focus, so a mouse or
-              // touch click never leaves a focus ring on the card. Keyboard users get the :focus-visible ring.
-              const fromKeyboard = e.detail === 0;
-              const focusFeatured = () => {
-                if (fromKeyboard) featured?.focus({ preventScroll: true });
-              };
-              if (reduced) return focusFeatured();
-              let done = false;
-              const finish = () => {
-                if (done) return;
-                done = true;
-                window.removeEventListener("scrollend", finish);
-                window.clearTimeout(timer);
-                focusFeatured();
-              };
-              const timer = window.setTimeout(finish, 900);
-              window.addEventListener("scrollend", finish, { once: true });
-            }}
-          >
-            View work
-          </ButtonLink>
-          <ArrowLink href={links.resume} {...newTab} className="text-cream">
-            Resume
-          </ArrowLink>
-        </div>
       </Container>
     </section>
   );

@@ -142,7 +142,7 @@ export function LoanDashboardPhone({ variant, label }: { variant: "before" | "af
         })}
       </div>
     </div>
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[8%] bg-gradient-to-t from-cream to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[8%] bg-gradient-to-t from-stone to-transparent" />
     </div>
   );
 }

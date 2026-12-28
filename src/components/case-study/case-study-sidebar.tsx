@@ -27,7 +27,7 @@ export function CaseStudySidebar({ sections }: { sections: CaseStudySection[] })
   const bar = useRef<HTMLSpanElement>(null);
   const barPlaced = useRef(false);
 
-  // A thin burgundy bar slides to the active item (translateY, 240ms ease-out). It is placed
+  // A lime bar slides to the active item (translateY, 240ms ease-out). It is placed
   // without a transition the first time, so it never slides in from the top on load.
   useLayoutEffect(() => {
     const el = bar.current;
@@ -91,7 +91,7 @@ export function CaseStudySidebar({ sections }: { sections: CaseStudySection[] })
     hold.current = { id, phase: "scrolling" };
     setActive(id);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // The section's scroll-margin-top provides the offset below the sticky header.
+    // The section's scroll-margin-top provides the offset from the top of the screen.
     target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     history.replaceState(null, "", `#${id}`);
     // Keyboard and screen-reader users continue from the section they chose.
@@ -108,7 +108,7 @@ export function CaseStudySidebar({ sections }: { sections: CaseStudySection[] })
         <span
           ref={bar}
           aria-hidden
-          className="pointer-events-none absolute top-0 -left-3.5 h-5 w-0.5 bg-burgundy opacity-0 transition-transform duration-240 ease-out motion-reduce:transition-none"
+          className="pointer-events-none absolute top-0 -left-4 h-5 w-2 bg-lime opacity-0 transition-transform duration-240 ease-out motion-reduce:transition-none"
         />
         {sections.map(({ id, label }) => (
           <li key={id} data-section={id}>
@@ -116,7 +116,7 @@ export function CaseStudySidebar({ sections }: { sections: CaseStudySection[] })
               href={`#${id}`}
               onClick={(e) => handleClick(e, id)}
               aria-current={active === id ? "location" : undefined}
-              className="inline-block font-normal text-muted pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center transition-colors hover:text-ink aria-[current=location]:font-semibold aria-[current=location]:text-burgundy"
+              className="inline-block font-normal text-muted pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center transition-colors hover:text-ink aria-[current=location]:font-semibold aria-[current=location]:text-coal"
             >
               {label}
             </a>

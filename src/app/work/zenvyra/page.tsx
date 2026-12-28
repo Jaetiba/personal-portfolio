@@ -36,17 +36,17 @@ const TRUST_STEPS: { label: string; Icon: LucideIcon }[] = [
   { label: "Manage and update", Icon: RotateCcw },
 ];
 
-const frame = "h-auto w-full border border-burgundy";
+const frame = "h-auto w-full border border-coal";
 const wide = "(min-width: 1024px) 912px, 100vw";
 
 /**
- * A full-width screen inside the burgundy frame, cropped to its first `cropTo`
+ * A full-width screen inside the coal frame, cropped to its first `cropTo`
  * source rows. The directory export's last pixel row is semi-transparent, which
  * would otherwise show as a faint line against the frame.
  */
 function CroppedScreen({ src, alt, cropTo }: { src: StaticImageData; alt: string; cropTo: number }) {
   return (
-    <div className="relative w-full overflow-hidden border border-burgundy" style={{ aspectRatio: `${src.width} / ${cropTo}` }}>
+    <div className="relative w-full overflow-hidden border border-coal" style={{ aspectRatio: `${src.width} / ${cropTo}` }}>
       <Image src={src} alt={alt} quality={90} unoptimized sizes={wide} className="absolute inset-x-0 top-0 h-auto w-full" />
     </div>
   );
@@ -83,7 +83,7 @@ const SCREENS = [
     title: "The verified badge on the live profile",
     side: true,
     media: (
-      <div className="flex aspect-[2/1] items-center justify-center border border-burgundy bg-[#e8dce2] px-[9%]">
+      <div className="flex aspect-[2/1] items-center justify-center border border-coal bg-[#e3e1dc] px-[9%]">
         <Image
           src={verifiedProfile}
           alt="Verified agent profile card for Guillemio Giovanni of ApexRealty Group, showing a Verified Agent badge, rating, membership date and verified credentials."
@@ -140,10 +140,10 @@ function TrustProcess() {
       <ol className="grid gap-10 md:grid-cols-5 md:gap-0">
         {TRUST_STEPS.map(({ label, Icon }, i) => (
           <li key={label} className="relative flex items-center gap-5 md:flex-col md:gap-3.5">
-            <span data-cursor="on-dark" className="flex size-14 shrink-0 items-center justify-center rounded-full bg-burgundy text-cream">
+            <span data-cursor="on-dark" className="flex size-14 shrink-0 items-center justify-center rounded-full bg-coal text-stone">
               <Icon aria-hidden className="size-6" strokeWidth={1.5} />
             </span>
-            <span className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.08em] text-burgundy md:text-center">
+            <span className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.08em] text-coal md:text-center">
               <span className="sr-only">Step {i + 1}: </span>
               {label}
             </span>
@@ -153,7 +153,7 @@ function TrustProcess() {
                 aria-hidden
                 viewBox="0 0 100 20"
                 preserveAspectRatio="none"
-                className="pointer-events-none absolute left-[calc(50%+2.5rem)] top-[18px] hidden h-5 w-[calc(100%-5rem)] text-burgundy/60 md:block"
+                className="pointer-events-none absolute left-[calc(50%+2.5rem)] top-[18px] hidden h-5 w-[calc(100%-5rem)] text-coal/60 md:block"
               >
                 <path
                   d={i % 2 === 0 ? "M0 12 C 30 -2, 60 22, 100 8" : "M0 8 C 30 22, 60 -2, 100 12"}
@@ -168,14 +168,14 @@ function TrustProcess() {
         ))}
       </ol>
       <figcaption className="mt-8">
-        <h3 className="font-serif text-2xl font-light leading-[1.4] text-burgundy">
+        <h3 className="font-serif text-2xl font-light leading-[1.4] text-coal">
           Five steps, so “verified” stops being a buzzword
         </h3>
         {caption ? (
           <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink">{caption}</p>
         ) : (
           process.env.NODE_ENV !== "production" && (
-            <p className="mt-6 border border-dashed border-burgundy/50 bg-paper p-5 font-mono text-xs text-burgundy">
+            <p className="mt-6 border border-dashed border-coal/50 bg-paper p-5 font-mono text-xs text-coal">
               [Draft: write your reasoning for this screen]
             </p>
           )
@@ -189,12 +189,13 @@ export default function ZenvyraCaseStudy() {
   return (
     <CaseStudyPage
       slug="zenvyra"
+      cover="zenvyra"
       eyebrow="Zenvyra · Real Estate Proptech · 2026"
       title="Designing the trust layer for modern real estate."
       meta={META}
       hero={{
         src: hero,
-        alt: "Zenvyra homepage: “Tired of Ghost Listings?” headline above a search bar and an illustrated house.",
+        alt: "Animation: a permit number is typed into a field, the field closes into a scan, becomes a shield with a tick as the background turns from navy to teal, and opens into a verified agent card.",
       }}
       question="How do you make trust visible before a buyer ever picks up the phone?"
       screens={SCREENS}

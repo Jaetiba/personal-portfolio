@@ -16,6 +16,11 @@ export const caseSummaries: Record<string, CaseSummary> = {
     did: "Replaced the single arrival time with a range, added a clear “signal lost” state with an estimated position, and added a recovery path after a missed bus.",
     result: "Not tested. This was unsolicited, so there is no usage data yet.",
   },
+  "gdg-website": {
+    problem: "A chapter with more than 120 sign-ups had no website, so there was nowhere to send students or sponsors.",
+    did: "I led the research with my track members, then designed and built the site in two days.",
+    result: "Live, with PostHog tracking sign-ups. It is too early to judge results.",
+  },
   auratradebot: { problem: "", did: "", result: "" },
   zenvyra: { problem: "", did: "", result: "" },
 };

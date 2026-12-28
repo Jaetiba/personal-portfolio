@@ -18,7 +18,11 @@ export default function LoopCaseStudy() {
       eyebrow="Product Design and Management"
       title="Loop"
       meta={loopMeta}
-      hero={{ src: hero, alt: "Loop logo" }}
+      cover="loop"
+      hero={{
+        src: hero,
+        alt: "Animation: a white route on green spells LOOP. An orange dot rides along it and around each letter, from Picked up, to On the way, to Delivered.",
+      }}
     />
   );
 }

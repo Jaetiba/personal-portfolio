@@ -1,9 +1,11 @@
 import type { StaticImageData } from "next/image";
 import { aboutHasContent } from "./about";
 import { caseStudyOrder } from "./home";
+import type { CoverName } from "@/components/covers/project-cover";
 
 import shuttlersPreview from "@/assets/work/shuttlers/shuttlers-redesign-1.png";
 import zenvyraPreview from "@/assets/work/Hero-Zenyra.png";
+import gdgPreview from "@/assets/work/gdg/home.webp";
 import carbonPreview from "@/assets/work/carbon/carbon-redesign.png";
 import hslPreview from "@/assets/work/HSL-Hero-Light.png";
 import retourPreview from "@/assets/work/Retour-Preview.png";
@@ -15,10 +17,10 @@ import loopPreview from "@/assets/work/loop/loop-logo-green.png";
 export const emailAddress = "nadetiba@gmail.com";
 
 /**
- * The one resume PDF (public/Nifemi_Adetiba_Resume.pdf). Every resume link reads this. The ?v= query
+ * The one resume PDF (public/Nifemi_Adetiba_CV.pdf). Every resume link reads this. The ?v= query
  * busts browser and CDN caches: change it whenever the PDF is replaced.
  */
-export const resumePath = "/Nifemi_Adetiba_Resume.pdf?v=20261112";
+export const resumePath = "/Nifemi_Adetiba_CV.pdf?v=20261228-2";
 
 export const links = {
   bookCall: "https://calendly.com/nadetiba/30min",
@@ -54,6 +56,8 @@ export type Project = {
   /** Tailwind aspect-ratio class; varies to create the staggered grid. */
   aspect: string;
   image?: StaticImageData;
+  /** An animated cover, shown instead of `image`. */
+  cover?: CoverName;
   /** How the image fills the card tile; "contain" keeps a logo from being cropped. Defaults to cover. */
   fit?: "cover" | "contain";
   /** Accessible description of the card image. Defaults to empty (decorative). */
@@ -73,6 +77,7 @@ export const projects: Project[] = [
     toneText: "text-ink",
     aspect: "aspect-[4/3]",
     image: shuttlersPreview,
+    cover: "shuttlers",
   },
   {
     slug: "zenvyra",
@@ -80,10 +85,23 @@ export const projects: Project[] = [
     tag: "Proptech · Trust & Verification",
     teaser: "How do you get strangers to trust an agent they've never met?",
     href: "/work/zenvyra",
-    tone: "bg-[#ece8df]",
+    tone: "bg-[#e3e1dc]",
     toneText: "text-ink",
     aspect: "aspect-[7/5]",
     image: zenvyraPreview,
+    cover: "zenvyra",
+  },
+  {
+    slug: "gdg-website",
+    name: "GDG on Campus CU",
+    tag: "Community · Website",
+    teaser: "How do you give a community of 120 students a front door?",
+    href: "/work/gdg-website",
+    tone: "bg-[#f2f2f2]",
+    toneText: "text-ink",
+    aspect: "aspect-[7/5]",
+    image: gdgPreview,
+    cover: "gdg",
   },
   {
     slug: "carbon-teardown",
@@ -96,6 +114,7 @@ export const projects: Project[] = [
     toneText: "text-white",
     aspect: "aspect-[4/3]",
     image: carbonPreview,
+    cover: "carbon",
   },
   {
     slug: "hsl-hub",
@@ -129,6 +148,7 @@ export const projects: Project[] = [
     toneText: "text-white",
     aspect: "aspect-[7/5]",
     image: auraPreview,
+    cover: "aura",
   },
   {
     slug: "loop",
@@ -140,6 +160,7 @@ export const projects: Project[] = [
     toneText: "text-white",
     aspect: "aspect-[7/5]",
     image: loopPreview,
+    cover: "loop",
     fit: "contain",
     imageAlt: "Loop logo",
   },

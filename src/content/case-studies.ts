@@ -12,7 +12,7 @@ export type CaseDecision = { chosen: string; rejected: string; why: string };
 export type CaseQuote = { name: string; store: string; date: string; text: string };
 
 export type CaseStudyContent = {
-  /** Status pill under the title: live, waitlist, concept, or your own wording. Empty shows a dev-only placeholder. */
+  /** One plain sentence under the title saying where the project stands. Empty shows a dev-only placeholder. */
   status: string;
   /** Up to three short lines of context under the overview question. */
   context: string[];
@@ -50,7 +50,7 @@ export type CaseStudyContent = {
 
 export const caseStudies: Record<string, CaseStudyContent> = {
   zenvyra: {
-    status: "Design delivered · Client owns the build",
+    status: "I delivered the design, and the client’s team owns the build.",
     impact: [
       { numeral: "8", label: "weeks, solo designer, from vague brief to full flow", count: 8 },
       { numeral: "5", label: "steps that make verification visible", count: 5 },
@@ -130,8 +130,82 @@ export const caseStudies: Record<string, CaseStudyContent> = {
     ],
   },
 
+  "gdg-website": {
+    status: "I designed and built it in two days, and it’s live now.",
+    context: [
+      "As Lead of the UI/UX Track at GDG on Campus Covenant University, I took on the website the chapter was missing. I set three goals: get students to sign up this semester, show that our tracks are worth joining, and give companies a reason to partner with us.",
+      "The site is now live, with a sign-up path from the first screen and a partner page built for sponsors.",
+    ],
+    problem: [
+      "By November 2026, the chapter had more than 120 student sign-ups, active learning tracks and events like TechFest. What it didn’t have was a website. Everything lived in Telegram chats and flyers, so when a student wanted to join, or a company wanted to support the chapter, there was nowhere to send them.",
+    ],
+    evidence: [],
+    constraints: [
+      "Covenant University doesn’t allow phones on campus, so students browse on laptops and iPads.",
+      "I had one week from research to handoff, with two days to design and build once the research was in.",
+    ],
+    research: {
+      heading: "Starting with the students who’d use it",
+      intro:
+        "Before I drew anything, I turned the site into a live project for my UI/UX Track members. They interviewed students who would actually use the site, compared it with student programmes from AWS, GitHub and Microsoft, and mapped what they learned into user flow diagrams and a sitemap.",
+      stats: [
+        { numeral: "16", label: "students interviewed by my track members" },
+        { numeral: "7 of 16", label: "had never heard of GDG" },
+        { numeral: "3", label: "student programmes compared: AWS, GitHub and Microsoft" },
+      ],
+      closing: [
+        "GDG felt like a place for coders only. One student called developer communities “an intimidating place”. After discovering the tracks, the same student asked, “Why wasn’t this advertised?” So the site leads with a welcome for beginners, “Come Curious. Leave Capable.”, and puts the tracks one click away.",
+        "Students have little time and less patience. Time was the most common reason not to join, and one student put it plainly: “I don’t want to click on 2 million buttons to find 1 thing; I’ll just give up.” So joining is visible from the first screen, and the path to it stays short.",
+        "They distrust hype. Several students were tired of clubs that “over-exaggerate” or make “failed promises”, and one criticised AI-made flyers. So the site shows real photos from our events instead of polished claims.",
+      ].join("\n\n"),
+    },
+    decisions: [
+      {
+        chosen: "Design for laptop and tablet widths first, and mobile second.",
+        rejected: "Starting from a phone screen and stretching it.",
+        why: "The first thing that shaped the design wasn’t a brand guide. It was a campus rule: no phones. That let the home page use wide layouts, large event photos and generous type.",
+      },
+      {
+        chosen: "Go from paper wireframes straight into code, with Next.js, TypeScript and Tailwind.",
+        rejected: "Spending days on polished Figma mockups.",
+        why: "It kept a two-day deadline honest, because every decision was tested in the browser right away. I got the home page layout right before adding any animation.",
+      },
+      {
+        chosen: "A quiet, monochrome interface, with the Google colours saved for the moments that matter.",
+        rejected: "Brand colours across every screen.",
+        why: "Restraint lets the chapter’s real people do the talking. Holding colour back also made it land harder where I did use it, like the footer collage.",
+      },
+      {
+        chosen: "Nest the tracks under Community.",
+        rejected: "Treating tracks as a separate journey.",
+        why: "Joining a track is how students join the community.",
+      },
+    ],
+    rejectionStates: [],
+    captions: {
+      home: "The hero pairs “Come Curious. Leave Capable.” with a carousel of photos from our events, so the first thing a visitor sees is a full room, not stock imagery. Joining is one click away.",
+      tracks: "I wanted the site to feel crafted, not templated, so each learning track gets its own animated scene. Every button shares one design, with an 8px radius and a box that fills on hover.",
+      partner: "GDG CU needs sponsors, so companies can download our partnership deck, read it on the page, and leave their details and how they’d like to help. On our strategy lead’s advice, the deck lists no prices, since every partnership is shaped around the company.",
+      footer: "The one place the brand gets loud: the GDG shapes come together in a collage of yellow, green and pink on blue.",
+    },
+    outcome: [
+      "The site has only just launched, so there isn’t enough analytics data yet to judge results.",
+      "My part was the design, the UI and the UX analytics. I set up PostHog to track sign-up conversion, wrote a handoff document for the chapter’s engineers, and the repository is moving to the GDG organisation so the next team can keep building.",
+    ],
+    outcomeLists: [
+      {
+        title: "What I learned",
+        items: [
+          "A single real constraint, like no phones on campus, gave me clearer direction than any style guide.",
+          "Going from paper straight to code kept a two-day deadline honest.",
+          "Turning a playful, flexible brand into a minimal site taught me restraint.",
+        ],
+      },
+    ],
+    differently: [],
+  },
   "carbon-teardown": {
-    status: "*This is an unsolicited design.",
+    status: "I did this one on my own. Carbon didn’t ask for it.",
     context: [
       "A teardown of Carbon’s loan limit reduction experience.",
       "Solo teardown, prompted by recurring app store complaints about unexplained limit cuts.",
@@ -193,7 +267,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
   },
 
   "shuttlers-teardown": {
-    status: "*This is an unsolicited design.",
+    status: "I did this one on my own. Shuttlers didn’t ask for it.",
     context: [
       "Shuttlers is a Lagos app that lets commuters book a seat on a shared shuttle bus and track it to their stop. Most riders are office workers on fixed schedules, so a late or missed bus has a real cost.",
     ],
@@ -262,7 +336,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
   },
 
   auratradebot: {
-    status: "Launched, since discontinued by the team",
+    status: "It launched, and the team has since discontinued it.",
     context: [
       "A team of 2, designing trust into every step of the AURA TradeBot experience from first simulation to live execution.",
     ],

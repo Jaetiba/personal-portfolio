@@ -19,7 +19,7 @@ const META = [
   { label: "Team", value: ["1 Designer (me)", "1 Frontend Developer"] },
 ];
 
-const frame = "h-auto w-full border border-burgundy";
+const frame = "h-auto w-full border border-coal";
 const sizes = "(min-width: 1024px) 912px, 100vw";
 
 const SCREENS = [
@@ -71,12 +71,13 @@ export default function AuraTradeBotCaseStudy() {
   return (
     <CaseStudyPage
       slug="auratradebot"
+      cover="aura"
       eyebrow="Fintech UX"
       title="Designing trust into an automated trading bot."
       meta={META}
       hero={{
         src: hero,
-        alt: "AURA TradeBot landing page: “Trade automatically. Stay in control.” headline beside a candlestick chart with entry, stop, and take-profit markers.",
+        alt: "Animation: a play button in a field of 3D bars is pressed, the bars surge into a glowing blue market, and a second press flattens them outwards from the button.",
       }}
       question="How do you get someone to hand a bot control of their money without losing control of the decision?"
       screens={SCREENS}

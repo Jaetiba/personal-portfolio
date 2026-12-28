@@ -14,7 +14,7 @@ const mono = "font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em]
 /**
  * One decision, drawn like the Impact section: no fill, hairlines, display type.
  * Left (about 40 percent): the mono caption, a large numeral and, if there is one, the
- * title. Right: the rows (label left, text right) between hairlines. A short burgundy rule
+ * title. Right: the rows (label left, text right) between hairlines. A short lime rule
  * anchors the top-left corner. Single column below 768px, numeral above the title.
  */
 export function DecisionBlock({
@@ -28,15 +28,15 @@ export function DecisionBlock({
 }) {
   return (
     <li data-reveal-block="block" className="relative border-t border-(--hairline) py-12">
-      <span aria-hidden className="absolute -top-px left-0 h-0.5 w-12 bg-burgundy" />
+      <span aria-hidden className="absolute -top-px left-0 h-2 w-16 bg-lime" />
       <div className="grid gap-8 md:grid-cols-[2fr_3fr] md:gap-12">
         <div>
           <p className={mono}>Decision</p>
-          <p className="mt-3 font-serif text-[3.5rem] leading-none font-light tracking-[-0.02em] text-burgundy tabular-nums in-data-[cursor=on-dark]:text-cream md:text-[4.5rem]">
+          <p className="mt-3 font-serif text-[3.5rem] leading-none font-light tracking-[-0.02em] text-coal tabular-nums in-data-[cursor=on-dark]:text-stone md:text-[4.5rem]">
             {String(index + 1).padStart(2, "0")}
           </p>
           {title && (
-            <h3 className="mt-5 font-serif text-[1.5rem] leading-[1.25] font-light text-ink in-data-[cursor=on-dark]:text-cream md:text-[2rem]">
+            <h3 className="mt-5 font-serif text-[1.5rem] leading-[1.25] font-light text-ink in-data-[cursor=on-dark]:text-stone md:text-[2rem]">
               {title}
             </h3>
           )}
@@ -46,7 +46,7 @@ export function DecisionBlock({
             <div key={label} className="grid gap-1 py-5 md:grid-cols-[140px_1fr] md:gap-6">
               <dt className={mono}>{label}</dt>
               <dd
-                className={`text-[0.9375rem] leading-relaxed ${draft ? "font-mono text-xs text-burgundy" : "text-ink in-data-[cursor=on-dark]:text-cream"}`}
+                className={`text-[0.9375rem] leading-relaxed ${draft ? "font-mono text-xs text-coal" : "text-ink in-data-[cursor=on-dark]:text-stone"}`}
               >
                 {text}
               </dd>
