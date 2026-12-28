@@ -88,8 +88,9 @@ const MEMBERS: Member[] = [
       // Two slow lifts, trembling at the top.
       pose: (part, k) => {
         const up = hold((k * 2) % 1, 0.3);
-        const shake = up > 0.95 ? Math.sin(k * 400) * 1.6 : 0;
-        lift(part, up, shake);
+        const strain = Math.max(0, (up - 0.9) / 0.1);
+        lift(part, up);
+        move(part.body, Math.sin(k * 170) * 0.7 * strain, 0);
       },
     },
     body: (
@@ -296,9 +297,9 @@ const MEMBERS: Member[] = [
 ];
 
 /** The strongman's arms bend to follow the bar. */
-function lift(part: Part, up: number, shake = 0) {
+function lift(part: Part, up: number) {
   const y = -104 - 178 * up;
-  move(part.bar, 0, y, shake);
+  move(part.bar, 0, y);
   const elbow = { x: 122 - 6 * up, y: -132 - 78 * up };
   part.armL?.setAttribute("d", `M-86 -168L${-elbow.x} ${elbow.y}L-104 ${y}`);
   part.armR?.setAttribute("d", `M86 -168L${elbow.x} ${elbow.y}L104 ${y}`);
