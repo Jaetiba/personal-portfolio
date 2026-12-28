@@ -7,7 +7,7 @@ export function CaseFacts({ facts }: { facts: CaseFact[] }) {
   return (
     <dl className={`grid grid-cols-2 gap-x-5 gap-y-8 md:gap-x-6 ${columns[facts.length] ?? "md:grid-cols-3"}`}>
       {facts.map(({ label, value, note }) => (
-        <div key={label} className="border-t border-coal/25 pt-3">
+        <div key={label}>
           <dt className="text-sm text-muted">{label}</dt>
           <dd className="mt-2 text-lg leading-snug font-medium tracking-tight text-ink">
             {value.map((line) => (

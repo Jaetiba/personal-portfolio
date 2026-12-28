@@ -75,7 +75,7 @@ export default function ServicesPage() {
             </RevealSection>
             <ul className="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-3">
               {smallerJobs.map(({ name, price, time, summary }) => (
-                <li key={name} className="border-t border-coal/25 pt-5">
+                <li key={name}>
                   <h3 className="text-xl font-semibold tracking-tight text-ink">{name}</h3>
                   <p className="mt-1 text-ink">
                     {price}
