@@ -4,8 +4,6 @@ import { useEffect, useRef, useState, type ComponentProps, type MouseEvent } fro
 import { Check } from "lucide-react";
 import { emailAddress, links } from "@/content/site";
 
-/** Fired on window after a successful copy, so the cursor can say "Copied" too. */
-export const EMAIL_COPIED_EVENT = "email-copied";
 const COPIED_MS = 1600;
 
 /** Clipboard API first, then a hidden textarea and execCommand for browsers that block it. */
@@ -57,7 +55,6 @@ export function CopyEmail({
     e.preventDefault();
     if (await copyText(emailAddress)) {
       setCopied(true);
-      window.dispatchEvent(new Event(EMAIL_COPIED_EVENT));
       window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => setCopied(false), COPIED_MS);
     } else {
@@ -73,7 +70,6 @@ export function CopyEmail({
   return (
     <a
       href={links.email}
-      data-cursor-copy
       onClick={handleClick}
       className={`${textLink ? "group link-draw inline-flex items-center gap-1 text-sm font-medium pointer-coarse:min-h-11" : ""} ${className}`}
       {...props}
