@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
-import { Mustache } from "../icons/mustache";
+import { MessageCircle } from "lucide-react";
 import { useAskDoherty } from "./ask-doherty";
 
 const FINE = "(pointer: fine)";
@@ -330,7 +330,7 @@ export function AskSelectionPill() {
           className={`relative inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full px-3 text-xs font-medium whitespace-nowrap shadow-[0_2px_10px_rgb(28_20_23/0.2)] transition-transform duration-150 hover:-translate-y-px active:scale-[0.96] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 after:pointer-events-none after:absolute after:inset-0 after:rounded-full after:bg-paper after:opacity-0 after:transition-opacity after:duration-150 hover:after:opacity-[0.06] ${tone}`}
         >
           <span ref={icon} className="inline-flex">
-            <Mustache aria-hidden className="size-4" strokeWidth={1.5} />
+            <MessageCircle aria-hidden className="size-3.5" strokeWidth={1.75} />
           </span>
           Ask Doherty
         </button>

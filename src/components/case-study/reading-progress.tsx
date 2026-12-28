@@ -5,9 +5,8 @@ import { useEffect, useRef } from "react";
 const SHOW_AFTER = 40; // px scrolled before the line fades in
 
 /**
- * A 4px reading-progress line on the bottom edge of the sticky header (render it
- * inside the header, so nothing can cover it): lime fill on a coal
- * track. It fades in after the first 40px of scroll and out again at the top. The fill
+ * A 3px reading-progress line along the bottom edge of the dock (render it inside the dock, so nothing can cover
+ * it), clipped to its rounded corners: a coal fill on a faint track. It fades in after the first 40px of scroll and out again at the top. The fill
  * is scaleX from the left, written straight to the element from a requestAnimationFrame,
  * so scrolling never touches React state. The initial transform is set inline: a Tailwind
  * scale class would set the separate CSS `scale` property, which multiplies with this
@@ -45,9 +44,11 @@ export function ReadingProgress() {
       ref={track}
       aria-hidden
       style={{ opacity: 0 }}
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-coal transition-opacity duration-150 motion-reduce:transition-none"
+      className="pointer-events-none absolute inset-0 flex items-end overflow-hidden rounded-2xl transition-opacity duration-150 motion-reduce:transition-none"
     >
-      <div ref={fill} style={{ transform: "scaleX(0)" }} className="h-full origin-left bg-lime" />
+      <div className="h-[3px] w-full bg-coal/10">
+        <div ref={fill} style={{ transform: "scaleX(0)" }} className="h-full origin-left bg-coal" />
+      </div>
     </div>
   );
 }

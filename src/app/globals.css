@@ -21,6 +21,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keeps whatever the keyboard focuses clear of the dock. */
+  scroll-padding-bottom: 6.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

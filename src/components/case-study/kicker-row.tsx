@@ -4,7 +4,7 @@ import { BackLink } from "./back-link";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * The running header at the top of every case study: one fixed-height row in the page grid (no rule: the nav above has its own border).
+ * The running header at the top of every case study: one fixed-height row in the page grid.
  * Left, over the left rail: "Back". Middle, over the content column: the category. Right, at the container's
  * right edge: the folio, this case study's place in the fixed order ("02 / 05"). One mono style for all three,
  * rendered on the server and never changing after load. On small screens the category is dropped so the row

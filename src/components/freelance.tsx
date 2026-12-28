@@ -4,7 +4,7 @@ import { Container } from "./ui";
 
 export function Freelance() {
   return (
-    <RevealSection id="freelance" data-cursor="on-light" className="scroll-mt-16 border-t border-line bg-paper">
+    <RevealSection id="freelance" data-cursor="on-light" className="border-t border-line bg-paper">
       <Container className="py-20 md:py-28">
         <h2 data-reveal className="font-serif text-4xl font-light tracking-[-0.015em] text-coal md:text-5xl">
           Freelance

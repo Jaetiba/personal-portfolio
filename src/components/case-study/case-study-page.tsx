@@ -7,6 +7,7 @@ import { SiteHeader } from "../site-header";
 import { CaseCard, CaseSection, SHOW_DRAFTS } from "./blocks";
 import { NextCaseStudy } from "./next-case-study";
 import { KickerRow } from "./kicker-row";
+import { CaseFacts, type CaseFact } from "./case-facts";
 import { CaseStudySidebar, type CaseStudySection } from "./case-study-sidebar";
 import { CaseSummary } from "./case-summary";
 import { Decision, isCompleteDecision } from "./decision";
@@ -25,7 +26,7 @@ type Props = {
   slug: string;
   eyebrow: string;
   title: string;
-  meta: { label: string; value: string[] }[];
+  meta: CaseFact[];
   hero: { src: StaticImageData; alt: string };
   /** An animated cover, shown instead of the hero image. `hero.alt` describes it. */
   cover?: CoverName;
@@ -107,15 +108,15 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, cover, questio
       <KickerRow slug={slug} category={eyebrow} />
 
       <div className="mx-auto w-full max-w-[1440px] px-5 pb-24 sm:px-8 lg:grid lg:grid-cols-[240px_minmax(0,912px)] lg:gap-x-3 lg:px-9">
-        {/* Sticky within the grid row: pinned below the 64px header while the
+        {/* Sticky within the grid row: pinned near the top while the
             article scrolls, and released (not overlapping) when the article ends. */}
-        <aside className="hidden lg:sticky lg:top-24 lg:mt-14 lg:block lg:self-start">
+        <aside className="hidden lg:sticky lg:top-10 lg:mt-14 lg:block lg:self-start">
           <CaseStudySidebar sections={visible.map(({ id, label }) => ({ id, label }))} />
         </aside>
 
         <main id="main-content" data-cursor="on-light" tabIndex={-1} className="min-w-0 focus:outline-none">
           <RevealSection as="header" data-spy-for="overview" className="pt-6 lg:pt-14">
-            <h1 data-reveal className="max-w-3xl font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-coal sm:text-5xl lg:text-[4rem]">
+            <h1 data-reveal className="max-w-3xl text-balance font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-coal sm:text-5xl lg:text-[4rem]">
               {title}
             </h1>
             {c.status.trim() ? (
@@ -129,20 +130,7 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, cover, questio
             )}
 
             <div data-reveal-block="meta" className={`mt-10 ${revealMask}`}>
-              <dl className="grid grid-cols-2 gap-x-6 gap-y-8 md:flex md:justify-between">
-                {meta.map(({ label, value }) => (
-                  <div key={label}>
-                    <dt className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">{label}</dt>
-                    <dd className="mt-3 text-[0.8125rem] leading-snug text-ink">
-                      {value.map((line) => (
-                        <span key={line} className="block">
-                          {line}
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <CaseFacts facts={meta} />
             </div>
 
             {cover ? (

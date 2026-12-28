@@ -29,7 +29,7 @@ export function Hero() {
 
   return (
     <section ref={root} id="hero" data-cursor="on-light" className="bg-stone text-coal">
-      <Container className="grid gap-5 pt-12 pb-10 md:pt-16 md:pb-14 lg:grid-cols-[1fr_22rem] lg:items-end lg:gap-10">
+      <Container className="grid gap-5 pt-14 pb-10 md:pt-20 md:pb-14 lg:grid-cols-[1fr_22rem] lg:items-end lg:gap-10">
         <h1
           data-hero-headline
           data-reveal

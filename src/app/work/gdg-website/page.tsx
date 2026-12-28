@@ -17,9 +17,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const META = [
-  { label: "Role", value: ["Designer and builder"] },
-  { label: "Timeline", value: ["One week, December 2026"] },
-  { label: "Research", value: ["UI/UX Track members"] },
+  { label: "Role", value: ["Product designer", "Front-end engineer"] },
+  { label: "Timeline", value: ["2 days"], note: "to design and build, December 2026" },
   { label: "Built with", value: ["Next.js, TypeScript", "Tailwind, PostHog"] },
 ];
 

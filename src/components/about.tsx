@@ -16,7 +16,7 @@ const education = [
 
 export function About() {
   return (
-    <RevealSection id="about" data-cursor="on-light" className="scroll-mt-16 bg-stone">
+    <RevealSection id="about" data-cursor="on-light" className="bg-stone">
       <Container className="grid gap-10 py-20 md:grid-cols-[minmax(0,14rem)_1fr] md:gap-12 md:py-24 lg:grid-cols-[minmax(0,16rem)_1fr] lg:gap-16">
         <div className="relative aspect-square w-full max-w-64 overflow-hidden">
           <Image

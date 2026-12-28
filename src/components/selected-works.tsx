@@ -67,7 +67,7 @@ function ProjectCard({ project, priority }: { project: Project; priority: boolea
 /** Every published case study, two across, right under the hero. Unfinished ones (href "#") appear once they get a page. */
 export function SelectedWorks() {
   return (
-    <RevealSection id="selected-works" data-cursor="on-light" className="scroll-mt-16 bg-stone">
+    <RevealSection id="selected-works" data-cursor="on-light" className="scroll-mt-10 bg-stone">
       <Container className="pb-8 md:pb-12">
         <h2 className="sr-only">Selected work</h2>
         <div className="grid gap-x-6 gap-y-14 md:grid-cols-2 md:gap-y-20 xl:gap-x-8">

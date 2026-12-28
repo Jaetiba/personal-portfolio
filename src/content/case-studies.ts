@@ -131,7 +131,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
   },
 
   "gdg-website": {
-    status: "I designed and built it, and it’s live now.",
+    status: "I designed and built it in two days, and it’s live now.",
     context: [
       "As Lead of the UI/UX Track at GDG on Campus Covenant University, I took on the website the chapter was missing. I set three goals: get students to sign up this semester, show that our tracks are worth joining, and give companies a reason to partner with us.",
       "The site is now live, with a sign-up path from the first screen and a partner page built for sponsors.",

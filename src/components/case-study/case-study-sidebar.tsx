@@ -91,7 +91,7 @@ export function CaseStudySidebar({ sections }: { sections: CaseStudySection[] })
     hold.current = { id, phase: "scrolling" };
     setActive(id);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // The section's scroll-margin-top provides the offset below the sticky header.
+    // The section's scroll-margin-top provides the offset from the top of the screen.
     target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     history.replaceState(null, "", `#${id}`);
     // Keyboard and screen-reader users continue from the section they chose.

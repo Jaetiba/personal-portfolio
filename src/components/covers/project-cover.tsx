@@ -19,7 +19,7 @@ export function ProjectCover({ name, label, className }: { name: CoverName; labe
 }
 
 /** Pauses or plays every cover on the page. Place it in the cover's positioned box, never inside a link. */
-export function CoverToggle() {
+export function CoverToggle({ className = "bottom-3 left-3 pointer-coarse:bottom-1.5 pointer-coarse:left-1.5" }: { className?: string }) {
   const paused = useCoversPaused();
   const reduced = useReducedMotion();
   if (reduced) return null;
@@ -28,9 +28,9 @@ export function CoverToggle() {
     <button
       type="button"
       data-cover-toggle
-      aria-label={paused ? "Play cover animations" : "Pause cover animations"}
+      aria-label={paused ? "Play animations" : "Pause animations"}
       onClick={toggleCovers}
-      className="group/toggle absolute bottom-3 left-3 z-10 flex size-8 cursor-pointer items-center justify-center rounded-full opacity-70 transition-opacity duration-150 hover:opacity-100 focus-visible:opacity-100 pointer-coarse:bottom-1.5 pointer-coarse:left-1.5 pointer-coarse:size-11"
+      className={`group/toggle absolute z-10 flex size-8 cursor-pointer items-center justify-center rounded-full opacity-70 transition-opacity duration-150 hover:opacity-100 focus-visible:opacity-100 pointer-coarse:size-11 ${className}`}
     >
       {/* On touch screens the button is 44px and the circle stays small, so it covers less of the picture. */}
       <span className="flex size-8 items-center justify-center rounded-full bg-coal text-stone transition-colors duration-150 group-hover/toggle:bg-lime group-hover/toggle:text-coal">

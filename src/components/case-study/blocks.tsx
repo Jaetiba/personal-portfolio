@@ -9,7 +9,7 @@ import { Eyebrow } from "../ui";
  *
  * Sections stack with no gaps between them (spacing is padding inside each),
  * which the sidebar's scroll-spy relies on. scroll-margin puts the section's
- * first line ~32px below the 64px sticky header.
+ * first line near the top of the screen.
  */
 export function CaseSection({
   id,
