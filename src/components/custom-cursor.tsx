@@ -24,7 +24,8 @@ function textAt(x: number, y: number): number {
     const at = document.caretRangeFromPoint(x, y);
     [node, offset] = [at?.startContainer ?? null, at?.startOffset ?? 0];
   }
-  if (!(node instanceof Text) || !node.data.trim() || !node.parentElement) return 0;
+  // Words drawn inside a picture, like the ones on the project covers, are part of the picture.
+  if (!(node instanceof Text) || !node.data.trim() || !node.parentElement || node.parentElement.closest("svg")) return 0;
   // The browser answers with the nearest text, however far away it is, so check that the point is really on it.
   const range = document.createRange();
   range.setStart(node, Math.max(0, offset - 1));
