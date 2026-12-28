@@ -1,14 +1,25 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://nifemi-adetiba.vercel.app";
+export const SITE_URL = "https://www.nifemiadetiba.com";
 
-/** Title, description, canonical URL and social tags for one page. `path` is the page's own route. */
+/**
+ * Title, description, canonical URL and social tags for one page. `path` is the page's own route.
+ * The link preview is a 1200 x 630 picture in public/og: a case study shows its own cover, every other page the home
+ * card. Apps keep a preview for a long time, so give a changed picture a new file name.
+ */
 export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }): Metadata {
+  const project = path.startsWith("/work/") ? path.slice("/work/".length) : null;
+  const image = {
+    url: `/og/${project ?? "home"}.jpg`,
+    width: 1200,
+    height: 630,
+    alt: project ? title : "I make complex products easy to use and trust. Five characters with moustaches look up at the words.",
+  };
   return {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", title, description, url: path, siteName: "Nifemi Adetiba", images: ["/opengraph-image"] },
-    twitter: { card: "summary_large_image", title, description, images: ["/twitter-image"] },
+    openGraph: { type: "website", title, description, url: path, siteName: "Nifemi Adetiba", images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
