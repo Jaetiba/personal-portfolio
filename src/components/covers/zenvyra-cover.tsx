@@ -33,6 +33,7 @@ function build(q: (s: string) => Element[], root: SVGSVGElement) {
   gsap.set(q(".scan, .echo, .badge, .part, .ring"), { opacity: 0 });
   // Set once, outside the timeline: an origin set inside it is lost when the timeline repeats.
   gsap.set(q(".badge, .tick"), { transformOrigin: "50% 50%" });
+  gsap.set(q(".scan"), { svgOrigin: "0 0" });
   gsap.set(q(".check"), { strokeDasharray: 1, strokeDashoffset: 1.02, x: 0, y: 0, scale: 1, stroke: TEAL, svgOrigin: "0 0" });
 
   tl.to(q(".caret"), { opacity: 0, duration: 0.01, repeat: 3, repeatDelay: 0.3, yoyo: true }, 0.1)
@@ -42,8 +43,8 @@ function build(q: (s: string) => Element[], root: SVGSVGElement) {
   press(".submit", 2.85);
   tl.to(q(".field"), { opacity: 0, duration: 0.2, ease: "power1.out" }, 3.1);
   morph(FIELD, DOT, 3.12, 0.8);
-  tl.fromTo(q(".scan"), { opacity: 0, rotation: -90, svgOrigin: "0 0" }, { opacity: 1, rotation: 90, duration: 0.6, ease: "power2.in", immediateRender: false }, 3.6)
-    .to(q(".scan"), { rotation: 630, svgOrigin: "0 0", duration: 1.35, ease: "none" }, 4.2)
+  tl.fromTo(q(".scan"), { opacity: 0, rotation: -90 }, { opacity: 1, rotation: 90, duration: 0.6, ease: "power2.in", immediateRender: false }, 3.6)
+    .to(q(".scan"), { rotation: 630, duration: 1.35, ease: "none" }, 4.2)
     .to(q(".scan"), { opacity: 0, duration: 0.2 }, 5.4);
   ping(".ring", 3.8, 4.6, 2.1, 0.42);
   morph(DOT, SHIELD, 5.42, 1.05, "elastic.out(1, 0.75)");
