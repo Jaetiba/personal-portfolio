@@ -21,7 +21,7 @@ export default function LoopCaseStudy() {
       cover="loop"
       hero={{
         src: hero,
-        alt: "Animation: a parcel pulls a striped ribbon through the frame, and the ribbon spells LOOP in one unbroken line.",
+        alt: "Animation: a white route on green spells LOOP. An orange dot rides along it and around each letter, from Picked up, to On the way, to Delivered.",
       }}
     />
   );

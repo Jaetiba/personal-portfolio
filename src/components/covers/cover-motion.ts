@@ -54,7 +54,7 @@ export function useCoverTimeline<R extends Root>(build: Build<R>, stillAt?: numb
     let tl: gsap.core.Timeline | undefined;
     let visible = false;
     const ctx = gsap.context(() => {
-      tl = build((s) => Array.from(root.querySelectorAll(s)), root).pause(still ? stillAt : 0);
+      tl = build((s) => Array.from(root.querySelectorAll(s)), root).pause(still ? stillAt : 0, false);
     }, root);
     if (still) return () => ctx.revert();
     const sync = () => (visible && !paused ? tl?.play() : tl?.pause());

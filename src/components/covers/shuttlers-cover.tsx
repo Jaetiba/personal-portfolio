@@ -1,150 +1,140 @@
 "use client";
 
 import gsap from "gsap";
-import { CanvasCover, context, FRAME } from "./canvas-cover";
+import { useId } from "react";
+import { useCoverTimeline } from "./cover-motion";
 
 /**
- * Shuttlers: the destination sign on the front of a bus. "8 min" turns out to be a guess and becomes "7–9". The
- * signal drops and the sign breaks into static, then it comes back with a way out: the 7:50.
+ * Shuttlers: a bus and one sentence about it. It is 8 minutes away, then the signal drops and all that is left is an
+ * outline, then it comes back with an honest range, and in the end it reaches the stop.
  */
-const [COLS, ROWS] = [96, 72];
-const PITCH = FRAME.width / COLS;
-const OFF = "#0a100d";
-const SIGNS = [
-  [["8", 46], ["min", 19]],
-  [["7–9", 42], ["min", 19]],
-  [["7:50", 38], ["rebook", 17]],
-] as const;
+const GREEN = "#22e884";
+const INK = "#0b1510";
+const ROAD = 742;
+// The bus, drawn from its back wheel line; it faces right.
+const BODY = "M34 0H540C574 0 592 18 600 50L622 142C626 158 628 172 628 188V214C628 228 618 238 604 238H26C12 238 0 228 0 212V34C0 14 14 0 34 0Z";
+const WINDOWS = [30, 142, 254];
+const LINES = ["8 min away", "off the map", "7 to 9 min away", "here"];
 
-/** A smooth pseudo-random number per lamp. */
-const seed = Float32Array.from({ length: COLS * ROWS }, (_, i) => {
-  const n = Math.sin(i * 127.1 + 11.7) * 43758.5453;
-  return n - Math.floor(n);
-});
+function Wheel({ x, ghost }: { x: number; ghost?: boolean }) {
+  return ghost ? (
+    <circle cx={x} cy="238" r="42" fill={GREEN} stroke={INK} strokeWidth="6" strokeDasharray="14 12" />
+  ) : (
+    <g>
+      <circle cx={x} cy="238" r="52" fill="#ffffff" />
+      <circle cx={x} cy="238" r="42" fill={INK} />
+      <g className="wheel">
+        <circle cx={x} cy="238" r="21" fill="none" stroke="#ffffff" strokeWidth="6" strokeDasharray="19 7.39" />
+        <circle cx={x} cy="238" r="7" fill="#ffffff" />
+      </g>
+    </g>
+  );
+}
 
-function build(_: unknown, canvas: HTMLCanvasElement) {
-  const ctx = context(canvas);
-  const small = document.createElement("canvas");
-  [small.width, small.height] = [COLS, ROWS];
-  const pen = small.getContext("2d", { willReadFrequently: true })!;
-  const family = getComputedStyle(canvas).fontFamily;
-
-  const readLamps = () => {
-    const data = pen.getImageData(0, 0, COLS, ROWS).data;
-    return Float32Array.from({ length: COLS * ROWS }, (_, i) => data[i * 4 + 3] / 255);
-  };
-  const write = (lines: (typeof SIGNS)[number]) => {
-    pen.clearRect(0, 0, COLS, ROWS);
-    pen.textAlign = "center";
-    pen.fillStyle = "#fff";
-    const [[big, size], [word, second]] = lines;
-    pen.font = `800 ${size}px ${family}`;
-    pen.fillText(big, COLS / 2, 25 + size * 0.36);
-    pen.font = `700 ${second}px ${family}`;
-    pen.fillText(word, COLS / 2, 55);
-    return readLamps();
-  };
-  let signs = SIGNS.map(write);
-  document.fonts.ready.then(() => {
-    signs = SIGNS.map(write);
-    draw();
-  });
-
-  const drawBus = (x: number) => {
-    pen.clearRect(0, 0, COLS, ROWS);
-    pen.fillStyle = "#fff";
-    pen.beginPath();
-    pen.roundRect(x, 58, 15, 6, 1.2);
-    pen.fill();
-    pen.clearRect(x + 1.6, 59.2, 3, 2);
-    pen.clearRect(x + 5.6, 59.2, 3, 2);
-    pen.clearRect(x + 9.6, 59.2, 4, 2);
-    pen.beginPath();
-    pen.arc(x + 3.6, 64.4, 1.3, 0, 7);
-    pen.arc(x + 11.4, 64.4, 1.3, 0, 7);
-    pen.fill();
-    return readLamps();
-  };
-
-  // One lit lamp with its glow, drawn once per colour and stamped.
-  const lamp = (colour: string) => {
-    const c = document.createElement("canvas");
-    const size = PITCH * FRAME.scale * 3;
-    [c.width, c.height] = [size, size];
-    const g = c.getContext("2d")!;
-    const glow = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-    glow.addColorStop(0, `${colour}88`);
-    glow.addColorStop(0.45, `${colour}22`);
-    glow.addColorStop(1, `${colour}00`);
-    g.fillStyle = glow;
-    g.fillRect(0, 0, size, size);
-    g.fillStyle = colour;
-    g.beginPath();
-    g.arc(size / 2, size / 2, PITCH * FRAME.scale * 0.41, 0, 7);
-    g.fill();
-    return c;
-  };
-  const [green, white] = [lamp("#2bf08d"), lamp("#e9fff3")];
-  const board = document.createElement("canvas");
-  [board.width, board.height] = [canvas.width, canvas.height];
-  const b = context(board);
-  b.fillStyle = OFF;
-  b.fillRect(0, 0, FRAME.width, FRAME.height);
-  b.fillStyle = "#18231d";
-  for (let i = 0; i < COLS * ROWS; i++) {
-    b.beginPath();
-    b.arc(((i % COLS) + 0.5) * PITCH, (Math.floor(i / COLS) + 0.5) * PITCH, PITCH * 0.38, 0, 7);
-    b.fill();
-  }
-
-  const s = { from: 0, to: 0, k: 0, lost: 0, bus: -18, busOn: 1, white: 0 };
+function build(q: (s: string) => Element[]) {
   const tl = gsap.timeline({ repeat: -1 });
-  const draw = () => {
-    const time = tl.time();
-    const tick = Math.floor(time * 14);
-    const bus = drawBus(s.bus);
-    ctx.drawImage(board, 0, 0, FRAME.width, FRAME.height);
-    const stamp = PITCH * 3;
-    for (let i = 0; i < COLS * ROWS; i++) {
-      const [x, y] = [i % COLS, Math.floor(i / COLS)];
-      // The change sweeps across the sign with a ragged edge.
-      const local = Math.min(1, Math.max(0, (s.k * 1.7 - (x / COLS) * 0.7 - seed[i] * 0.55) * 4));
-      let on = signs[s.from][i] * (1 - local) + signs[s.to][i] * local;
-      on = Math.max(on, bus[i] * s.busOn);
-      if (y === 66) on = Math.max(on, (x + Math.floor(time * 9)) % 6 < 3 ? 0.4 * (1 - s.lost) : 0);
-      if (s.lost > 0) {
-        const noise = seed[(i * 7 + tick * 613) % seed.length];
-        const band = 0.5 + 0.5 * Math.sin(y * 0.24 - time * 7);
-        // Rows slip sideways as the signal goes.
-        const slip = Math.round(Math.sin(y * 0.9 + tick) * 9 * s.lost);
-        const slipped = signs[s.to][y * COLS + ((x + slip + COLS) % COLS)] * (1 - s.lost * 0.92);
-        on = on * (1 - s.lost) + s.lost * Math.max(slipped, noise ** 5 * (0.35 + band));
-      }
-      if (on < 0.06) continue;
-      ctx.globalAlpha = Math.min(1, on);
-      ctx.drawImage(s.lost > 0.5 || (s.white > 0.5 && y > 40 && y < 57) ? white : green, (x + 0.5) * PITCH - stamp / 2, (y + 0.5) * PITCH - stamp / 2, stamp, stamp);
-    }
-    ctx.globalAlpha = 1;
+  const lines = q(".line");
+  const say = (from: number, to: number, at: number) => {
+    if (from >= 0) tl.to(lines[from], { y: -46, autoAlpha: 0, duration: 0.28, ease: "power2.in" }, at);
+    tl.fromTo(lines[to], { y: 52, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55, ease: "power3.out" }, at + 0.24);
   };
-  const show = (from: number, to: number, at: number, duration = 0.9) => tl.set(s, { from, to, k: 0 }, at).fromTo(s, { k: 0 }, { k: 1, duration, ease: "none", immediateRender: false }, at);
+  gsap.set(lines, { autoAlpha: 0 });
+  gsap.set(q(".stop"), { x: 760 });
+  gsap.set(q(".solid"), { attr: { x: -20 } });
+  gsap.set(q(".outline"), { attr: { x: 660 } });
+  const move = { road: 0 };
+  const drive = () => {
+    gsap.set(q(".dashes"), { x: -(move.road % 120) });
+    gsap.set(q(".wheel"), { rotation: move.road / 0.733, transformOrigin: "50% 50%" });
+  };
 
-  tl.fromTo(s, { bus: -18 }, { bus: 34, duration: 5, ease: "sine.inOut" }, 0);
-  show(0, 1, 2.0);
-  tl.to(s, { lost: 0.35, duration: 0.07, repeat: 3, yoyo: true, ease: "none" }, 4.6)
-    .to(s, { lost: 1, duration: 0.5, ease: "power2.in" }, 5.1)
-    .to(s, { busOn: 0, duration: 0.3 }, 5.1)
-    .set(s, { from: 2, to: 2, k: 0, white: 1 }, 6.4)
-    .to(s, { lost: 0, duration: 0.6, ease: "power2.out" }, 7.1)
-    .to(s, { busOn: 1, duration: 0.3 }, 7.5)
-    .to(s, { bus: 102, duration: 3.2, ease: "power2.in" }, 7.8);
-  tl.set(s, { white: 0 }, 11);
-  show(2, 0, 11, 0.9);
-  tl.to({}, { duration: 0.1 }, 12);
-  tl.eventCallback("onUpdate", draw);
-  draw();
+  tl.fromTo(q(".bus"), { x: -760 }, { x: 0, duration: 1.5, ease: "power3.out" }, 0)
+    .fromTo(q(".shake"), { y: 0 }, { y: -4, duration: 0.22, repeat: 37, yoyo: true, ease: "sine.inOut" }, 0)
+    .to(move, { road: 4600, duration: 8.4, ease: "none", onUpdate: drive }, 0)
+    .to(move, { road: 5000, duration: 1.5, ease: "power2.out", onUpdate: drive }, 8.4);
+  say(-1, 0, 0.35);
+  // The signal goes: the bus is wiped away to its outline, front to back, and later filled in again.
+  tl.to(q(".solid"), { attr: { x: -720 }, duration: 0.8, ease: "power2.inOut" }, 3)
+    .to(q(".outline"), { attr: { x: -40 }, duration: 0.8, ease: "power2.inOut" }, 3);
+  say(0, 1, 3);
+  tl.to(q(".solid"), { attr: { x: -20 }, duration: 0.8, ease: "power2.inOut" }, 5.6)
+    .to(q(".outline"), { attr: { x: 660 }, duration: 0.8, ease: "power2.inOut" }, 5.6);
+  say(1, 2, 5.6);
+  tl.to(q(".stop"), { x: 0, duration: 1.6, ease: "power2.out" }, 8.3);
+  say(2, 3, 9);
+  tl.to(q(".bus"), { x: 1300, duration: 1.2, ease: "power3.in" }, 11.3)
+    .to(q(".stop"), { x: -1300, duration: 1.2, ease: "power3.in" }, 11.5)
+    .to(move, { road: 6200, duration: 1.2, ease: "power2.in", onUpdate: drive }, 11.3)
+    .to(lines[3], { y: -46, autoAlpha: 0, duration: 0.28, ease: "power2.in" }, 12.2)
+    .to({}, { duration: 0.1 }, 12.7);
   return tl;
 }
 
-export function ShuttlersCover(props: { className?: string; label?: string }) {
-  return <CanvasCover {...props} build={build} stillAt={4} background={OFF} />;
+export function ShuttlersCover({ className = "", label }: { className?: string; label?: string }) {
+  const ref = useCoverTimeline<SVGSVGElement>(build);
+  const id = useId().replace(/:/g, "");
+  return (
+    <svg
+      ref={ref}
+      data-cover
+      viewBox="0 0 1200 900"
+      preserveAspectRatio="xMidYMid slice"
+      className={`absolute inset-0 block size-full font-sans ${className}`}
+      {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
+    >
+      <defs>
+        <clipPath id={`${id}solid`}><rect className="solid" x="-20" y="-20" width="700" height="340" /></clipPath>
+        <clipPath id={`${id}outline`}><rect className="outline" x="660" y="-20" width="720" height="340" /></clipPath>
+      </defs>
+      <rect width="1200" height="900" fill={GREEN} />
+
+      <g fontSize="112" fontWeight="600" letterSpacing="-4" fill={INK}>
+        <text x="84" y="212">Your bus is</text>
+        {LINES.map((line, i) => (
+          <text key={line} className="line" x="84" y="326" opacity={i === 2 ? 1 : 0}>{line}</text>
+        ))}
+      </g>
+
+      <rect y={ROAD} width="1200" height="160" fill={INK} />
+      <g className="dashes" fill={GREEN}>
+        {Array.from({ length: 12 }, (_, i) => <rect key={i} x={i * 120 + 20} y={ROAD + 56} width="64" height="8" rx="4" />)}
+      </g>
+
+      {/* Someone waiting at the stop. */}
+      <g className="stop" fill={INK}>
+        <rect x="1000" y="452" width="10" height={ROAD - 452} />
+        <circle cx="1005" cy="440" r="46" />
+        <path d="M987 428a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v24a5 5 0 0 1-5 5v4h-7v-4h-12v4h-7v-4a5 5 0 0 1-5-5zM993 428v12h24v-12z" fill={GREEN} fillRule="evenodd" />
+        <circle cx="1088" cy="572" r="27" />
+        <path d={`M1050 ${ROAD}V648a38 38 0 0 1 76 0V${ROAD}Z`} />
+      </g>
+
+      <g transform={`translate(84 ${ROAD - 280})`}>
+        <g className="bus">
+          <g className="shake">
+            <g clipPath={`url(#${id}outline)`} fill="none" stroke={INK} strokeWidth="6" strokeDasharray="16 13" strokeLinecap="round">
+              <path d={BODY} />
+              {WINDOWS.map((x) => <rect key={x} x={x} y="36" width="96" height="80" rx="12" />)}
+              <path d="M478 36H532C548 36 558 44 562 58L576 116H478Z" />
+            </g>
+            <g clipPath={`url(#${id}outline)`}>
+              <Wheel x={130} ghost />
+              <Wheel x={530} ghost />
+            </g>
+            <g clipPath={`url(#${id}solid)`}>
+              <path d={BODY} fill="#ffffff" />
+              {WINDOWS.map((x) => <rect key={x} x={x} y="36" width="96" height="80" rx="12" fill={INK} />)}
+              <rect x="370" y="36" width="88" height="186" rx="12" fill={INK} />
+              <path d="M414 36V222" stroke="#ffffff" strokeWidth="6" />
+              <path d="M490 36H532C548 36 558 44 562 58L576 116H490a12 12 0 0 1-12-12V48a12 12 0 0 1 12-12Z" fill={INK} />
+              <rect x="0" y="150" width="358" height="16" fill={GREEN} />
+              <rect x="596" y="172" width="32" height="26" rx="8" fill={GREEN} />
+              <Wheel x={130} />
+              <Wheel x={530} />
+            </g>
+          </g>
+        </g>
+      </g>
+    </svg>
+  );
 }

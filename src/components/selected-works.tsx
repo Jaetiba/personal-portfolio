@@ -53,7 +53,7 @@ function ProjectCard({ project, priority }: { project: Project; priority: boolea
         </Link>
         {project.cover && <CoverToggle />}
       </div>
-      <h3 className="mt-4 flex flex-wrap items-baseline gap-x-2.5 text-lg leading-snug">
+      <h3 className="mt-5 flex flex-wrap items-baseline gap-x-2.5 text-lg leading-snug">
         <Link href={project.href} className="card-title font-semibold tracking-tight text-ink" {...link}>
           {project.name}
         </Link>
@@ -68,9 +68,9 @@ function ProjectCard({ project, priority }: { project: Project; priority: boolea
 export function SelectedWorks() {
   return (
     <RevealSection id="selected-works" data-cursor="on-light" className="scroll-mt-16 bg-stone">
-      <Container className="pb-20 md:pb-28">
+      <Container className="pb-8 md:pb-12">
         <h2 className="sr-only">Selected work</h2>
-        <div className="grid gap-x-6 gap-y-12 md:grid-cols-2 md:gap-y-14 xl:gap-x-8">
+        <div className="grid gap-x-6 gap-y-14 md:grid-cols-2 md:gap-y-20 xl:gap-x-8">
           {orderedCaseStudies().map((p, i) => (
             <ProjectCard key={p.slug} project={p} priority={i < 2} />
           ))}

@@ -166,20 +166,6 @@ body {
 }
 
 /* On a lime surface the accent flips: buttons and link markers use paper. */
-.on-lime {
-  --hairline: color-mix(in srgb, var(--color-coal) 28%, transparent);
-}
-.on-lime .btn-fill {
-  --btn-fill: var(--color-paper);
-}
-.on-lime .link-draw::after {
-  background: var(--color-paper);
-}
-.on-lime ::selection {
-  background: var(--color-coal);
-  color: var(--color-lime);
-}
-
 /* Case study tables, side-by-side layout only: the hovered or keyboard-focused row gets a 2px
    coal bar on its left edge that grows from the middle (180ms), and the other rows dim to
    55% (150ms). The bar lives in the row's first cell, so no text moves. Touch screens skip the

@@ -44,7 +44,7 @@ export default function CarbonTeardownCaseStudy() {
       meta={META}
       hero={{
         src: hero,
-        alt: "Animation: the 1 in a poster-size 4,100 topples out of the frame, leaving 4,000. Two tapes cross it: Repaid 4 days late, and Pay on time to recover it. Then the 1 returns.",
+        alt: "Animation: a loan app on a phone. The loan limit rolls from $4,100 to $4,000 and a note opens: Repaid 4 days late, pay on time to recover it. The next loan is paid on time and the limit rolls back to $4,100.",
       }}
       question="How do you turn a loan limit cut from a silent penalty into something a borrower can actually trust?"
       evidenceRequired

@@ -26,7 +26,7 @@ export function FreelanceCta({
       {showSteps && (
         <ol className="grid divide-y divide-(--hairline) border-y border-(--hairline) md:grid-cols-3 md:divide-x md:divide-y-0">
           {c.steps.map((label, i) => (
-            <li key={label} className="flex items-baseline gap-4 py-5 md:px-6 md:first:pl-0 md:last:pr-0">
+            <li key={label} className="flex items-baseline gap-4 py-6 md:px-8 md:first:pl-0 md:last:pr-0">
               <span className={`${mono} text-coal tabular-nums`}>{i + 1}</span>
               <span className="text-[1.0625rem] leading-snug text-ink">{label}</span>
             </li>
@@ -35,12 +35,12 @@ export function FreelanceCta({
       )}
 
       {showServicesLink && (
-        <ArrowLink href="/services" className="mt-6 text-ink">
+        <ArrowLink href="/services" className="mt-8 text-ink">
           {c.servicesLink}
         </ArrowLink>
       )}
 
-      <div className={`flex flex-wrap items-center gap-3 ${showSteps || showServicesLink ? "mt-6" : ""}`}>
+      <div className={`flex flex-wrap items-center gap-3 ${showSteps || showServicesLink ? "mt-8" : ""}`}>
         <ButtonLink href={links.bookCall} variant={dark ? "lime" : "coal"} {...newTab}>
           {c.primary}
         </ButtonLink>

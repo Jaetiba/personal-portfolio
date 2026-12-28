@@ -41,7 +41,7 @@ export default function ShuttlersTeardownCaseStudy() {
       meta={META}
       hero={{
         src: hero,
-        alt: "Animation: a green LED bus sign reads 8 min, changes to 7–9 min, breaks into static as the signal is lost, and returns with a 7:50 rebooking.",
+        alt: "Animation: a white bus drives along under the words Your bus is 8 min away. The signal drops, the bus fades to a dashed outline and the words change to off the map. It returns with 7 to 9 min away, then reaches the stop.",
       }}
       question="How do you keep a rider informed when the app can’t tell where the bus is?"
       evidenceRequired

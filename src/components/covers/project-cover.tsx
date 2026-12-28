@@ -30,9 +30,12 @@ export function CoverToggle() {
       data-cover-toggle
       aria-label={paused ? "Play cover animations" : "Pause cover animations"}
       onClick={toggleCovers}
-      className="absolute bottom-3 left-3 z-10 flex size-8 cursor-pointer items-center justify-center rounded-full bg-coal text-stone opacity-70 transition-[opacity,color,background-color] duration-150 hover:bg-lime hover:text-coal hover:opacity-100 focus-visible:opacity-100 pointer-coarse:size-11"
+      className="group/toggle absolute bottom-3 left-3 z-10 flex size-8 cursor-pointer items-center justify-center rounded-full opacity-70 transition-opacity duration-150 hover:opacity-100 focus-visible:opacity-100 pointer-coarse:bottom-1.5 pointer-coarse:left-1.5 pointer-coarse:size-11"
     >
-      <Icon aria-hidden className="size-3.5" strokeWidth={2} />
+      {/* On touch screens the button is 44px and the circle stays small, so it covers less of the picture. */}
+      <span className="flex size-8 items-center justify-center rounded-full bg-coal text-stone transition-colors duration-150 group-hover/toggle:bg-lime group-hover/toggle:text-coal">
+        <Icon aria-hidden className="size-3.5" strokeWidth={2} />
+      </span>
     </button>
   );
 }
