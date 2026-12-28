@@ -154,7 +154,8 @@ body {
 }
 
 /* Card titles: the same lime marker, swept in when any part of the card is hovered or the title has focus. */
-.card-title {
+.card-title,
+.offer-name {
   background: linear-gradient(var(--color-lime), var(--color-lime)) 0 88% / 0 0.5em no-repeat;
   transition: background-size 280ms ease-out;
 }
@@ -162,7 +163,8 @@ body {
   background-size: 100% 0.5em;
 }
 @media (hover: hover) {
-  [data-card]:hover .card-title {
+  [data-card]:hover .card-title,
+  .group:hover .offer-name {
     background-size: 100% 0.5em;
   }
 }

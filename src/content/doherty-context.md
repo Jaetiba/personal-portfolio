@@ -7,9 +7,16 @@
 - Retour (founder-led): a refund management product for merchants.
 - AURA TradeBot (fintech UX, automated trading): "Designing trust into an automated trading bot." Status: launched, since discontinued by the team.
 
-## Services & Process
-Capabilities: product direction, data-informed decisions, UX/UI systems, AI-assisted prototyping.
-Process: 1) Frame: clarify users, business goals, constraints, product boundaries. 2) Focus: find the highest-impact problem, decide what matters most. 3) Design: explore, prototype, test the clearest direction. 4) Ship & Learn: collaborate through handoff, read the signals, improve the next decision.
+## Services and prices
+Published starting prices, the same as on his Contra profile. They are starting points; the exact price depends on scope and comes in a written proposal after a call.
+- Website: from $3,500, 3 weeks, up to five pages, designed and built, two rounds of changes, two weeks of support after launch.
+- Landing page: from $1,800, 2 weeks, designed and built, two rounds of changes and a handover video.
+- Product design: from $2,000, 2 weeks, two core flows (about six to eight screens), clickable prototype, developer specs, two rounds of changes.
+- Website review: from $150, 3 days, a recorded walkthrough and a prioritised list of fixes.
+- Interaction polish: from $900, 1 week, motion and small interactions on an existing site.
+- Figma to live site, for agencies: from $30 an hour, in Framer or Next.js.
+Businesses in Nigeria can ask for separate naira rates.
+Process: 1) a 30-minute call; 2) a written proposal with scope, price and dates; 3) design in Figma with two rounds of changes; 4) he builds it himself in Framer or code; 5) handover video, plus two weeks of support on full websites.
 
 ## About
 Designs websites and products for startups, founders and growing businesses, across real estate, transport, delivery, finance and communities.
