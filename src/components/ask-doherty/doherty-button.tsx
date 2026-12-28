@@ -61,7 +61,7 @@ export function DohertyButton({ open }: { open: boolean }) {
       >
         <span
           ref={shell}
-          className="flex h-11 min-w-11 origin-bottom-right items-center rounded-full bg-coal text-stone ring-[1.5px] ring-stone shadow-[0_2px_12px_rgb(0_0_0/0.35)] transition-colors group-hover:bg-lime group-hover:text-coal group-focus-visible:bg-lime group-focus-visible:text-coal"
+          className="flex h-11 min-w-11 origin-bottom-right items-center rounded-full bg-lime text-coal ring-[1.5px] ring-coal shadow-[0_2px_12px_rgb(0_0_0/0.35)] transition-colors group-hover:bg-coal group-hover:text-lime group-focus-visible:bg-coal group-focus-visible:text-lime"
         >
           <span className="flex size-11 shrink-0 items-center justify-center">
             <Mustache aria-hidden className="size-6" strokeWidth={1.5} />

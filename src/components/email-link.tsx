@@ -8,7 +8,7 @@ import { NewTabHint } from "./ui";
 const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(emailAddress)}`;
 
 const item =
-  "flex min-h-10 w-full cursor-pointer items-center px-4 py-2 text-left text-sm text-ink transition-colors hover:bg-stone pointer-coarse:min-h-11";
+  "flex min-h-10 w-full cursor-pointer items-center px-4 py-2 text-left text-sm text-ink transition-colors hover:bg-lime pointer-coarse:min-h-11";
 
 /**
  * Email popover: one trigger (styled by the caller) that opens three choices,
@@ -81,7 +81,7 @@ export function EmailLink({
         ref={trigger}
         type="button"
         data-menu-keep
-        data-cursor={arrow ? undefined : "on-dark"} // the plain trigger is a coal button; the arrow variant is a text link
+        data-cursor="on-light"
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}

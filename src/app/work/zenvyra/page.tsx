@@ -195,7 +195,7 @@ export default function ZenvyraCaseStudy() {
       meta={META}
       hero={{
         src: hero,
-        alt: "Animated illustration: a magnifying lens passes over three identical house listings. Two turn out to be ghosts and float away. The real house fills with colour and earns a teal verified shield.",
+        alt: "Animation: a permit number is typed into a field, the field closes into a scan, becomes a shield with a tick as the background turns from navy to teal, and opens into a verified agent card.",
       }}
       question="How do you make trust visible before a buyer ever picks up the phone?"
       screens={SCREENS}

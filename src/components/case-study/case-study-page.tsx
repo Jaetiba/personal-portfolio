@@ -119,13 +119,11 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, cover, questio
               {title}
             </h1>
             {c.status.trim() ? (
-              <p data-cursor="on-dark" className="mt-6 inline-block rounded-full bg-coal px-4 py-2 font-mono text-[0.625rem] font-medium text-stone sm:text-[0.6875rem]">
-                {c.status}
-              </p>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{c.status}</p>
             ) : (
               SHOW_DRAFTS && (
-                <p className="mt-6 inline-block rounded-full border border-dashed border-coal/60 px-4 py-2 font-mono text-[0.625rem] text-coal sm:text-[0.6875rem]">
-                  [Draft: set status (live, waitlist, concept) in src/content/case-studies.ts]
+                <p className="mt-5 font-mono text-xs text-coal">
+                  [Draft: say where the project stands, as a sentence, in src/content/case-studies.ts]
                 </p>
               )
             )}
@@ -182,7 +180,7 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, cover, questio
             <CaseSection id="problem" title="Problem">
               {filled(c.problem) ? <Paragraphs lines={c.problem} /> : <DraftBlock />}
               {evidenceRequired && (
-                <div className="mt-8 border-l-2 border-coal pl-5">
+                <div className="mt-8 border-l-4 border-lime pl-5">
                   <p className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">Evidence</p>
                   {hasEvidence(slug) ? (
                     <>
@@ -206,7 +204,7 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, cover, questio
               {quotes.length > 0 && (
                 <ul className={`${c.quotesLabel ? "mt-4" : "mt-8"} grid gap-x-12 gap-y-10 md:grid-cols-2`}>
                   {quotes.map((q) => (
-                    <li key={q.name + q.date} className="border-l-2 border-coal pl-6">
+                    <li key={q.name + q.date} className="border-l-4 border-lime pl-6">
                       <blockquote className="font-serif text-xl font-light leading-snug text-coal">“{q.text}”</blockquote>
                       <p className="mt-4 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">
                         {q.name} · {q.store} · {q.date}

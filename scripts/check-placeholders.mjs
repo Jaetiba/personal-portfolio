@@ -20,7 +20,6 @@ const DEV_ONLY = new Set([
   "src/components/about/draft.tsx",
   "src/components/case-study/case-study-page.tsx",
   "src/components/case-study/decision.tsx",
-  "src/components/hero.tsx",
 ]);
 
 function* walk(dir, test) {

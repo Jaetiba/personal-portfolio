@@ -14,6 +14,7 @@ import {
   loopRole,
 } from "@/content/loop";
 import { RevealSection } from "../reveal-section";
+import { CoverToggle, ProjectCover, type CoverName } from "../covers/project-cover";
 import { SiteFooter } from "../site-footer";
 import { SiteHeader } from "../site-header";
 import { CaseSection } from "./blocks";
@@ -30,6 +31,8 @@ type Props = {
   title: string;
   meta: { label: string; value: string[] }[];
   hero: { src: StaticImageData; alt: string };
+  /** An animated cover, shown instead of the hero image. `hero.alt` describes it. */
+  cover?: CoverName;
 };
 
 const SECTIONS = [
@@ -72,7 +75,7 @@ function Bullets({ items }: { items: ReactNode[] }) {
  * Design-led case study for Loop. Same header, sidebar, headings, cards and
  * footer as the other case studies; the content comes from content/loop.ts.
  */
-export function ProductCaseStudyPage({ slug, eyebrow, title, meta, hero }: Props) {
+export function ProductCaseStudyPage({ slug, eyebrow, title, meta, hero, cover }: Props) {
   return (
     <div id="top">
       <SiteHeader progress />
@@ -106,6 +109,12 @@ export function ProductCaseStudyPage({ slug, eyebrow, title, meta, hero }: Props
               </dl>
             </div>
 
+            {cover ? (
+              <div data-reveal-block="cover" className="relative mt-8 aspect-[4/3] w-full overflow-hidden sm:aspect-[3/2]">
+                <ProjectCover name={cover} label={hero.alt} />
+                <CoverToggle />
+              </div>
+            ) : (
             <Image
               src={hero.src}
               alt={hero.alt}
@@ -116,6 +125,7 @@ export function ProductCaseStudyPage({ slug, eyebrow, title, meta, hero }: Props
               sizes="(min-width: 1024px) 912px, 100vw"
               className="mt-8 h-auto w-full border border-coal"
             />
+            )}
           </RevealSection>
 
           <CaseSection id="overview" eyebrow="Overview" title={loopHook.question}>

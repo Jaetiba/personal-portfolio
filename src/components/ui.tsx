@@ -24,9 +24,11 @@ export function NewTabHint({ target }: { target?: string }) {
   return target === "_blank" ? <span className="sr-only"> (opens in a new tab)</span> : null;
 }
 
-type Variant = "coal" | "stone" | "outline" | "outline-stone";
+type Variant = "lime" | "coal" | "stone" | "outline" | "outline-stone";
 
 const buttonVariants: Record<Variant, string> = {
+  // The loudest one: the main action on a page.
+  lime: "btn-fill btn-fill-lime",
   coal: "btn-fill btn-fill-coal",
   stone: "btn-fill btn-fill-stone",
   // Outlined: the secondary button. "outline-stone" is the same on dark surfaces.

@@ -14,7 +14,7 @@ const mono = "font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em]
 /**
  * One decision, drawn like the Impact section: no fill, hairlines, display type.
  * Left (about 40 percent): the mono caption, a large numeral and, if there is one, the
- * title. Right: the rows (label left, text right) between hairlines. A short coal rule
+ * title. Right: the rows (label left, text right) between hairlines. A short lime rule
  * anchors the top-left corner. Single column below 768px, numeral above the title.
  */
 export function DecisionBlock({
@@ -28,7 +28,7 @@ export function DecisionBlock({
 }) {
   return (
     <li data-reveal-block="block" className="relative border-t border-(--hairline) py-12">
-      <span aria-hidden className="absolute -top-px left-0 h-0.5 w-12 bg-coal" />
+      <span aria-hidden className="absolute -top-px left-0 h-2 w-16 bg-lime" />
       <div className="grid gap-8 md:grid-cols-[2fr_3fr] md:gap-12">
         <div>
           <p className={mono}>Decision</p>

@@ -12,7 +12,7 @@ export type CaseDecision = { chosen: string; rejected: string; why: string };
 export type CaseQuote = { name: string; store: string; date: string; text: string };
 
 export type CaseStudyContent = {
-  /** Status pill under the title: live, waitlist, concept, or your own wording. Empty shows a dev-only placeholder. */
+  /** One plain sentence under the title saying where the project stands. Empty shows a dev-only placeholder. */
   status: string;
   /** Up to three short lines of context under the overview question. */
   context: string[];
@@ -50,7 +50,7 @@ export type CaseStudyContent = {
 
 export const caseStudies: Record<string, CaseStudyContent> = {
   zenvyra: {
-    status: "Design delivered · Client owns the build",
+    status: "I delivered the design, and the client’s team owns the build.",
     impact: [
       { numeral: "8", label: "weeks, solo designer, from vague brief to full flow", count: 8 },
       { numeral: "5", label: "steps that make verification visible", count: 5 },
@@ -131,7 +131,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
   },
 
   "gdg-website": {
-    status: "Live",
+    status: "I designed and built it, and it’s live now.",
     context: [
       "As Lead of the UI/UX Track at GDG on Campus Covenant University, I took on the website the chapter was missing. I set three goals: get students to sign up this semester, show that our tracks are worth joining, and give companies a reason to partner with us.",
       "The site is now live, with a sign-up path from the first screen and a partner page built for sponsors.",
@@ -205,7 +205,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
     differently: [],
   },
   "carbon-teardown": {
-    status: "*This is an unsolicited design.",
+    status: "I did this one on my own. Carbon didn’t ask for it.",
     context: [
       "A teardown of Carbon’s loan limit reduction experience.",
       "Solo teardown, prompted by recurring app store complaints about unexplained limit cuts.",
@@ -267,7 +267,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
   },
 
   "shuttlers-teardown": {
-    status: "*This is an unsolicited design.",
+    status: "I did this one on my own. Shuttlers didn’t ask for it.",
     context: [
       "Shuttlers is a Lagos app that lets commuters book a seat on a shared shuttle bus and track it to their stop. Most riders are office workers on fixed schedules, so a late or missed bus has a real cost.",
     ],
@@ -336,7 +336,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
   },
 
   auratradebot: {
-    status: "Launched, since discontinued by the team",
+    status: "It launched, and the team has since discontinued it.",
     context: [
       "A team of 2, designing trust into every step of the AURA TradeBot experience from first simulation to live execution.",
     ],

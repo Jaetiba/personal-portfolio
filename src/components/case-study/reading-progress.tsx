@@ -5,8 +5,8 @@ import { useEffect, useRef } from "react";
 const SHOW_AFTER = 40; // px scrolled before the line fades in
 
 /**
- * A 3px reading-progress line on the bottom edge of the sticky header (render it
- * inside the header, so nothing can cover it): coal fill on a faint coal
+ * A 4px reading-progress line on the bottom edge of the sticky header (render it
+ * inside the header, so nothing can cover it): lime fill on a coal
  * track. It fades in after the first 40px of scroll and out again at the top. The fill
  * is scaleX from the left, written straight to the element from a requestAnimationFrame,
  * so scrolling never touches React state. The initial transform is set inline: a Tailwind
@@ -45,9 +45,9 @@ export function ReadingProgress() {
       ref={track}
       aria-hidden
       style={{ opacity: 0 }}
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-coal/12 transition-opacity duration-150 motion-reduce:transition-none"
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-coal transition-opacity duration-150 motion-reduce:transition-none"
     >
-      <div ref={fill} style={{ transform: "scaleX(0)" }} className="h-full origin-left bg-coal" />
+      <div ref={fill} style={{ transform: "scaleX(0)" }} className="h-full origin-left bg-lime" />
     </div>
   );
 }

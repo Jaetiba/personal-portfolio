@@ -64,7 +64,7 @@ export function NextCaseStudyBlock({ project, minutes }: { project: Project; min
                   </span>
                   <span
                     data-reveal
-                    className="font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] underline-offset-[0.12em] decoration-1 group-hover/card:underline sm:text-5xl lg:text-[4rem]"
+                    className="font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] underline-offset-[0.12em] decoration-1 group-hover/card:text-lime sm:text-5xl lg:text-[4rem]"
                   >
                     {project.name}
                   </span>

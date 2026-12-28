@@ -77,6 +77,7 @@ export const projects: Project[] = [
     toneText: "text-ink",
     aspect: "aspect-[4/3]",
     image: shuttlersPreview,
+    cover: "shuttlers",
   },
   {
     slug: "zenvyra",
@@ -113,6 +114,7 @@ export const projects: Project[] = [
     toneText: "text-white",
     aspect: "aspect-[4/3]",
     image: carbonPreview,
+    cover: "carbon",
   },
   {
     slug: "hsl-hub",
@@ -146,6 +148,7 @@ export const projects: Project[] = [
     toneText: "text-white",
     aspect: "aspect-[7/5]",
     image: auraPreview,
+    cover: "aura",
   },
   {
     slug: "loop",
@@ -157,6 +160,7 @@ export const projects: Project[] = [
     toneText: "text-white",
     aspect: "aspect-[7/5]",
     image: loopPreview,
+    cover: "loop",
     fit: "contain",
     imageAlt: "Loop logo",
   },

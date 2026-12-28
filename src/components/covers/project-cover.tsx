@@ -2,10 +2,14 @@
 
 import { Pause, Play } from "lucide-react";
 import { toggleCovers, useCoversPaused, useReducedMotion } from "./cover-motion";
+import { AuraCover } from "./aura-cover";
+import { CarbonCover } from "./carbon-cover";
 import { GdgCover } from "./gdg-cover";
+import { LoopCover } from "./loop-cover";
+import { ShuttlersCover } from "./shuttlers-cover";
 import { ZenvyraCover } from "./zenvyra-cover";
 
-const COVERS = { gdg: GdgCover, zenvyra: ZenvyraCover };
+const COVERS = { gdg: GdgCover, zenvyra: ZenvyraCover, shuttlers: ShuttlersCover, loop: LoopCover, carbon: CarbonCover, aura: AuraCover };
 export type CoverName = keyof typeof COVERS;
 
 /** An animated cover that fills its box. Decorative unless it gets a `label`. */

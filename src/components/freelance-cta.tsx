@@ -9,7 +9,7 @@ const mono = "font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em]
  * The one freelance call to action, used everywhere: a primary button (book a call), a
  * secondary outlined button (opens the project brief form), the expectation line and a small Telegram link.
  * The Freelance section also shows the three-step strip and the services link above the buttons.
- * `dark` is for dark surfaces (the footer): the primary fills stone and the secondary is outlined stone.
+ * `dark` is for dark surfaces (the footer): the primary is lime and the secondary is outlined stone.
  */
 export function FreelanceCta({
   dark = false,
@@ -41,7 +41,7 @@ export function FreelanceCta({
       )}
 
       <div className={`flex flex-wrap items-center gap-3 ${showSteps || showServicesLink ? "mt-6" : ""}`}>
-        <ButtonLink href={links.bookCall} variant={dark ? "stone" : "coal"} {...newTab}>
+        <ButtonLink href={links.bookCall} variant={dark ? "lime" : "coal"} {...newTab}>
           {c.primary}
         </ButtonLink>
         <BriefButton variant={dark ? "outline-stone" : "outline"} />

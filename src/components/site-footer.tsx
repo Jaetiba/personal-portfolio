@@ -69,7 +69,7 @@ export function SiteFooter() {
         {/* Revealed on its own: it sits well below the footer's top edge. */}
         <RevealSection as="div" className="mt-16 border-t border-stone/15 pt-12 md:mt-24 md:pt-16">
           <p data-reveal className="text-balance font-serif text-[2.75rem] font-light leading-[1.02] tracking-[-0.025em] sm:text-6xl lg:text-[5.5rem]">
-            Let&rsquo;s build something worth showing off
+            Let&rsquo;s build something <span className="text-lime">worth showing off</span>
           </p>
           <div className="mt-10">
             <FreelanceCta dark />

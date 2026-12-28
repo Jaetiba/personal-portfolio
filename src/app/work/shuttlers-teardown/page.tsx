@@ -35,10 +35,14 @@ export default function ShuttlersTeardownCaseStudy() {
   return (
     <CaseStudyPage
       slug="shuttlers-teardown"
+      cover="shuttlers"
       eyebrow="Mobility UX"
       title="What should a bus app say when it can’t tell where the bus is?"
       meta={META}
-      hero={{ src: hero, alt: BEFORE_AFTER_ALT }}
+      hero={{
+        src: hero,
+        alt: "Animation: a green LED bus sign reads 8 min, changes to 7–9 min, breaks into static as the signal is lost, and returns with a 7:50 rebooking.",
+      }}
       question="How do you keep a rider informed when the app can’t tell where the bus is?"
       evidenceRequired
       problemExtra={

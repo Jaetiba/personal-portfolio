@@ -45,7 +45,7 @@ function useActiveSection(ids: string[], enabled: boolean) {
 }
 
 /**
- * One coal marker under the desktop nav that glides between items (transform
+ * One lime marker behind the desktop nav that glides between items (transform
  * only: translateX and scaleX, 260ms ease-out). It rests under the current item,
  * follows hover and keyboard focus, and returns on leave. With no current item
  * (over the hero, say) it fades out instead. Reduced motion: no sliding, a 120ms fade.
@@ -134,7 +134,7 @@ export function NavLinks({ variant }: { variant: "desktop" | "mobile" }) {
       <li
         ref={marker}
         aria-hidden
-        className="pointer-events-none absolute top-full left-0 mt-0.5 h-0.5 w-[100px] origin-left bg-coal opacity-0 transition-[transform,opacity] duration-[260ms] ease-out motion-reduce:transition-opacity motion-reduce:duration-[120ms]"
+        className="pointer-events-none absolute bottom-0 left-0 -z-10 h-[0.6em] w-[100px] origin-left bg-lime opacity-0 transition-[transform,opacity] duration-[260ms] ease-out motion-reduce:transition-opacity motion-reduce:duration-[120ms]"
       />
     </>
   );

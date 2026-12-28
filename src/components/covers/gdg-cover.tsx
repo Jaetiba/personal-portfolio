@@ -149,11 +149,12 @@ function build(q: (s: string) => Element[]) {
 }
 
 export function GdgCover({ className = "", label }: { className?: string; label?: string }) {
-  const ref = useCoverTimeline(build);
+  const ref = useCoverTimeline<SVGSVGElement>(build);
   const id = useId().replace(/:/g, "");
   return (
     <svg
       ref={ref}
+      data-cover
       viewBox="0 0 1200 900"
       preserveAspectRatio="xMidYMid slice"
       className={`block size-full ${className}`}

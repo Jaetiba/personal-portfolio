@@ -18,7 +18,7 @@ export function SiteHeader({ progress = false }: { progress?: boolean }) {
         </Link>
 
         <nav aria-label="Primary" className="hidden md:block">
-          <ul className="relative flex items-center gap-8 text-sm">
+          <ul className="relative isolate flex items-center gap-8 text-sm">
             <NavLinks variant="desktop" />
           </ul>
         </nav>
@@ -29,7 +29,7 @@ export function SiteHeader({ progress = false }: { progress?: boolean }) {
               View resume
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
-            <EmailLink align="end" className={buttonClass()}>
+            <EmailLink align="end" className={buttonClass("lime")}>
               Contact
             </EmailLink>
           </div>
@@ -45,7 +45,7 @@ export function SiteHeader({ progress = false }: { progress?: boolean }) {
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
             <div className="mt-4">
-              <EmailLink align="end" className={buttonClass("coal", "w-full")}>
+              <EmailLink align="end" className={buttonClass("lime", "w-full")}>
                 Contact
               </EmailLink>
             </div>

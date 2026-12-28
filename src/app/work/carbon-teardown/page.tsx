@@ -38,12 +38,13 @@ export default function CarbonTeardownCaseStudy() {
   return (
     <CaseStudyPage
       slug="carbon-teardown"
+      cover="carbon"
       eyebrow="Fintech UX"
       title="Redesigning Carbon’s loan dashboard so a limit cut explains itself."
       meta={META}
       hero={{
         src: hero,
-        alt: "Carbon’s loan dashboard on a purple background: the before screen labelled “Before UX” beside the after screen labelled “After UX”.",
+        alt: "Animation: the 1 in a poster-size 4,100 topples out of the frame, leaving 4,000. Two tapes cross it: Repaid 4 days late, and Pay on time to recover it. Then the 1 returns.",
       }}
       question="How do you turn a loan limit cut from a silent penalty into something a borrower can actually trust?"
       evidenceRequired
