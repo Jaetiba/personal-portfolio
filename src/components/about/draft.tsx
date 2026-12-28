@@ -8,13 +8,13 @@ export const filled = (value: string | null | undefined) => Boolean(value?.trim(
 export function Field({ value, className = "", children }: { value: string; className?: string; children?: (v: string) => ReactNode }) {
   if (filled(value)) return <>{children ? children(value) : <p className={className}>{value}</p>}</>;
   if (!SHOW_DRAFTS) return null;
-  return <p className="border border-dashed border-burgundy/50 bg-paper px-3 py-2 font-mono text-xs text-burgundy">[Draft: write this yourself]</p>;
+  return <p className="border border-dashed border-coal/50 bg-paper px-3 py-2 font-mono text-xs text-coal">[Draft: write this yourself]</p>;
 }
 
 /** Dev-only placeholder for a whole list or photo slot. */
 export function DraftBlock({ text = "[Draft: write this yourself]" }: { text?: string }) {
   if (!SHOW_DRAFTS) return null;
-  return <p className="border border-dashed border-burgundy/50 bg-paper p-5 font-mono text-xs text-burgundy">{text}</p>;
+  return <p className="border border-dashed border-coal/50 bg-paper p-5 font-mono text-xs text-coal">{text}</p>;
 }
 
 /** A page section: hidden in production unless `show`, always shown in dev so drafts are visible. */
@@ -22,7 +22,7 @@ export function AboutSection({ id, title, show, children }: { id: string; title:
   if (!show && !SHOW_DRAFTS) return null;
   return (
     <RevealSection id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-16 pt-24">
-      <h2 id={`${id}-heading`} data-reveal className="font-serif text-3xl font-light tracking-[-0.015em] text-burgundy md:text-4xl">
+      <h2 id={`${id}-heading`} data-reveal className="font-serif text-3xl font-light tracking-[-0.015em] text-coal md:text-4xl">
         {title}
       </h2>
       <div className="mt-10">{children}</div>

@@ -12,7 +12,7 @@ import { links, newTab } from "@/content/site";
 export const metadata: Metadata = pageMetadata({
   title: "Services & Process | Nifemi Adetiba",
   description:
-    "Websites and product design for startups, with a clear process from framing the problem to shipping and learning.",
+    "Websites and product design for startups and growing businesses, from framing the problem to shipping and learning.",
   path: "/services",
 });
 
@@ -21,14 +21,14 @@ export default function ServicesPage() {
     <div id="top">
       <SiteHeader />
       <main id="main-content" data-cursor="on-light" tabIndex={-1} className="focus:outline-none">
-        <RevealSection as="header" className="bg-cream">
+        <RevealSection as="header" className="bg-stone">
           <Container className="pt-20 pb-8 md:pt-24">
-            <h1 data-reveal className="font-serif text-4xl font-light tracking-[-0.02em] text-burgundy md:text-6xl">
+            <h1 data-reveal className="font-serif text-4xl font-light tracking-[-0.02em] text-coal md:text-6xl">
               Services &amp; process
             </h1>
             <p className="mt-4 max-w-2xl text-muted">
-              For founders and teams who need a website or product design done well. Here is what I do and how
-              a project runs.
+              For founders, teams and business owners who need a website or product design done well. Here is
+              what I do and how a project runs.
             </p>
             <div className="mt-8">
               <FreelanceCta />
@@ -37,9 +37,9 @@ export default function ServicesPage() {
         </RevealSection>
         <CapabilityFlow />
         <HowIWork />
-        <section className="bg-cream">
+        <section className="bg-stone">
           <Container className="py-16 md:py-20">
-            <p className="max-w-xl font-serif text-2xl font-light text-burgundy md:text-3xl">
+            <p className="max-w-xl font-serif text-2xl font-light text-coal md:text-3xl">
               Hiring for a role instead?
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-6">

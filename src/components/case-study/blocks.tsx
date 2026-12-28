@@ -44,7 +44,7 @@ export function CaseTitle({ className = "", children }: { className?: string; ch
   return (
     <h2
       data-reveal
-      className={`font-serif text-[1.75rem] font-light leading-[1.4] tracking-[-0.01em] text-burgundy md:text-[2rem] ${className}`}
+      className={`font-serif text-[1.75rem] font-light leading-[1.4] tracking-[-0.01em] text-coal md:text-[2rem] ${className}`}
     >
       {children}
     </h2>
@@ -55,8 +55,8 @@ export function CaseTitle({ className = "", children }: { className?: string; ch
 export function CaseCard({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <h3 className="font-serif text-[1.5rem] leading-[1.25] font-light text-burgundy in-data-[cursor=on-dark]:text-cream">{title}</h3>
-      <div className="mt-5 text-[0.9375rem] leading-relaxed text-ink in-data-[cursor=on-dark]:text-cream">{children}</div>
+      <h3 className="font-serif text-[1.5rem] leading-[1.25] font-light text-coal in-data-[cursor=on-dark]:text-stone">{title}</h3>
+      <div className="mt-5 text-[0.9375rem] leading-relaxed text-ink in-data-[cursor=on-dark]:text-stone">{children}</div>
     </div>
   );
 }
@@ -68,8 +68,8 @@ export const SHOW_DRAFTS = process.env.NODE_ENV !== "production";
 export function DraftNote({ prompts }: { prompts: string[] }) {
   if (!SHOW_DRAFTS) return null;
   return (
-    <div className="mt-6 border border-dashed border-burgundy/50 bg-paper p-5 text-sm text-ink">
-      <p className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-burgundy">
+    <div className="mt-6 border border-dashed border-coal/50 bg-paper p-5 text-sm text-ink">
+      <p className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-coal">
         Draft note. Visible in dev only, hidden in production.
       </p>
       <ul className="mt-3 list-disc space-y-1.5 pl-5">

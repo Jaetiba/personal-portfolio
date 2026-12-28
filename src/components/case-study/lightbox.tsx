@@ -67,7 +67,7 @@ export function ZoomImage({
       onClick={() => window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: id }))}
       aria-haspopup="dialog"
       data-zoom="Expand"
-      className={`group relative block w-full cursor-zoom-in overflow-hidden border border-burgundy text-left ${className}`}
+      className={`group relative block w-full cursor-zoom-in overflow-hidden border border-coal text-left ${className}`}
     >
       {cover ? (
         <span ref={media} className={`relative block aspect-[4/3] w-full ${zoom}`}>
@@ -84,7 +84,7 @@ export function ZoomImage({
           className={`h-auto w-full ${zoom}`}
         />
       )}
-      <span className="pointer-events-none absolute right-2 bottom-2 inline-flex items-center gap-1 bg-burgundy px-2 py-1 font-mono text-[0.625rem] text-cream">
+      <span className="pointer-events-none absolute right-2 bottom-2 inline-flex items-center gap-1 bg-coal px-2 py-1 font-mono text-[0.625rem] text-stone">
         Click to enlarge
         <ArrowUpRight
           aria-hidden
@@ -333,7 +333,7 @@ export function LightboxHost() {
   const item = session.items[index];
   const layerClass = "absolute top-0 left-0 max-w-none cursor-zoom-out select-none will-change-transform";
   const iconButton =
-    "pointer-events-auto flex size-11 cursor-pointer items-center justify-center rounded-full text-cream transition-colors duration-150 hover:bg-cream/15";
+    "pointer-events-auto flex size-11 cursor-pointer items-center justify-center rounded-full text-stone transition-colors duration-150 hover:bg-stone/15";
   return (
     <div
       ref={root}
@@ -343,8 +343,8 @@ export function LightboxHost() {
       data-cursor="on-dark"
       className="fixed inset-0 z-[180]"
     >
-      {/* Solid dark burgundy at 0.94: no cream, no blur, nothing light behind it to tint it. */}
-      <div ref={backdrop} data-zoom="Close" onClick={close} className="absolute inset-0 bg-burgundy-deep opacity-0" />
+      {/* Solid dark coal at 0.94: no stone, no blur, nothing light behind it to tint it. */}
+      <div ref={backdrop} data-zoom="Close" onClick={close} className="absolute inset-0 bg-coal-deep opacity-0" />
       {[0, 1].map((slot) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -377,11 +377,11 @@ export function LightboxHost() {
       </div>
 
       <div ref={ui} className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 px-16 pb-4 text-center">
-        <p id={titleId} className="line-clamp-2 max-w-2xl text-[0.8125rem] leading-snug text-cream/85">
+        <p id={titleId} className="line-clamp-2 max-w-2xl text-[0.8125rem] leading-snug text-stone/85">
           {item.alt}
         </p>
         {many && (
-          <p aria-live="polite" className="font-mono text-[0.6875rem] font-medium tracking-[0.08em] text-cream">
+          <p aria-live="polite" className="font-mono text-[0.6875rem] font-medium tracking-[0.08em] text-stone">
             {pad(index + 1)} / {pad(session.items.length)}
           </p>
         )}

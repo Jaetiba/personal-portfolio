@@ -46,7 +46,7 @@ export function DohertyButton({ open }: { open: boolean }) {
           }}
           data-cursor={dark ? "on-light" : "on-dark"}
           className={`${tip === "fading" ? "doherty-tip-out" : "doherty-tip"} pointer-events-none inline-flex h-7 items-center gap-1.5 rounded-full px-3 text-xs font-medium whitespace-nowrap shadow-[0_2px_10px_rgb(28_20_23/0.2)] ${
-            dark ? "bg-cream text-burgundy" : "bg-burgundy text-cream"
+            dark ? "bg-stone text-coal" : "bg-coal text-stone"
           }`}
         >
           <Mustache aria-hidden className="size-4" strokeWidth={1.5} />
@@ -61,7 +61,7 @@ export function DohertyButton({ open }: { open: boolean }) {
       >
         <span
           ref={shell}
-          className="flex h-11 min-w-11 origin-bottom-right items-center rounded-full bg-burgundy text-cream ring-[1.5px] ring-cream shadow-[0_2px_12px_rgb(0_0_0/0.35)] transition-colors group-hover:bg-burgundy-deep group-focus-visible:bg-burgundy-deep"
+          className="flex h-11 min-w-11 origin-bottom-right items-center rounded-full bg-coal text-stone ring-[1.5px] ring-stone shadow-[0_2px_12px_rgb(0_0_0/0.35)] transition-colors group-hover:bg-lime group-hover:text-coal group-focus-visible:bg-lime group-focus-visible:text-coal"
         >
           <span className="flex size-11 shrink-0 items-center justify-center">
             <Mustache aria-hidden className="size-6" strokeWidth={1.5} />

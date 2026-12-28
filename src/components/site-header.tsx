@@ -11,7 +11,7 @@ const textLink = "link-draw inline-flex items-center whitespace-nowrap text-sm t
 /** `progress` adds the reading-progress line on the header's bottom edge (case study pages). */
 export function SiteHeader({ progress = false }: { progress?: boolean }) {
   return (
-    <header data-track-location="header" data-cursor="on-light" className="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur">
+    <header data-track-location="header" data-cursor="on-light" className="sticky top-0 z-40 border-b border-line bg-stone/95 backdrop-blur">
       <Container className="flex h-16 items-center justify-between gap-6">
         <Link href="/#top" className="inline-flex items-center whitespace-nowrap font-serif text-lg pointer-coarse:min-h-11 tracking-tight text-ink">
           Nifemi Adetiba
@@ -45,7 +45,7 @@ export function SiteHeader({ progress = false }: { progress?: boolean }) {
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
             <div className="mt-4">
-              <EmailLink align="end" className={buttonClass("burgundy", "w-full")}>
+              <EmailLink align="end" className={buttonClass("coal", "w-full")}>
                 Contact
               </EmailLink>
             </div>

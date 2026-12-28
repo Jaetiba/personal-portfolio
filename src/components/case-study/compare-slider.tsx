@@ -117,7 +117,7 @@ export function CompareSlider({
   };
 
   const tag =
-    "pointer-events-none absolute top-0 z-10 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-burgundy";
+    "pointer-events-none absolute top-0 z-10 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-coal";
   return (
     // The clip wrapper keeps the translated handle layer from widening the page. Its 20px side padding leaves room for
     // the grip, which sits half outside the slider at the 0 and 100 ends, so nothing visible is cut.
@@ -145,7 +145,7 @@ export function CompareSlider({
         </div>
 
         <div ref={handleLayer} className="pointer-events-none absolute inset-0 will-change-transform">
-          <div className="absolute inset-y-0 left-0 w-[1.5px] -translate-x-1/2 bg-burgundy" />
+          <div className="absolute inset-y-0 left-0 w-[1.5px] -translate-x-1/2 bg-coal" />
           <div
             ref={grip}
             role="slider"
@@ -156,7 +156,7 @@ export function CompareSlider({
             aria-valuemax={100}
             aria-valuenow={50}
             onKeyDown={onKeyDown}
-            className="pointer-events-auto absolute top-1/2 left-0 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-burgundy text-cream shadow-[0_2px_10px_rgb(28_20_23/0.25)]"
+            className="pointer-events-auto absolute top-1/2 left-0 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-coal text-stone shadow-[0_2px_10px_rgb(28_20_23/0.25)]"
           >
             <ChevronLeft aria-hidden className="-mr-1 size-3.5" strokeWidth={1.75} />
             <ChevronRight aria-hidden className="-ml-1 size-3.5" strokeWidth={1.75} />

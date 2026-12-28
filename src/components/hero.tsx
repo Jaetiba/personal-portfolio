@@ -31,13 +31,13 @@ export function Hero() {
   }, []);
 
   return (
-    <section ref={root} id="hero" data-cursor="on-dark" className="bg-burgundy text-cream">
+    <section ref={root} id="hero" data-cursor="on-light" className="border-b border-line bg-stone text-coal">
       <Container className="py-14 md:py-[72px] lg:py-[100px]">
         {heroEyebrow ? (
-          <p data-reveal-block="kicker" className="text-sm text-cream/85">{heroEyebrow}</p>
+          <p data-reveal-block="kicker" className="text-sm text-muted">{heroEyebrow}</p>
         ) : (
           SHOW_DRAFTS && (
-            <p className="text-sm text-cream/60">[Draft, dev only: fill heroEyebrow in src/content/home.ts]</p>
+            <p className="text-sm text-stone/60">[Draft, dev only: fill heroEyebrow in src/content/home.ts]</p>
           )
         )}
         <h1
@@ -45,18 +45,18 @@ export function Hero() {
           data-reveal
           className="mt-6 max-w-4xl font-serif text-[clamp(1.875rem,8vw,2.5rem)] font-light leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-[4rem]"
         >
-          I turn confusing money moments into screens people{" "}
+          I design websites and products people{" "}
           <span className="trust-underline">trust</span>.
         </h1>
-        <p data-reveal-block="meta" className="mt-6 max-w-xl text-base text-cream/80 md:text-lg">
-          I&rsquo;m Nifemi, a product designer and founder of Retour, a fintech
-          speeding up airline refunds. I design the flows, and I help decide
-          what gets built.
+        <p data-reveal-block="meta" className="mt-6 max-w-xl text-base text-muted md:text-lg">
+          I&rsquo;m Nifemi, a product designer who can build. My work covers real
+          estate, transport, delivery, finance and community products. I design
+          the flows, and I help decide what gets built.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
           <ButtonLink
             href="/#selected-works"
-            variant="cream"
+            variant="coal"
             onClick={(e) => {
               if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
               const section = document.getElementById("selected-works");
@@ -90,7 +90,7 @@ export function Hero() {
           >
             View work
           </ButtonLink>
-          <ArrowLink href={links.resume} {...newTab} className="text-cream">
+          <ArrowLink href={links.resume} {...newTab} className="text-ink">
             Resume
           </ArrowLink>
         </div>

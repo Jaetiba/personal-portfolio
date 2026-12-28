@@ -21,12 +21,12 @@ const connect: FooterLink[] = [
   { label: "Resume (PDF)", href: links.resume, newTab: true },
 ];
 
-const footerLink = "link-draw inline-flex items-center text-cream/85 pointer-coarse:min-h-11 pointer-coarse:min-w-11 transition-colors hover:text-cream";
+const footerLink = "link-draw inline-flex items-center text-stone/85 pointer-coarse:min-h-11 pointer-coarse:min-w-11 transition-colors hover:text-stone";
 
 function LinkColumn({ title, items }: { title: string; items: FooterLink[] }) {
   return (
     <nav aria-labelledby={`footer-${title}`}>
-      <Eyebrow id={`footer-${title}`} className="text-cream/50">
+      <Eyebrow id={`footer-${title}`} className="text-stone/50">
         {title}
       </Eyebrow>
       <ul className="mt-4 space-y-2.5 text-sm pointer-coarse:mt-2 pointer-coarse:space-y-0">
@@ -53,12 +53,12 @@ function LinkColumn({ title, items }: { title: string; items: FooterLink[] }) {
 
 export function SiteFooter() {
   return (
-    <footer data-track-location="footer" data-cursor="on-dark" className="bg-night text-cream">
+    <footer data-track-location="footer" data-cursor="on-dark" className="bg-night text-stone">
       <Container className="pt-20 md:pt-24">
         <div className="grid gap-12 md:grid-cols-3">
           <div>
             <p className="font-serif text-lg">Nifemi Adetiba</p>
-            <p className="mt-3 max-w-60 text-sm text-cream/70">
+            <p className="mt-3 max-w-60 text-sm text-stone/70">
               Product designer building for founders and teams.
             </p>
           </div>
@@ -67,7 +67,7 @@ export function SiteFooter() {
         </div>
 
         {/* Revealed on its own: it sits well below the footer's top edge. */}
-        <RevealSection as="div" className="mt-16 border-t border-cream/15 pt-12 md:mt-24 md:pt-16">
+        <RevealSection as="div" className="mt-16 border-t border-stone/15 pt-12 md:mt-24 md:pt-16">
           <p data-reveal className="text-balance font-serif text-[2.75rem] font-light leading-[1.02] tracking-[-0.025em] sm:text-6xl lg:text-[5.5rem]">
             Let&rsquo;s build something worth showing off
           </p>
@@ -76,9 +76,9 @@ export function SiteFooter() {
           </div>
         </RevealSection>
 
-        <div className="mt-10 flex items-center justify-between pt-8 pb-24 font-mono text-[11px] uppercase tracking-[0.14em] text-cream/50">
+        <div className="mt-10 flex items-center justify-between pt-8 pb-24 font-mono text-[11px] uppercase tracking-[0.14em] text-stone/50">
           <p>&copy; 2026 Nifemi Adetiba.</p>
-          <a href="#top" className="inline-flex items-center gap-1.5 transition-colors hover:text-cream pointer-coarse:min-h-11">
+          <a href="#top" className="inline-flex items-center gap-1.5 transition-colors hover:text-stone pointer-coarse:min-h-11">
             Back to top
             <ArrowUp aria-hidden className="size-3" strokeWidth={1.5} />
           </a>

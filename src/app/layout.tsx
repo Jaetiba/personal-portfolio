@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Fraunces, JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import Script from "next/script";
 import { Analytics } from "@/components/analytics";
@@ -13,24 +12,25 @@ import { motionCssVars } from "@/lib/motion";
 import { pageMetadata, SITE_URL } from "@/lib/site-metadata";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  axes: ["opsz", "SOFT"],
+/** Headlines. One weight only, so headings never fake a bold. */
+const gloock = localFont({
+  variable: "--font-gloock",
+  src: "./fonts/Gloock-Regular.woff2",
+  weight: "400",
 });
 
-const generalSans = localFont({
-  variable: "--font-general-sans",
-  src: [
-    { path: "./fonts/GeneralSans-Regular.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/GeneralSans-Medium.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/GeneralSans-Semibold.woff2", weight: "600", style: "normal" },
-  ],
+/** Body text and small headings. */
+const hostGrotesk = localFont({
+  variable: "--font-host-grotesk",
+  src: "./fonts/HostGrotesk-Variable.woff2",
+  weight: "300 800",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+/** Labels. */
+const jetbrainsMono = localFont({
   variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
+  src: "./fonts/JetBrainsMono-Variable.woff2",
+  weight: "100 800",
 });
 
 export const metadata: Metadata = {
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Nifemi Adetiba | Product Designer",
     description:
-      "Nifemi Adetiba is a fintech product designer who turns confusing money moments into screens people trust. Founder of Retour.",
+      "Nifemi Adetiba is a product designer who creates websites and products people trust, across real estate, transport, delivery, finance and communities.",
     path: "/",
   }),
 };
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       style={motionCssVars}
-      className={`${fraunces.variable} ${generalSans.variable} ${jetbrainsMono.variable} antialiased`}
+      className={`${gloock.variable} ${hostGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
     >
       <head>
         <noscript>
@@ -61,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body data-cursor="on-light" className="min-h-full">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:bg-paper focus:px-4 focus:py-3 focus:text-sm focus:font-medium focus:text-burgundy"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:bg-paper focus:px-4 focus:py-3 focus:text-sm focus:font-medium focus:text-coal"
         >
           Skip to main content
         </a>

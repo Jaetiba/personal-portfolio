@@ -40,6 +40,11 @@ const BY_PATH: Record<string, DohertySuggestions> = {
       "How did you approach the trust problem?",
     ],
   },
+  "/work/gdg-website": {
+    placeholder: "Ask about this project...",
+    starters: ["Tell me about this project", "Why design for laptops before phones?", "What did the student interviews show?"],
+    followUps: ["Why skip Figma mockups?", "What was his role on this?", "How does the partner page work?"],
+  },
   "/work/carbon-teardown": {
     placeholder: "Ask about this project...",
     starters: [

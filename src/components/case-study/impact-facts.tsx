@@ -91,7 +91,7 @@ export function ImpactFacts({ facts }: { facts: Fact[] }) {
         <div key={numeral} className="py-8 md:px-8 md:py-10 md:first:pl-0 md:last:pr-0">
           <p
             {...(count !== undefined ? { "data-count": count, "data-suffix": numeral.replace(/\d+/, "") } : {})}
-            className="relative font-serif text-[3.5rem] leading-none font-light tracking-[-0.02em] text-burgundy tabular-nums in-data-[cursor=on-dark]:text-cream md:text-[4.5rem]"
+            className="relative font-serif text-[3.5rem] leading-none font-light tracking-[-0.02em] text-coal tabular-nums in-data-[cursor=on-dark]:text-stone md:text-[4.5rem]"
           >
             <span data-real>{numeral}</span>
             {count !== undefined && (

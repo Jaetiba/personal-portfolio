@@ -60,7 +60,7 @@ function Paragraphs({ lines }: { lines: string[] }) {
 
 function Bullets({ items }: { items: ReactNode[] }) {
   return (
-    <ul className="mt-4 list-disc space-y-3 pl-6 text-[1.0625rem] leading-[1.7] text-ink marker:text-burgundy">
+    <ul className="mt-4 list-disc space-y-3 pl-6 text-[1.0625rem] leading-[1.7] text-ink marker:text-coal">
       {items.map((item, i) => (
         <li key={i}>{item}</li>
       ))}
@@ -85,7 +85,7 @@ export function ProductCaseStudyPage({ slug, eyebrow, title, meta, hero }: Props
 
         <main id="main-content" data-cursor="on-light" tabIndex={-1} className="min-w-0 focus:outline-none">
           <RevealSection as="header" data-spy-for="overview" className="pt-6 lg:pt-14">
-            <h1 data-reveal className="max-w-3xl font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-burgundy sm:text-5xl lg:text-[4rem]">
+            <h1 data-reveal className="max-w-3xl font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-coal sm:text-5xl lg:text-[4rem]">
               {title}
             </h1>
 
@@ -114,7 +114,7 @@ export function ProductCaseStudyPage({ slug, eyebrow, title, meta, hero }: Props
               quality={90}
               unoptimized
               sizes="(min-width: 1024px) 912px, 100vw"
-              className="mt-8 h-auto w-full border border-burgundy"
+              className="mt-8 h-auto w-full border border-coal"
             />
           </RevealSection>
 

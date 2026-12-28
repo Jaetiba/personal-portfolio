@@ -17,7 +17,7 @@ const subscribe = (cb: () => void) => {
  * its last cell across the remaining columns. Under 768px each row stacks with its labels.
  */
 export function CaseTable({ headers, rows, caption }: CaseTableData & { caption: string }) {
-  // Rows are focusable only in the side-by-side layout, where the row focus effect (a burgundy
+  // Rows are focusable only in the side-by-side layout, where the row focus effect (a coal
   // bar, other rows dimmed) exists. The stacked mobile layout skips it entirely.
   const wide = useSyncExternalStore(
     subscribe,
@@ -26,7 +26,7 @@ export function CaseTable({ headers, rows, caption }: CaseTableData & { caption:
   );
   return (
     <div data-reveal-block="block" className="mt-8">
-      <table className="case-table w-full border-collapse text-left text-[0.9375rem] leading-relaxed text-ink in-data-[cursor=on-dark]:text-cream max-md:block">
+      <table className="case-table w-full border-collapse text-left text-[0.9375rem] leading-relaxed text-ink in-data-[cursor=on-dark]:text-stone max-md:block">
         <caption className="sr-only">{caption}</caption>
         <thead className="max-md:sr-only">
           <tr>

@@ -1,13 +1,13 @@
 /**
  * The "new project brief" notification email: an HTML part (table layout, inline styles, system fonts, so it holds up in
  * Gmail, Apple Mail and Outlook, light or dark) and the plain text part. Colors are the site's tokens, hardcoded
- * because email clients do not read CSS variables: cream #f7f3ea, paper #fbf9f4, burgundy #5c1a2e, ink #1c1417,
- * muted #6b6164, line #e4ddd0.
+ * because email clients do not read CSS variables: stone #efeeeb, paper #fafaf8, coal #1e1e1e, ink #1e1e1e,
+ * muted #57554f, line #dcdad5.
  */
 
 export type Brief = { name: string; email: string; building: string; audience: string; timeline: string; budget: string };
 
-const C = { cream: "#f7f3ea", paper: "#fbf9f4", burgundy: "#5c1a2e", ink: "#1c1417", muted: "#6b6164", line: "#e4ddd0" };
+const C = { stone: "#efeeeb", paper: "#fafaf8", coal: "#1e1e1e", ink: "#1e1e1e", muted: "#57554f", line: "#dcdad5" };
 const SERIF = "Georgia, 'Times New Roman', serif";
 const SANS = "Inter, Helvetica, Arial, sans-serif";
 
@@ -70,7 +70,7 @@ function receivedAt(date: Date) {
   return `${parts.weekday} ${parts.day} ${parts.month} ${parts.year} at ${parts.hour}:${parts.minute} WAT`;
 }
 
-const label = `font-family:${SANS};font-size:11px;line-height:16px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:${C.burgundy};`;
+const label = `font-family:${SANS};font-size:11px;line-height:16px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:${C.coal};`;
 
 /** One row of the compact grid: a small label and the answer, or "Not provided" in muted grey. */
 function gridRow(name: string, value: string, last = false) {
@@ -79,15 +79,15 @@ function gridRow(name: string, value: string, last = false) {
     : `<span style="color:${C.muted};">Not provided</span>`;
   const border = last ? "" : `border-bottom:1px solid ${C.line};`;
   return `<tr>
-<td width="120" valign="top" bgcolor="${C.cream}" style="background-color:${C.cream};${border}padding:12px 12px 12px 0;font-family:${SANS};font-size:12px;line-height:20px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:${C.muted};">${esc(name)}</td>
-<td valign="top" bgcolor="${C.cream}" style="background-color:${C.cream};${border}padding:12px 0;font-family:${SANS};font-size:15px;line-height:22px;">${answer}</td>
+<td width="120" valign="top" bgcolor="${C.stone}" style="background-color:${C.stone};${border}padding:12px 12px 12px 0;font-family:${SANS};font-size:12px;line-height:20px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:${C.muted};">${esc(name)}</td>
+<td valign="top" bgcolor="${C.stone}" style="background-color:${C.stone};${border}padding:12px 0;font-family:${SANS};font-size:15px;line-height:22px;">${answer}</td>
 </tr>`;
 }
 
 export function briefHtml(brief: Brief, now = new Date()) {
   const firstName = brief.name.split(/\s+/)[0] || brief.name;
   const mailto = `mailto:${encodeURIComponent(brief.email).replace(/%40/g, "@")}?subject=${encodeURIComponent("Re: your project brief")}`;
-  const cell = (extra: string) => `bgcolor="${C.cream}" style="background-color:${C.cream};${extra}"`;
+  const cell = (extra: string) => `bgcolor="${C.stone}" style="background-color:${C.stone};${extra}"`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -107,16 +107,16 @@ export function briefHtml(brief: Brief, now = new Date()) {
 <tr>
 <td ${cell("padding:32px 28px 8px 28px;")}>
 <div style="${label}">New project brief</div>
-<h1 style="margin:10px 0 0 0;font-family:${SERIF};font-size:28px;line-height:34px;font-weight:normal;color:${C.burgundy};">${esc(brief.name)} sent you a brief</h1>
+<h1 style="margin:10px 0 0 0;font-family:${SERIF};font-size:28px;line-height:34px;font-weight:normal;color:${C.coal};">${esc(brief.name)} sent you a brief</h1>
 </td>
 </tr>
 <tr>
 <td ${cell("padding:20px 28px 0 28px;")}>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 <tr>
-<td bgcolor="${C.paper}" style="background-color:${C.paper};border:1px solid ${C.line};border-left:3px solid ${C.burgundy};padding:14px 16px;font-family:${SANS};font-size:15px;line-height:24px;color:${C.ink};">
+<td bgcolor="${C.paper}" style="background-color:${C.paper};border:1px solid ${C.line};border-left:3px solid ${C.coal};padding:14px 16px;font-family:${SANS};font-size:15px;line-height:24px;color:${C.ink};">
 <span style="color:${C.muted};">Name</span>&nbsp;&nbsp;<strong style="font-weight:600;color:${C.ink};">${esc(brief.name)}</strong><br>
-<span style="color:${C.muted};">Email</span>&nbsp;&nbsp;<a href="${esc(mailto.split("?")[0])}" style="color:${C.burgundy};text-decoration:underline;">${esc(brief.email)}</a>
+<span style="color:${C.muted};">Email</span>&nbsp;&nbsp;<a href="${esc(mailto.split("?")[0])}" style="color:${C.coal};text-decoration:underline;">${esc(brief.email)}</a>
 </td>
 </tr>
 </table>
@@ -130,7 +130,7 @@ export function briefHtml(brief: Brief, now = new Date()) {
 </tr>
 <tr>
 <td ${cell("padding:28px 28px 0 28px;")}>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.cream}" style="background-color:${C.cream};border-top:1px solid ${C.line};">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.stone}" style="background-color:${C.stone};border-top:1px solid ${C.line};">
 ${gridRow("Who is it for?", brief.audience)}
 ${gridRow("Timeline", brief.timeline)}
 ${gridRow("Budget range", brief.budget, true)}
@@ -141,8 +141,8 @@ ${gridRow("Budget range", brief.budget, true)}
 <td ${cell("padding:28px 28px 8px 28px;")}>
 <table role="presentation" cellpadding="0" cellspacing="0" border="0">
 <tr>
-<td bgcolor="${C.burgundy}" style="background-color:${C.burgundy};border-radius:3px;">
-<a href="${esc(mailto)}" style="display:inline-block;padding:13px 22px;font-family:${SANS};font-size:15px;line-height:20px;font-weight:600;color:${C.cream};text-decoration:none;">Reply to ${esc(firstName)}</a>
+<td bgcolor="${C.coal}" style="background-color:${C.coal};border-radius:3px;">
+<a href="${esc(mailto)}" style="display:inline-block;padding:13px 22px;font-family:${SANS};font-size:15px;line-height:20px;font-weight:600;color:${C.stone};text-decoration:none;">Reply to ${esc(firstName)}</a>
 </td>
 </tr>
 </table>

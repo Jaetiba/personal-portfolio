@@ -1,9 +1,11 @@
 import type { StaticImageData } from "next/image";
 import { aboutHasContent } from "./about";
 import { caseStudyOrder } from "./home";
+import type { CoverName } from "@/components/covers/project-cover";
 
 import shuttlersPreview from "@/assets/work/shuttlers/shuttlers-redesign-1.png";
 import zenvyraPreview from "@/assets/work/Hero-Zenyra.png";
+import gdgPreview from "@/assets/work/gdg/home.webp";
 import carbonPreview from "@/assets/work/carbon/carbon-redesign.png";
 import hslPreview from "@/assets/work/HSL-Hero-Light.png";
 import retourPreview from "@/assets/work/Retour-Preview.png";
@@ -54,6 +56,8 @@ export type Project = {
   /** Tailwind aspect-ratio class; varies to create the staggered grid. */
   aspect: string;
   image?: StaticImageData;
+  /** An animated cover, shown instead of `image`. */
+  cover?: CoverName;
   /** How the image fills the card tile; "contain" keeps a logo from being cropped. Defaults to cover. */
   fit?: "cover" | "contain";
   /** Accessible description of the card image. Defaults to empty (decorative). */
@@ -80,10 +84,23 @@ export const projects: Project[] = [
     tag: "Proptech · Trust & Verification",
     teaser: "How do you get strangers to trust an agent they've never met?",
     href: "/work/zenvyra",
-    tone: "bg-[#ece8df]",
+    tone: "bg-[#e3e1dc]",
     toneText: "text-ink",
     aspect: "aspect-[7/5]",
     image: zenvyraPreview,
+    cover: "zenvyra",
+  },
+  {
+    slug: "gdg-website",
+    name: "GDG on Campus CU",
+    tag: "Community · Website",
+    teaser: "How do you give a community of 120 students a front door?",
+    href: "/work/gdg-website",
+    tone: "bg-[#f2f2f2]",
+    toneText: "text-ink",
+    aspect: "aspect-[7/5]",
+    image: gdgPreview,
+    cover: "gdg",
   },
   {
     slug: "carbon-teardown",

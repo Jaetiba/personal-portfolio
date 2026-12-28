@@ -11,6 +11,7 @@ import { CaseStudySidebar, type CaseStudySection } from "./case-study-sidebar";
 import { CaseSummary } from "./case-summary";
 import { Decision, isCompleteDecision } from "./decision";
 import { ImpactFacts } from "./impact-facts";
+import { CoverToggle, ProjectCover, type CoverName } from "../covers/project-cover";
 
 export type CaseScreen = {
   id: string;
@@ -26,6 +27,8 @@ type Props = {
   title: string;
   meta: { label: string; value: string[] }[];
   hero: { src: StaticImageData; alt: string };
+  /** An animated cover, shown instead of the hero image. `hero.alt` describes it. */
+  cover?: CoverName;
   /** The one-line question under "Overview". */
   question: string;
   screens: CaseScreen[];
@@ -37,7 +40,7 @@ type Props = {
   evidenceRequired?: boolean;
 };
 
-const screenFrame = "border border-burgundy";
+const screenFrame = "border border-coal";
 // Clips a trailing hero element so it rises into view like the headline's words.
 const revealMask = "-mb-[0.12em] overflow-clip pb-[0.12em]";
 const filled = (lines: string[]) => lines.some((line) => line.trim());
@@ -58,7 +61,7 @@ function Paragraphs({ lines }: { lines: string[] }) {
 function Linkified({ text }: { text: string }) {
   return text.split(/(https?:\/\/\S+)/).map((part, i) =>
     /^https?:\/\//.test(part) ? (
-      <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="break-all text-burgundy underline underline-offset-2">
+      <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="break-all text-coal underline underline-offset-2">
         {part}
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
@@ -70,11 +73,11 @@ function Linkified({ text }: { text: string }) {
 
 function DraftBlock({ text = DRAFT }: { text?: string }) {
   if (!SHOW_DRAFTS) return null;
-  return <p className="mt-6 border border-dashed border-burgundy/50 bg-paper p-5 font-mono text-xs text-burgundy">{text}</p>;
+  return <p className="mt-6 border border-dashed border-coal/50 bg-paper p-5 font-mono text-xs text-coal">{text}</p>;
 }
 
 /** Shared case study layout: Context, Problem, Constraints, Decisions, Rejection states, Final screens, Outcome, What I would do differently. */
-export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, screens, screensExtra, problemExtra, evidenceRequired }: Props) {
+export function CaseStudyPage({ slug, eyebrow, title, meta, hero, cover, question, screens, screensExtra, problemExtra, evidenceRequired }: Props) {
   const c = caseStudies[slug];
   const decisions = SHOW_DRAFTS ? c.decisions : c.decisions.filter(isCompleteDecision);
   const changes = c.changes ?? [];
@@ -112,16 +115,16 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
 
         <main id="main-content" data-cursor="on-light" tabIndex={-1} className="min-w-0 focus:outline-none">
           <RevealSection as="header" data-spy-for="overview" className="pt-6 lg:pt-14">
-            <h1 data-reveal className="max-w-3xl font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-burgundy sm:text-5xl lg:text-[4rem]">
+            <h1 data-reveal className="max-w-3xl font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-coal sm:text-5xl lg:text-[4rem]">
               {title}
             </h1>
             {c.status.trim() ? (
-              <p data-cursor="on-dark" className="mt-6 inline-block rounded-full bg-burgundy px-4 py-2 font-mono text-[0.625rem] font-medium text-cream sm:text-[0.6875rem]">
+              <p data-cursor="on-dark" className="mt-6 inline-block rounded-full bg-coal px-4 py-2 font-mono text-[0.625rem] font-medium text-stone sm:text-[0.6875rem]">
                 {c.status}
               </p>
             ) : (
               SHOW_DRAFTS && (
-                <p className="mt-6 inline-block rounded-full border border-dashed border-burgundy/60 px-4 py-2 font-mono text-[0.625rem] text-burgundy sm:text-[0.6875rem]">
+                <p className="mt-6 inline-block rounded-full border border-dashed border-coal/60 px-4 py-2 font-mono text-[0.625rem] text-coal sm:text-[0.6875rem]">
                   [Draft: set status (live, waitlist, concept) in src/content/case-studies.ts]
                 </p>
               )
@@ -144,6 +147,12 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
               </dl>
             </div>
 
+            {cover ? (
+              <div data-reveal-block="cover" className={`relative mt-8 aspect-[4/3] w-full overflow-hidden sm:aspect-[3/2] ${screenFrame}`}>
+                <ProjectCover name={cover} label={hero.alt} />
+                <CoverToggle />
+              </div>
+            ) : (
             <Image
               src={hero.src}
               alt={hero.alt}
@@ -154,6 +163,7 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
               sizes="(min-width: 1024px) 912px, 100vw"
               className={`mt-8 h-auto w-full ${screenFrame}`}
             />
+            )}
           </RevealSection>
 
           <CaseSummary slug={slug} />
@@ -172,7 +182,7 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
             <CaseSection id="problem" title="Problem">
               {filled(c.problem) ? <Paragraphs lines={c.problem} /> : <DraftBlock />}
               {evidenceRequired && (
-                <div className="mt-8 border-l-2 border-burgundy pl-5">
+                <div className="mt-8 border-l-2 border-coal pl-5">
                   <p className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">Evidence</p>
                   {hasEvidence(slug) ? (
                     <>
@@ -196,8 +206,8 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
               {quotes.length > 0 && (
                 <ul className={`${c.quotesLabel ? "mt-4" : "mt-8"} grid gap-x-12 gap-y-10 md:grid-cols-2`}>
                   {quotes.map((q) => (
-                    <li key={q.name + q.date} className="border-l-2 border-burgundy pl-6">
-                      <blockquote className="font-serif text-xl font-light leading-snug text-burgundy">“{q.text}”</blockquote>
+                    <li key={q.name + q.date} className="border-l-2 border-coal pl-6">
+                      <blockquote className="font-serif text-xl font-light leading-snug text-coal">“{q.text}”</blockquote>
                       <p className="mt-4 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">
                         {q.name} · {q.store} · {q.date}
                       </p>
@@ -265,7 +275,7 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, question, scre
                   >
                     {media}
                     <figcaption className={side ? "" : "mt-6"}>
-                      <h3 data-reveal className="font-serif text-2xl font-light leading-[1.4] text-burgundy">
+                      <h3 data-reveal className="font-serif text-2xl font-light leading-[1.4] text-coal">
                         {screenTitle}
                       </h3>
                       {caption ? (

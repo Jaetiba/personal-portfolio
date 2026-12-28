@@ -5,7 +5,7 @@ import { buttonClass } from "../ui";
 export function CaseFooter() {
   return (
     <section aria-labelledby="case-footer-heading" className="border-t border-line pt-12 pb-20">
-      <p id="case-footer-heading" className="font-serif text-2xl font-light text-burgundy">
+      <p id="case-footer-heading" className="font-serif text-2xl font-light text-coal">
         Want to talk?
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">

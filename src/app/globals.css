@@ -2,18 +2,20 @@
 
 @theme {
   /* Palette */
-  --color-burgundy: #5c1a2e;
-  --color-burgundy-deep: #4a1424;
-  --color-cream: #f7f3ea;
-  --color-paper: #fbf9f4;
-  --color-ink: #1c1417;
-  --color-muted: #6b6164;
-  --color-line: #e4ddd0;
-  --color-night: #0f0d0e;
+  --color-coal: #1e1e1e;
+  --color-coal-deep: #141413;
+  --color-stone: #efeeeb;
+  --color-paper: #fafaf8;
+  --color-ink: #1e1e1e;
+  --color-muted: #57554f;
+  --color-line: #dcdad5;
+  --color-night: #141413;
+  /* The accent. Interaction only: hover, focus on dark, selection. Never a resting colour. */
+  --color-lime: #cff35b;
 
   /* Type */
-  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-gloock), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-host-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -30,42 +32,32 @@ html {
 /* Keyboard focus ring for every focusable element. In the base layer so a
    component can still opt out with a utility when it draws its own indicator
    (e.g. the chat input's wrapper). The colour flips on dark backgrounds; the
-   later rule wins inside a cream card that sits on a dark section. */
+   later rule wins inside a stone card that sits on a dark section. */
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--color-burgundy);
+    outline: 2px solid var(--color-coal);
     outline-offset: 2px;
   }
-  :where(.bg-burgundy, .bg-night) :focus-visible {
-    outline-color: var(--color-cream);
+  :where(.bg-coal, .bg-night) :focus-visible {
+    outline-color: var(--color-lime);
   }
-  :where(.bg-cream, .bg-paper) :focus-visible {
-    outline-color: var(--color-burgundy);
+  :where(.bg-stone, .bg-paper) :focus-visible {
+    outline-color: var(--color-coal);
   }
 }
 
 body {
-  background: var(--color-cream);
+  background: var(--color-stone);
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
 
 /* Reveals (headings and blocks) are handled by script (PageReveal): the server HTML is always fully visible. */
 
-/* Selection colours follow the nearest [data-cursor] surface: cream on burgundy,
-   burgundy on cream. Custom properties inherit into ::selection, so the closest
-   marker wins even when a dark card sits inside a light page. */
-[data-cursor="on-dark"] {
-  --selection-bg: var(--color-cream);
-  --selection-fg: var(--color-burgundy);
-}
-[data-cursor="on-light"] {
-  --selection-bg: var(--color-burgundy);
-  --selection-fg: var(--color-cream);
-}
+/* Selected text is lime with coal letters on every surface. */
 ::selection {
-  background: var(--selection-bg, var(--color-burgundy));
-  color: var(--selection-fg, var(--color-cream));
+  background: var(--color-lime);
+  color: var(--color-coal);
 }
 
 /* The underline under "trust" in the hero headline draws left to right once the
@@ -95,7 +87,7 @@ body {
 }
 
 /* Hairlines for case study blocks and tables: the same line colour as the Impact section on
-   light surfaces, cream at 20 percent on dark ones. Custom properties inherit, so the nearest
+   light surfaces, stone at 20 percent on dark ones. Custom properties inherit, so the nearest
    [data-cursor] marker wins. */
 :root {
   --hairline: var(--color-line);
@@ -104,7 +96,7 @@ body {
   --hairline: var(--color-line);
 }
 [data-cursor="on-dark"] {
-  --hairline: color-mix(in srgb, var(--color-cream) 20%, transparent);
+  --hairline: color-mix(in srgb, var(--color-stone) 20%, transparent);
 }
 
 /* Link underline: draws left to right on hover and keyboard focus (260ms), retracts to the
@@ -141,9 +133,24 @@ body {
 [data-card] .link-draw::after {
   display: none;
 }
+/* A thin lime line would vanish on stone, so on light surfaces the underline is a lime marker behind the words.
+   On dark surfaces it is a lime line. */
+[data-cursor="on-light"] .link-draw {
+  isolation: isolate;
+}
+[data-cursor="on-light"] .link-draw::after {
+  z-index: -1;
+  bottom: 0.05em;
+  height: 0.5em;
+  background: var(--color-lime);
+}
+[data-cursor="on-dark"] .link-draw::after {
+  height: 2px;
+  background: var(--color-lime);
+}
 
 /* Case study tables, side-by-side layout only: the hovered or keyboard-focused row gets a 2px
-   burgundy bar on its left edge that grows from the middle (180ms), and the other rows dim to
+   coal bar on its left edge that grows from the middle (180ms), and the other rows dim to
    55% (150ms). The bar lives in the row's first cell, so no text moves. Touch screens skip the
    dimming and show just the bar on tap. Reduced motion: the bar appears without growing. */
 @media (min-width: 768px) {
@@ -161,7 +168,7 @@ body {
     bottom: 0;
     left: 0;
     width: 2px;
-    background: var(--color-burgundy);
+    background: var(--color-coal);
     transform: scaleY(0);
     transform-origin: center;
     transition: transform 180ms ease-out;
@@ -190,7 +197,7 @@ body {
 }
 
 /* Buttons: a fill rises from the bottom on hover (220ms, clip-path) and the label colour follows.
-   Burgundy buttons fill cream, cream buttons fill burgundy. The 1px outline keeps the button
+   Every button fills lime with coal text. The 1px outline keeps the button
    visible once filled; it yields to the focus ring. Press scales to 0.97. */
 .btn-fill {
   position: relative;
@@ -212,57 +219,57 @@ body {
 .btn-fill:active {
   transform: scale(0.97);
 }
-.btn-fill-burgundy {
-  --btn-fill: var(--color-cream);
-  background: var(--color-burgundy);
-  color: var(--color-cream);
+.btn-fill-coal {
+  --btn-fill: var(--color-lime);
+  background: var(--color-coal);
+  color: var(--color-stone);
 }
-.btn-fill-cream {
-  --btn-fill: var(--color-burgundy);
-  background: var(--color-cream);
-  color: var(--color-burgundy);
+.btn-fill-stone {
+  --btn-fill: var(--color-lime);
+  background: var(--color-stone);
+  color: var(--color-coal);
 }
 .btn-fill-outline {
-  --btn-fill: var(--color-burgundy);
+  --btn-fill: var(--color-lime);
   background: transparent;
-  color: var(--color-burgundy);
+  color: var(--color-coal);
 }
-.btn-fill-outline-cream {
-  --btn-fill: var(--color-cream);
+.btn-fill-outline-stone {
+  --btn-fill: var(--color-lime);
   background: transparent;
-  color: var(--color-cream);
+  color: var(--color-stone);
 }
 .btn-fill-outline:not(:focus-visible) {
-  outline: 1px solid var(--color-burgundy);
+  outline: 1px solid var(--color-coal);
   outline-offset: -1px;
 }
-.btn-fill-outline-cream:not(:focus-visible) {
-  outline: 1px solid var(--color-cream);
+.btn-fill-outline-stone:not(:focus-visible) {
+  outline: 1px solid var(--color-stone);
   outline-offset: -1px;
 }
-.btn-fill-burgundy:not(:focus-visible) {
-  outline: 1px solid var(--color-burgundy);
+.btn-fill-coal:not(:focus-visible) {
+  outline: 1px solid var(--color-coal);
   outline-offset: -1px;
 }
-.btn-fill-cream:not(:focus-visible) {
-  outline: 1px solid var(--color-cream);
+.btn-fill-stone:not(:focus-visible) {
+  outline: 1px solid var(--color-stone);
   outline-offset: -1px;
 }
 @media (hover: hover) {
   .btn-fill:hover::before {
     clip-path: inset(0 0 0 0);
   }
-  .btn-fill-burgundy:hover {
-    color: var(--color-burgundy);
+  .btn-fill-coal:hover {
+    color: var(--color-coal);
   }
-  .btn-fill-cream:hover {
-    color: var(--color-cream);
+  .btn-fill-stone:hover {
+    color: var(--color-coal);
   }
   .btn-fill-outline:hover {
-    color: var(--color-cream);
+    color: var(--color-coal);
   }
-  .btn-fill-outline-cream:hover {
-    color: var(--color-burgundy);
+  .btn-fill-outline-stone:hover {
+    color: var(--color-coal);
   }
 }
 

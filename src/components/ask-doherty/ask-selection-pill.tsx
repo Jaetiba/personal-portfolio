@@ -307,8 +307,8 @@ export function AskSelectionPill() {
 
   if (!mounted || !shown) return null;
 
-  const tone = shown.dark ? "bg-cream text-burgundy" : "bg-burgundy text-cream";
-  const ringTone = shown.dark ? "border-cream" : "border-burgundy";
+  const tone = shown.dark ? "bg-stone text-coal" : "bg-coal text-stone";
+  const ringTone = shown.dark ? "border-stone" : "border-coal";
   return (
     <div ref={outer} className="pointer-events-none fixed top-0 left-0 z-[120]">
       {/* One soft ring behind the pill on arrival, in the pill's colour. */}

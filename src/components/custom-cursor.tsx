@@ -20,6 +20,7 @@ function modeFor(el: Element | null): Mode {
   if (!el) return "default";
   if (el.closest('textarea, select, [contenteditable=""], [contenteditable="true"], input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="range"])')) return "text";
   if (el.closest('[aria-label^="Ask Doherty"]')) return "doherty";
+  if (el.closest("[data-cover-toggle]")) return "link";
   if (el.closest("[data-card]")) return "card";
   if (el.closest("[data-cursor-drag]")) return "drag";
   if (el.closest("[data-cursor-copy]")) return "copy";
@@ -31,16 +32,16 @@ function modeFor(el: Element | null): Mode {
 }
 
 type Rgb = [number, number, number];
-// The two palette colours the cursor can take (the site's --color-cream and --color-burgundy tokens).
-const CREAM: Rgb = [247, 243, 234];
-const BURGUNDY: Rgb = [92, 26, 46];
+// The two palette colours the cursor can take (the site's --color-stone and --color-coal tokens).
+const STONE: Rgb = [239, 238, 235];
+const COAL: Rgb = [30, 30, 30];
 /** Below this contrast against the surface, the opposite-colour outline is the cue that keeps the cursor visible. */
 const MIN_CONTRAST = 3;
 
-/** Cream on dark surfaces, burgundy on light ones, from the nearest [data-cursor] marker. Light when unmarked. */
+/** Stone on dark surfaces, coal on light ones, from the nearest [data-cursor] marker. Light when unmarked. */
 function toneFor(el: Element | null) {
   const marker = el?.closest("[data-cursor]")?.getAttribute("data-cursor");
-  return marker === "on-dark" ? "cream" : "burgundy";
+  return marker === "on-dark" ? "stone" : "coal";
 }
 
 const luminance = ([r, g, b]: Rgb) => {
@@ -99,7 +100,7 @@ function surfaceUnder(el: Element): Rgb | null {
 }
 
 function composite(layers: [number, number, number, number][]): Rgb {
-  let out: Rgb = [...CREAM]; // the page's own background, if nothing opaque is found
+  let out: Rgb = [...STONE]; // the page's own background, if nothing opaque is found
   for (let i = layers.length - 1; i >= 0; i--) {
     const [r, g, b, a] = layers[i];
     out = [out[0] * (1 - a) + r * a, out[1] * (1 - a) + g * a, out[2] * (1 - a) + b * a];
@@ -113,7 +114,7 @@ function composite(layers: [number, number, number, number][]): Rgb {
  * through React state. Colour comes from explicit data-cursor markers
  * ("on-dark" or "on-light"), set as a CSS variable, never from blending. The
  * ring's stroke stays 1px at every size (non-scaling stroke). On a case study
- * card the ring becomes a burgundy disc with a cream "View"; text fields keep
+ * card the ring becomes a coal disc with a stone "View"; text fields keep
  * the native cursor.
  */
 export function CustomCursor() {
@@ -197,14 +198,14 @@ export function CustomCursor() {
 
     // The main stroke is whichever palette colour has more contrast with what is painted under the pointer; the
     // outline (--cursor-edge) is always the other one, so the cursor shows on any surface, mid-tones and pictures too.
-    const setTone = (main: "cream" | "burgundy", ratio: number) => {
+    const setTone = (main: "stone" | "coal", ratio: number) => {
       const r = root.current;
       if (!r) return;
       r.dataset.ratio = ratio.toFixed(1);
       r.dataset.low = String(ratio > 0 && ratio < MIN_CONTRAST); // mid-tone surface: the outline is the visibility cue
       if (main === tone) return;
       tone = main;
-      const [color, edge] = main === "cream" ? ["var(--color-cream)", "var(--color-burgundy)"] : ["var(--color-burgundy)", "var(--color-cream)"];
+      const [color, edge] = main === "stone" ? ["var(--color-stone)", "var(--color-coal)"] : ["var(--color-coal)", "var(--color-stone)"];
       r.style.setProperty("--cursor-color", color);
       r.style.setProperty("--cursor-edge", edge);
       // The pill is filled with the cursor colour, so its text takes the opposite one.
@@ -218,8 +219,8 @@ export function CustomCursor() {
       const onBackdrop = rect && (tx < rect.left || tx > rect.right || ty < rect.top || ty > rect.bottom);
       const surface = onBackdrop ? null : surfaceUnder(target);
       if (!surface) return setTone(toneFor(target), 0);
-      const [forCream, forBurgundy] = [contrast(CREAM, surface), contrast(BURGUNDY, surface)];
-      setTone(forCream > forBurgundy ? "cream" : "burgundy", Math.max(forCream, forBurgundy));
+      const [forStone, forCoal] = [contrast(STONE, surface), contrast(COAL, surface)];
+      setTone(forStone > forCoal ? "stone" : "coal", Math.max(forStone, forCoal));
     };
 
     const onMove = (e: PointerEvent) => {
@@ -318,7 +319,7 @@ export function CustomCursor() {
       ref={root}
       popover="manual"
       aria-hidden
-      style={{ "--cursor-color": "var(--color-burgundy)", "--cursor-edge": "var(--color-cream)" } as React.CSSProperties}
+      style={{ "--cursor-color": "var(--color-coal)", "--cursor-edge": "var(--color-stone)" } as React.CSSProperties}
       // A popover's default box (centered, padded, bordered) is reset: this wrapper only carries the cursor layers.
       className="pointer-events-none fixed inset-auto top-0 left-0 m-0 size-0 overflow-visible border-0 bg-transparent p-0"
     >
@@ -345,7 +346,7 @@ export function CustomCursor() {
             strokeWidth="1"
             vectorEffect="non-scaling-stroke"
             data-fill="false"
-            className="fill-transparent stroke-(--cursor-edge) transition-colors duration-150 motion-reduce:transition-none data-[fill=true]:stroke-burgundy"
+            className="fill-transparent stroke-(--cursor-edge) transition-colors duration-150 motion-reduce:transition-none data-[fill=true]:stroke-lime"
           />
           <circle
             ref={circle}
@@ -355,12 +356,12 @@ export function CustomCursor() {
             strokeWidth="1"
             vectorEffect="non-scaling-stroke"
             data-fill="false"
-            className="fill-transparent stroke-(--cursor-color) transition-colors duration-150 motion-reduce:transition-none data-[fill=true]:fill-burgundy data-[fill=true]:stroke-cream"
+            className="fill-transparent stroke-(--cursor-color) transition-colors duration-150 motion-reduce:transition-none data-[fill=true]:fill-lime data-[fill=true]:stroke-coal"
           />
         </svg>
         <span
           ref={label}
-          className="absolute top-0 left-0 -ml-[28px] -mt-[28px] flex size-[56px] items-center justify-center font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-cream opacity-0"
+          className="absolute top-0 left-0 -ml-[28px] -mt-[28px] flex size-[56px] items-center justify-center font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-coal opacity-0"
         >
           View
         </span>
