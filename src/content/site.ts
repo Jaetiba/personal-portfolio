@@ -17,10 +17,10 @@ import loopPreview from "@/assets/work/loop/loop-logo-green.png";
 export const emailAddress = "nadetiba@gmail.com";
 
 /**
- * The one resume PDF (public/Nifemi_Adetiba_Resume.pdf). Every resume link reads this. The ?v= query
+ * The one resume PDF (public/Nifemi_Adetiba_CV.pdf). Every resume link reads this. The ?v= query
  * busts browser and CDN caches: change it whenever the PDF is replaced.
  */
-export const resumePath = "/Nifemi_Adetiba_Resume.pdf?v=20261112";
+export const resumePath = "/Nifemi_Adetiba_CV.pdf?v=20261228";
 
 export const links = {
   bookCall: "https://calendly.com/nadetiba/30min",
