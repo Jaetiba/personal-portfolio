@@ -206,9 +206,10 @@ const MEMBERS: Member[] = [
           <rect x="-56" y="-162" width="112" height="140" rx="54" fill={BLUE} />
           <Eyes y={-108} gap={18} size={12} />
           <circle cx="26" cy="-108" r="20" fill="none" stroke={COAL} strokeWidth="5" />
-          <path d="M44 -100C54 -84 50 -64 42 -54" fill="none" stroke={COAL} strokeWidth="3" strokeLinecap="round" />
-          <Moustache y={-74}>
-            <Mirror><path d="M3 0C9 7 24 8 34 -7" fill="none" stroke={COAL} strokeWidth="7" strokeLinecap="round" /></Mirror>
+          <path d="M46 -100C55 -88 54 -64 47 -50" fill="none" stroke={COAL} strokeWidth="3" strokeLinecap="round" />
+          {/* Waxed to a point at each end, and clear of the monocle above it. */}
+          <Moustache y={-66}>
+            <Mirror><path d="M0 -5C5 -12 15 -11 22 -5C28 0 34 -4 38 -14C41 1 31 11 18 10C10 9 4 6 0 2Z" fill={COAL} stroke={COAL} strokeWidth="1.5" strokeLinejoin="round" /></Mirror>
           </Moustache>
           <path d="M-48 -70L-74 -58" stroke={BLUE} strokeWidth="18" strokeLinecap="round" />
           <path d="M-76 6V-58A11 11 0 0 1 -98 -58" fill="none" stroke={COAL} strokeWidth="7" strokeLinecap="round" />

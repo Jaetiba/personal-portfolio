@@ -47,7 +47,7 @@ function useActiveSection(ids: string[], enabled: boolean) {
 /**
  * One lime marker behind the desktop nav that glides between items (transform
  * only: translateX and scaleX, 260ms ease-out). It rests under the current item,
- * follows keyboard focus, and returns on leave. Hover belongs to the cursor's ink. With no current item
+ * follows hover and keyboard focus, and returns on leave. With no current item
  * (over the hero, say) it fades out instead. Reduced motion: no sliding, a 120ms fade.
  */
 function useNavMarker(deps: unknown[]) {
@@ -86,8 +86,8 @@ function useNavMarker(deps: unknown[]) {
 
   return {
     marker,
-    onFocus: (e: { currentTarget: HTMLElement }) => moveTo(e.currentTarget.querySelector("a")),
-    onBlur: () => moveTo(currentLink()),
+    onEnter: (e: { currentTarget: HTMLElement }) => moveTo(e.currentTarget.querySelector("a")),
+    onLeave: () => moveTo(currentLink()),
   };
 }
 
@@ -99,7 +99,7 @@ export function NavLinks({ variant }: { variant: "desktop" | "mobile" }) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const activeSection = useActiveSection(sectionIds, isHome);
-  const { marker, onFocus, onBlur } = useNavMarker([pathname, activeSection, variant]);
+  const { marker, onEnter, onLeave } = useNavMarker([pathname, activeSection, variant]);
 
   const items = navItems.map((item) => {
     const id = sectionId(item.href);
@@ -111,7 +111,7 @@ export function NavLinks({ variant }: { variant: "desktop" | "mobile" }) {
         : pathname.startsWith("/work") && id === "selected-works" && "page";
 
     return (
-      <li key={item.href} onFocus={onFocus} onBlur={onBlur}>
+      <li key={item.href} onPointerEnter={onEnter} onFocus={onEnter} onPointerLeave={onLeave} onBlur={onLeave}>
         <Link
           href={item.href}
           aria-current={current || undefined}

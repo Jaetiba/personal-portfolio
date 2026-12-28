@@ -217,8 +217,7 @@ body {
   }
 }
 
-/* Buttons: the fill spreads from where the pointer came in (320ms, clip-path; from the bottom without a mouse) and
-   the label colour follows.
+/* Buttons: a fill rises from the bottom on hover (220ms, clip-path) and the label colour follows.
    Every button fills lime with coal text, and a lime one fills coal with lime text. The 1px outline keeps the button
    visible once filled; it yields to the focus ring. Press scales to 0.97. */
 .btn-fill {
@@ -235,8 +234,8 @@ body {
   inset: 0;
   z-index: -1;
   background: var(--btn-fill);
-  clip-path: circle(0 at var(--ink-x, 50%) var(--ink-y, 100%));
-  transition: clip-path 320ms var(--motion-ease);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path var(--motion-hover) var(--motion-ease);
 }
 .btn-fill:active {
   transform: scale(0.97);
@@ -284,7 +283,7 @@ body {
 }
 @media (hover: hover) {
   .btn-fill:hover::before {
-    clip-path: circle(142% at var(--ink-x, 50%) var(--ink-y, 100%));
+    clip-path: inset(0 0 0 0);
   }
   .btn-fill-lime:hover {
     color: var(--color-lime);
@@ -518,104 +517,86 @@ html.has-custom-cursor:not(.cursor-top-layer) dialog[open] * {
   }
 }
 
-/* The cursor (see CustomCursor): a dot, and the lime ink that runs out of it into whatever can be clicked. */
-.ink {
+/* The cursor itself (see CustomCursor): a small square, a caret over text, a labelled rectangle over a project.
+   Always dark on light and light on dark. Lime is kept for highlights. */
+.cursor-mover {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 200;
-  box-sizing: border-box;
-  pointer-events: none;
-  visibility: hidden;
-  background: var(--color-lime);
-  /* Real highlighter ink: words stay dark on light, and turn lime on dark. */
-  mix-blend-mode: darken;
-}
-.ink[data-on="true"] {
-  visibility: visible;
-}
-/* Under the dock, so a framed project never draws over it. */
-.ink:is([data-kind="frame"], [data-kind="grip"]) {
-  z-index: 30;
-  background: none;
-  border: 5px solid var(--color-lime);
-  mix-blend-mode: normal;
-}
-.ink:is([data-kind="pool"], [data-kind="grip"]) {
-  border-radius: 50%;
-}
-/* A page transition photographs the page; the ink stays out of the picture. */
-:root[data-vt] .ink {
-  visibility: hidden;
-}
-
-.ink-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
   opacity: 0;
   transition: opacity 120ms;
 }
-.ink-dot[data-shown="true"] {
+.cursor-mover[data-shown="true"] {
   opacity: 1;
 }
-.ink-dot span {
+.cursor-shape {
+  --w: 9px;
+  --h: 9px;
+  --fill: var(--color-coal);
+  --edge: var(--color-stone);
   position: absolute;
-  top: -5px;
-  left: -5px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--color-coal);
+  top: calc(var(--h) / -2);
+  left: calc(var(--w) / -2);
+  width: var(--w);
+  height: var(--h);
+  overflow: hidden;
+  background: var(--fill);
+  /* The thin edge keeps it visible on any colour, pictures included. */
+  box-shadow: 0 0 0 1px var(--edge);
   transition:
-    scale 160ms ease-out,
-    background-color 120ms;
+    top 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    left 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 160ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    scale 120ms ease-out,
+    opacity 120ms;
 }
-.ink-dot[data-tone="light"] span {
-  background: var(--color-stone);
+.cursor-shape[data-tone="light"] {
+  --fill: var(--color-stone);
+  --edge: var(--color-coal);
 }
-/* The ink has all run out into the words or the button, so there is no dot left to cover them. */
-.ink-dot:is([data-kind="line"], [data-kind="fill"], [data-kind="field"]) span {
-  scale: 0;
+.cursor-shape[data-mode="text"] {
+  --w: 2px;
+  --h: var(--cursor-caret, 20px);
+  box-shadow: none;
 }
-/* Over pictures and in dialogs the dot is lime with a dark edge, which shows on any colour. */
-.ink-dot:is([data-kind="frame"], [data-kind="grip"], [data-kind="tap"], [data-kind="pool"]) span {
-  background: var(--color-lime);
-  box-shadow: 0 0 0 1.5px var(--color-coal);
+.cursor-shape[data-mode="word"] {
+  --w: var(--cursor-word, 0px);
+  --h: 30px;
+  --fill: var(--color-coal);
+  left: -5px;
+  box-shadow: none;
 }
-.ink-dot[data-pressed="true"]:is([data-kind="none"], [data-kind="frame"], [data-kind="tap"], [data-kind="pool"]) span {
-  scale: 0.7;
+/* Near the right edge of the screen it opens to the left. */
+.cursor-shape[data-mode="word"][data-side="left"] {
+  left: calc(5px - var(--w));
 }
-.ink-dot[data-kind="close"] span {
-  top: -16px;
-  left: -16px;
-  width: 32px;
-  height: 32px;
-  background: var(--color-lime);
+.cursor-shape[data-mode="hidden"] {
+  opacity: 0;
 }
-.ink-dot[data-kind="close"] span::before,
-.ink-dot[data-kind="close"] span::after {
-  content: "";
+.cursor-shape[data-pressed="true"] {
+  scale: 0.9;
+}
+.cursor-word {
   position: absolute;
-  top: 15px;
-  left: 9px;
-  width: 14px;
-  height: 2px;
-  background: var(--color-coal);
-  rotate: 45deg;
+  top: 0;
+  left: 0;
+  padding: 0 11px;
+  font: 500 13px/30px var(--font-sans);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--color-stone);
+  opacity: 0;
+  transition: opacity 100ms;
 }
-.ink-dot[data-kind="close"] span::after {
-  rotate: -45deg;
-}
-/* The ink draws link highlights itself, so the built-in ones only serve touch and the keyboard. */
-@media (hover: hover) {
-  .has-custom-cursor .link-draw:hover:not(:focus-visible)::after {
-    transform: scaleX(0);
-  }
+.cursor-shape[data-mode="word"] .cursor-word {
+  opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
-  .ink-dot,
-  .ink-dot span {
+  .cursor-mover,
+  .cursor-shape,
+  .cursor-word {
     transition: none;
   }
 }
