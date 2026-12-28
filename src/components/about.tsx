@@ -33,12 +33,12 @@ export function About() {
             About Nifemi
           </h2>
           <p className="mt-5 max-w-3xl leading-relaxed text-muted">
-            I&rsquo;m a Computer Science undergraduate at Covenant University and a
-            freelance product designer, currently focused on fintech UX, product
-            strategy, and financial analysis. I&rsquo;ve shipped work for startups
-            and founders, from real estate proptech to QA tooling, and I&rsquo;m
-            building toward a career at the intersection of design, product, and
-            data.
+            I&rsquo;m a product designer working with startups, founders and growing
+            businesses. I design websites and products, help decide what&rsquo;s worth
+            building, and can build the site too. I co-founded Skafold, a web design
+            studio that shipped 5+ client products across healthcare, non-profit,
+            manufacturing and retail. I&rsquo;m also the founder of Retour, a refund
+            management product for merchants.
           </p>
 
           {howIUseAi.length > 0 && (

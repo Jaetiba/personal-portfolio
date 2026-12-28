@@ -12,7 +12,7 @@ import { links, newTab } from "@/content/site";
 export const metadata: Metadata = pageMetadata({
   title: "Services & Process | Nifemi Adetiba",
   description:
-    "Websites and product design for startups, with a clear process from framing the problem to shipping and learning.",
+    "Websites and product design for startups and growing businesses, from framing the problem to shipping and learning.",
   path: "/services",
 });
 
@@ -27,8 +27,8 @@ export default function ServicesPage() {
               Services &amp; process
             </h1>
             <p className="mt-4 max-w-2xl text-muted">
-              For founders and teams who need a website or product design done well. Here is what I do and how
-              a project runs.
+              For founders, teams and business owners who need a website or product design done well. Here is what
+              I do and how a project runs.
             </p>
             <div className="mt-8">
               <FreelanceCta />

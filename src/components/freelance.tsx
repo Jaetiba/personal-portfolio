@@ -10,7 +10,8 @@ export function Freelance() {
           Freelance
         </h2>
         <p className="mt-4 max-w-xl text-muted">
-          Websites and product design for startups, with a clear process and fast turnaround.
+          Websites and product design for startups and growing businesses, with a clear process and fast
+          turnaround.
         </p>
         <div className="mt-8">
           <FreelanceCta showSteps showServicesLink />

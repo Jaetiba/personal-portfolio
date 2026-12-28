@@ -45,13 +45,13 @@ export function Hero() {
           data-reveal
           className="mt-6 max-w-4xl font-serif text-[clamp(1.875rem,8vw,2.5rem)] font-light leading-[1.08] tracking-[-0.02em] sm:text-5xl lg:text-[4rem]"
         >
-          I turn confusing money moments into screens people{" "}
+          I design websites and products people{" "}
           <span className="trust-underline">trust</span>.
         </h1>
         <p data-reveal-block="meta" className="mt-6 max-w-xl text-base text-cream/80 md:text-lg">
-          I&rsquo;m Nifemi, a product designer and founder of Retour, a fintech
-          speeding up airline refunds. I design the flows, and I help decide
-          what gets built.
+          I&rsquo;m Nifemi, a product designer who can build. My work covers real
+          estate, transport, delivery, finance and community products. I design
+          the flows, and I help decide what gets built.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
           <ButtonLink

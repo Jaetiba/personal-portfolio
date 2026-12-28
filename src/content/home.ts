@@ -4,7 +4,7 @@
  */
 
 /** Small sentence-case line above the hero headline (availability, roles, location). */
-export const heroEyebrow = "Focused on fintech UX, product strategy and financial analysis.";
+export const heroEyebrow = "Product design and websites for startups and growing businesses.";
 
 /**
  * The case study to start with: it leads Selected Works (larger, with a "Start here" label), the
@@ -14,7 +14,7 @@ export const heroEyebrow = "Focused on fintech UX, product strategy and financia
 export const featuredCaseStudy = "zenvyra";
 
 /** Every case study slug. Add a new one here when its page goes live. */
-const caseStudySlugs = ["zenvyra", "shuttlers-teardown", "carbon-teardown", "auratradebot", "loop"];
+const caseStudySlugs = ["zenvyra", "shuttlers-teardown", "loop", "carbon-teardown", "auratradebot"];
 
 /**
  * The one fixed order of the case studies, starting with the featured one. "Next case study" is the

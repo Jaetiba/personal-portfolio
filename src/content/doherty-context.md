@@ -3,7 +3,7 @@
 - Carbon Teardown (fintech UX teardown): "Rated 4.4 on Google Play, yet users kept reporting loan limit cuts with no explanation."
 - Shuttlers Teardown (mobility UX teardown): "What should a bus app say when it can't tell where the bus is?"
 - HSL Hub (startup community dashboard): "Rebuilding a community's home base from the ground up."
-- Retour (founder-led fintech): "What if a flight refund didn't take months to land?"
+- Retour (founder-led): a refund management product for merchants.
 - AURA TradeBot (fintech UX, automated trading): "Designing trust into an automated trading bot." Status: launched, since discontinued by the team.
 
 ## Services & Process
@@ -11,7 +11,7 @@ Capabilities: product direction, data-informed decisions, UX/UI systems, AI-assi
 Process: 1) Frame: clarify users, business goals, constraints, product boundaries. 2) Focus: find the highest-impact problem, decide what matters most. 3) Design: explore, prototype, test the clearest direction. 4) Ship & Learn: collaborate through handoff, read the signals, improve the next decision.
 
 ## About
-Focused on fintech UX, product strategy, and financial analysis; has shipped work for startups and founders, from real estate proptech to QA tooling.
+Designs websites and products for startups, founders and growing businesses, across real estate, transport, delivery, finance and communities.
 Certifications: Google Foundations of UX Design (Coursera, Dec 2025); Start the UX Design Process: Empathize, Define, and Ideate (Coursera, Dec 2025); Microsoft PL-300 Power BI Data Analyst Associate (passed, score 850).
 
 ## Contact
