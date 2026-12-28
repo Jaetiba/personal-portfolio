@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Nifemi Adetiba | Product Designer",
     description:
-      "Nifemi Adetiba is a product designer who creates websites and products people trust, across real estate, transport, delivery, finance and communities.",
+      "Nifemi Adetiba is a product designer who makes complex products easy to use and trust, across real estate, transport, delivery, finance and communities.",
     path: "/",
   }),
 };

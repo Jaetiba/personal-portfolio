@@ -35,12 +35,12 @@ export function Hero() {
           data-reveal
           className="font-serif text-[clamp(2.125rem,9vw,2.75rem)] font-light leading-[1.06] tracking-[-0.02em] sm:text-5xl xl:text-[3.75rem]"
         >
-          I design websites and <br className="hidden sm:block" />
-          products people <span className="trust-underline">trust</span>.
+          I make complex products <br className="hidden sm:block" />
+          easy to use and <span className="trust-underline">trust</span>.
         </h1>
         <p data-reveal-block="meta" className="max-w-xl text-base leading-relaxed text-muted lg:pb-1.5">
-          I&rsquo;m Nifemi, a product designer who can build. My work covers real
-          estate, transport, delivery, finance and communities.
+          I&rsquo;m Nifemi, a product designer who can build. I design websites and
+          products for real estate, transport, delivery, finance and communities.
         </p>
       </Container>
     </section>
