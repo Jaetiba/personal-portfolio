@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { freelanceCta, offers } from "@/content/freelance";
 import { FreelanceCta } from "./freelance-cta";
+import { OfferPrice } from "./offer-price";
 import { RevealSection } from "./reveal-section";
 import { Container } from "./ui";
 
@@ -26,7 +27,9 @@ export function Freelance() {
                 <Link href={`/services#${id}`} className="group block py-7">
                   <span className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                     <span className="offer-name text-2xl font-semibold tracking-tight text-ink md:text-[1.75rem]">{name}</span>
-                    <span className="text-lg font-medium text-ink">{price}</span>
+                    <span className="text-lg font-medium text-ink">
+                      <OfferPrice id={id} price={price} />
+                    </span>
                   </span>
                   <span className="mt-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-muted">
                     <span className="max-w-md leading-relaxed">{summary}</span>

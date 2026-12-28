@@ -11,7 +11,7 @@ export const freelanceCta = {
 export type Offer = {
   id: string;
   name: string;
-  /** The same prices as on contra.com/jaetiba_mmfieswk. Change them in both places. */
+  /** In dollars, the same as on contra.com/jaetiba_mmfieswk. Visitors in Nigeria see naira-rates.ts instead. */
   price: string;
   time: string;
   summary: string;
@@ -51,9 +51,9 @@ export const offers: Offer[] = [
 ];
 
 export const smallerJobs = [
-  { name: "Website review", price: "From $150", time: "3 days", summary: "A recorded walkthrough of your site or app showing what puts people off, with a list of fixes, quick wins first." },
-  { name: "Interaction polish", price: "From $900", time: "1 week", summary: "Motion and small interactions added to a site that works but feels flat." },
-  { name: "Figma to live site", price: "From $30 an hour", time: "For agencies", summary: "Your designs built in Framer or Next.js, under your name if you prefer." },
+  { id: "website-review", name: "Website review", price: "From $150", time: "3 days", summary: "A recorded walkthrough of your site or app showing what puts people off, with a list of fixes, quick wins first." },
+  { id: "interaction-polish", name: "Interaction polish", price: "From $900", time: "1 week", summary: "Motion and small interactions added to a site that works but feels flat." },
+  { id: "figma-to-live", name: "Figma to live site", price: "From $30 an hour", time: "For agencies", summary: "Your designs built in Framer or Next.js, under your name if you prefer." },
 ];
 
 export const processSteps = [
@@ -68,5 +68,4 @@ export const questions = [
   { q: "Who does the work?", a: "I do. One person takes it from the first sketch to the live site, so nothing gets lost between a designer and a developer." },
   { q: "What if I need more than five pages or two flows?", a: "Tell me on the call. I’ll price the extra work in the proposal, so you know the full cost before we start." },
   { q: "How do payments work?", a: "Half upfront and half when it’s done. Website reviews are paid upfront." },
-  { q: "Is your business in Nigeria?", a: "I have separate rates in naira. Ask me for them on the call or in your brief." },
 ];

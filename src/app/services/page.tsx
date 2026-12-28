@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import Link from "next/link";
 import { CoverToggle, ProjectCover } from "@/components/covers/project-cover";
 import { FreelanceCta } from "@/components/freelance-cta";
@@ -8,6 +9,7 @@ import { SiteHeader } from "@/components/site-header";
 import { Container, NewTabHint } from "@/components/ui";
 import { offers, processSteps, questions, smallerJobs } from "@/content/freelance";
 import { links, newTab } from "@/content/site";
+import { localPrices } from "@/lib/region";
 import { pageMetadata } from "@/lib/site-metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -19,7 +21,9 @@ export const metadata: Metadata = pageMetadata({
 const heading = "font-serif text-4xl font-light leading-[1.06] tracking-[-0.02em] text-coal md:text-5xl";
 const textLink = "inline-flex items-center font-medium text-ink underline decoration-lime decoration-[3px] underline-offset-[6px] hover:decoration-coal pointer-coarse:min-h-11";
 
-export default function ServicesPage() {
+/** Rendered per visit, so visitors in Nigeria get naira prices straight away with no flash of dollars. */
+export default async function ServicesPage({ searchParams }: { searchParams: Promise<{ region?: string }> }) {
+  const local = localPrices(await headers(), (await searchParams).region);
   return (
     <div id="top">
       <SiteHeader />
@@ -54,7 +58,7 @@ export default function ServicesPage() {
                   ))}
                 </ul>
                 <div>
-                  <p className="text-2xl font-semibold tracking-tight text-ink">{price}</p>
+                  <p className="text-2xl font-semibold tracking-tight text-ink">{local?.[id] ?? price}</p>
                   <p className="mt-1 text-muted">{time}</p>
                   <p className="mt-6 text-sm text-muted">See it in</p>
                   <Link href={example.href} className={textLink}>
@@ -74,11 +78,11 @@ export default function ServicesPage() {
               </h2>
             </RevealSection>
             <ul className="mt-10 grid gap-x-6 gap-y-10 md:grid-cols-3">
-              {smallerJobs.map(({ name, price, time, summary }) => (
+              {smallerJobs.map(({ id, name, price, time, summary }) => (
                 <li key={name}>
                   <h3 className="text-xl font-semibold tracking-tight text-ink">{name}</h3>
                   <p className="mt-1 text-ink">
-                    {price}
+                    {local?.[id] ?? price}
                     <span className="text-muted">, {time.toLowerCase()}</span>
                   </p>
                   <p className="mt-4 max-w-sm leading-relaxed text-muted">{summary}</p>

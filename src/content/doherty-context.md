@@ -15,7 +15,6 @@ Published starting prices, the same as on his Contra profile. They are starting 
 - Website review: from $150, 3 days, a recorded walkthrough and a prioritised list of fixes.
 - Interaction polish: from $900, 1 week, motion and small interactions on an existing site.
 - Figma to live site, for agencies: from $30 an hour, in Framer or Next.js.
-Businesses in Nigeria can ask for separate naira rates.
 Process: 1) a 30-minute call; 2) a written proposal with scope, price and dates; 3) design in Figma with two rounds of changes; 4) he builds it himself in Framer or code; 5) handover video, plus two weeks of support on full websites.
 
 ## About

@@ -1,5 +1,6 @@
 import { projects } from "@/content/site";
 import { findPassage } from "@/lib/case-study-text";
+import { localPrices } from "@/lib/region";
 import { getSystemPrompt, type Highlight } from "./system-prompt";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
@@ -70,6 +71,14 @@ function errorResponse(status: number, error: string) {
   return Response.json({ error }, { status });
 }
 
+/** Visitors in Nigeria see naira prices on the site, so Doherty gives them the same ones. */
+function pricingNote(headers: Headers) {
+  const prices = localPrices(headers);
+  if (!prices) return "";
+  const list = Object.entries(prices).map(([id, price]) => `- ${id.replaceAll("-", " ")}: ${price}`);
+  return `\n\nThis visitor is in Nigeria, where the site shows prices in naira. Give these starting prices instead of the dollar ones, and don't mention dollar prices:\n${list.join("\n")}`;
+}
+
 /** Converts Groq's OpenAI-style SSE stream into a plain UTF-8 text stream of the reply. */
 function toTextStream(sse: ReadableStream<Uint8Array>) {
   const decoder = new TextDecoder();
@@ -135,7 +144,7 @@ export async function POST(request: Request) {
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         model: MODEL,
-        messages: [{ role: "system", content: await getSystemPrompt(pageProject, highlight) }, ...messages],
+        messages: [{ role: "system", content: (await getSystemPrompt(pageProject, highlight)) + pricingNote(request.headers) }, ...messages],
         stream: true,
         temperature: 0.5,
         // gpt-oss is a reasoning model: keep thinking short and out of the stream.
