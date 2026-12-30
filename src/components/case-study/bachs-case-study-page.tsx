@@ -256,9 +256,9 @@ export function BachsCaseStudyPage({ slug, eyebrow }: { slug: string; eyebrow: s
           </CaseSection>
 
           <CaseSection id="decisions" title="Decisions">
-            <ul className="mt-10">
+            <ul className="mt-14 mb-6 space-y-20 md:mt-20 md:mb-14 md:space-y-32">
               {bachsDecisions.map((d, i) => (
-                <DecisionBlock key={d.title} index={i} title={d.title} rows={d.fields} />
+                <DecisionBlock key={d.title} index={i} title={d.title} rows={d.fields} open />
               ))}
             </ul>
           </CaseSection>

@@ -21,29 +21,32 @@ export function DecisionBlock({
   index,
   title,
   rows,
+  open = false,
 }: {
   index: number;
   title?: string;
   rows: { label: string; text: string; draft?: boolean }[];
+  /** No lines or lime bar: spacing alone separates the decisions and their rows. */
+  open?: boolean;
 }) {
   return (
-    <li data-reveal-block="block" className="relative border-t border-(--hairline) py-12">
-      <span aria-hidden className="absolute -top-px left-0 h-2 w-16 bg-lime" />
+    <li data-reveal-block="block" className={open ? "relative" : "relative border-t border-(--hairline) py-12"}>
+      {!open && <span aria-hidden className="absolute -top-px left-0 h-2 w-16 bg-lime" />}
       <div className="grid gap-8 md:grid-cols-[2fr_3fr] md:gap-12">
         <div>
-          <p className={mono}>Decision</p>
-          <p className="mt-3 font-serif text-[3.5rem] leading-none font-light tracking-[-0.02em] text-coal tabular-nums in-data-[cursor=on-dark]:text-stone md:text-[4.5rem]">
+          {!open && <p className={mono}>Decision</p>}
+          <p className={`${open ? "" : "mt-3"} font-serif text-[3.5rem] leading-none font-light tracking-[-0.02em] text-coal tabular-nums in-data-[cursor=on-dark]:text-stone md:text-[4.5rem]`}>
             {String(index + 1).padStart(2, "0")}
           </p>
           {title && (
-            <h3 className="mt-5 font-serif text-[1.5rem] leading-[1.25] font-light text-ink in-data-[cursor=on-dark]:text-stone md:text-[2rem]">
+            <h3 className={`mt-5 ${open ? "text-balance " : ""}font-serif text-[1.5rem] leading-[1.25] font-light text-ink in-data-[cursor=on-dark]:text-stone md:text-[2rem]`}>
               {title}
             </h3>
           )}
         </div>
-        <dl className="divide-y divide-(--hairline) border-y border-(--hairline)">
+        <dl className={open ? "space-y-8 md:pt-2" : "divide-y divide-(--hairline) border-y border-(--hairline)"}>
           {rows.map(({ label, text, draft }) => (
-            <div key={label} className="grid gap-1 py-5 md:grid-cols-[140px_1fr] md:gap-6">
+            <div key={label} className={`grid md:grid-cols-[140px_1fr] md:gap-6 ${open ? "gap-2 md:items-baseline" : "gap-1 py-5"}`}>
               <dt className={mono}>{label}</dt>
               <dd
                 className={`text-[0.9375rem] leading-relaxed ${draft ? "font-mono text-xs text-coal" : "text-ink in-data-[cursor=on-dark]:text-stone"}`}
