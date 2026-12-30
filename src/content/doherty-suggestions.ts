@@ -60,6 +60,11 @@ const BY_PATH: Record<string, DohertySuggestions> = {
       "Tell me about this project",
     ],
   },
+  "/work/bachs-credit-billing": {
+    placeholder: "Ask about this project...",
+    starters: ["Tell me about this project", "What happens when credits run out?", "Is this a real Bachs feature?"],
+    followUps: ["Why start with prepaid credits?", "How would refunds work?", "How would you measure it?", "Tell me about this project"],
+  },
   "/work/shuttlers-teardown": {
     placeholder: "Ask about this project...",
     starters: [

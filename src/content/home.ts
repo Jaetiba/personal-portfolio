@@ -5,7 +5,7 @@
 export const featuredCaseStudy = "gdg-website";
 
 /** Every case study slug. Add a new one here when its page goes live. */
-const caseStudySlugs = ["gdg-website", "zenvyra", "shuttlers-teardown", "auratradebot", "carbon-teardown", "loop"];
+const caseStudySlugs = ["gdg-website", "bachs-credit-billing", "zenvyra", "shuttlers-teardown", "auratradebot", "carbon-teardown", "loop"];
 
 /**
  * The one fixed order of the case studies, starting with the featured one. "Next case study" is the
