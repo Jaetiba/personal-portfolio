@@ -582,7 +582,7 @@ html.has-custom-cursor:not(.cursor-top-layer) dialog[open] * {
     opacity 120ms;
 }
 .cursor-shape[data-tone="light"] {
-  --fill: var(--color-stone);
+  --fill: #fff;
   --edge: var(--color-coal);
 }
 .cursor-shape[data-mode="text"] {
@@ -596,6 +596,13 @@ html.has-custom-cursor:not(.cursor-top-layer) dialog[open] * {
   --fill: var(--color-coal);
   left: -5px;
   box-shadow: none;
+}
+/* The labelled rectangle turns white on dark backgrounds, with coal words. */
+.cursor-shape[data-mode="word"][data-tone="light"] {
+  --fill: #fff;
+}
+.cursor-shape[data-tone="light"] .cursor-word {
+  color: var(--color-coal);
 }
 /* Near the right edge of the screen it opens to the left. */
 .cursor-shape[data-mode="word"][data-side="left"] {
