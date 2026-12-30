@@ -91,9 +91,9 @@ const SHOTS: Record<string, { src: StaticImageData; alt: string }> = {
 
 const SECTIONS = [
   { id: "overview", label: "Overview" },
-  { id: "design", label: "The design" },
   { id: "why", label: "Why it matters" },
   { id: "founder", label: "Using Bachs first" },
+  { id: "design", label: "The design" },
   { id: "decisions", label: "Decisions" },
   { id: "shipping", label: "Shipping it" },
   { id: "measure", label: "Measuring it" },
@@ -157,7 +157,7 @@ function PrototypeLink() {
   );
 }
 
-/** The Bachs credit billing concept: design first, then the reasons. All copy is in content/bachs.ts. */
+/** The Bachs credit billing concept: what Bachs does and why it matters, then the design. All copy is in content/bachs.ts. */
 export function BachsCaseStudyPage({ slug, eyebrow }: { slug: string; eyebrow: string }) {
   return (
     <div id="top">
@@ -179,55 +179,12 @@ export function BachsCaseStudyPage({ slug, eyebrow }: { slug: string; eyebrow: s
             <div data-reveal-block="meta" className={`mt-10 ${revealMask}`}>
               <CaseFacts facts={bachsMeta} />
             </div>
-
-            {/* The film has music but no speech; every word in it is on screen. */}
-            <div data-reveal-block="cover" className="mt-8">
-              <video
-                controls
-                playsInline
-                preload="none"
-                poster="/work/bachs/film-poster.jpg"
-                width={1920}
-                height={1080}
-                aria-label="20-second film with music. A song plays and each note costs a credit. At zero it stops. The founder has switched on credits in Bachs, so the customer buys 500 more inside the app and the music plays on. Every credit is on record."
-                className="block aspect-video h-auto w-full border border-coal bg-[#eef0fb]"
-              >
-                <source src="/work/bachs/film.mp4" type="video/mp4" />
-              </video>
-            </div>
           </RevealSection>
 
-          <CaseSection id="overview" eyebrow="Overview" title={bachsOverview.question}>
+          <CaseSection id="overview" title={bachsOverview.title}>
             <Paragraphs lines={bachsOverview.body} />
-            <PrototypeLink />
-          </CaseSection>
-
-          <CaseSection id="design" title={bachsDesign.title}>
-            <Paragraphs lines={bachsDesign.intro} />
-            {bachsMoments.map((m, i) => (
-              <section key={m.title} className="mt-16 border-t border-line pt-8">
-                <p className={monoLabel}>Moment {i + 1}</p>
-                <h3 className="mt-3 font-serif text-[1.75rem] font-light leading-[1.3] text-coal md:text-[2rem]">{m.title}</h3>
-                <Paragraphs lines={m.before} />
-                <div className="mt-8 flex flex-col gap-10">
-                  {m.images.map((shot) => (
-                    <Shot key={shot.id} {...shot} />
-                  ))}
-                </div>
-                {m.after && (
-                  <div className="mt-10">
-                    <Paragraphs lines={m.after} />
-                  </div>
-                )}
-                {m.more && (
-                  <div className="mt-8 flex flex-col gap-10">
-                    {m.more.map((shot) => (
-                      <Shot key={shot.id} {...shot} />
-                    ))}
-                  </div>
-                )}
-              </section>
-            ))}
+            <h3 className={`mt-14 ${subTitle}`}>{bachsOverview.creditsTitle}</h3>
+            <Paragraphs lines={bachsOverview.credits} />
           </CaseSection>
 
           <CaseSection id="why" title={bachsWhy.title}>
@@ -253,6 +210,51 @@ export function BachsCaseStudyPage({ slug, eyebrow }: { slug: string; eyebrow: s
             <div className="mt-8">
               <Paragraphs lines={bachsFounder.after} />
             </div>
+          </CaseSection>
+
+          <CaseSection id="design" title={bachsDesign.title}>
+            <Paragraphs lines={bachsDesign.film} />
+            {/* The film has music but no speech; every word in it is on screen. */}
+            <div data-reveal-block="cover" className="mt-8">
+              <video
+                controls
+                playsInline
+                preload="none"
+                poster="/work/bachs/film-poster.jpg"
+                width={1920}
+                height={1080}
+                aria-label="20-second film with music. A song plays and each note costs a credit. At zero it stops. The founder has switched on credits in Bachs, so the customer buys 500 more inside the app and the music plays on. Every credit is on record."
+                className="block aspect-video h-auto w-full border border-coal bg-[#eef0fb]"
+              >
+                <source src="/work/bachs/film.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <PrototypeLink />
+            <Paragraphs lines={bachsDesign.intro} />
+            {bachsMoments.map((m, i) => (
+              <section key={m.title} className="mt-16 border-t border-line pt-8">
+                <p className={monoLabel}>Moment {i + 1}</p>
+                <h3 className="mt-3 font-serif text-[1.75rem] font-light leading-[1.3] text-coal md:text-[2rem]">{m.title}</h3>
+                <Paragraphs lines={m.before} />
+                <div className="mt-8 flex flex-col gap-10">
+                  {m.images.map((shot) => (
+                    <Shot key={shot.id} {...shot} />
+                  ))}
+                </div>
+                {m.after && (
+                  <div className="mt-10">
+                    <Paragraphs lines={m.after} />
+                  </div>
+                )}
+                {m.more && (
+                  <div className="mt-8 flex flex-col gap-10">
+                    {m.more.map((shot) => (
+                      <Shot key={shot.id} {...shot} />
+                    ))}
+                  </div>
+                )}
+              </section>
+            ))}
           </CaseSection>
 
           <CaseSection id="decisions" title="Decisions">
