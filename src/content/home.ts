@@ -1,6 +1,6 @@
 /**
- * The case study to start with: it comes first on the homepage, and every case study's "Next case study" order
- * starts with it. A slug from src/content/site.ts; if it is not a published case study the first one is used.
+ * The case study to start with: every case study's "Next case study" order starts with it. (The homepage has its own
+ * list, in home-projects.ts.) A slug from src/content/site.ts; if it is not a published case study the first one is used.
  */
 export const featuredCaseStudy = "gdg-website";
 

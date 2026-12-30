@@ -3,11 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { hasEvidence } from "@/content/case-studies";
-import { orderedCaseStudies, type Project } from "@/content/site";
+import { homeProjects } from "@/content/home-projects";
+import { projects, type Project } from "@/content/site";
 import { SHOW_DRAFTS } from "./case-study/blocks";
 import { CoverToggle, ProjectCover } from "./covers/project-cover";
 import { useTransitionLink } from "./page-transition";
 import { RevealSection } from "./reveal-section";
+import { SideQuestsCard } from "./side-quests-card";
 import { Container } from "./ui";
 
 const sizes = "(min-width: 768px) 50vw, 100vw";
@@ -41,14 +43,14 @@ function Teaser({ project }: { project: Project }) {
   );
 }
 
-function ProjectCard({ project, priority }: { project: Project; priority: boolean }) {
+function ProjectCard({ project, priority, shape, className = "" }: { project: Project; priority: boolean; shape: string; className?: string }) {
   const link = useTransitionLink(project.href);
   return (
-    <article data-card className="group/card">
+    <article data-card className={`group/card ${className}`}>
       {/* The cover link repeats the title link below, so it is left out of the tab order and the accessibility
           tree; mouse users can still click the cover. The pause button sits beside it, never inside it. */}
       <div className="relative">
-        <Link href={project.href} aria-hidden tabIndex={-1} className={`relative block aspect-[4/3] overflow-hidden ${project.tone}`} {...link}>
+        <Link href={project.href} aria-hidden tabIndex={-1} className={`relative block overflow-hidden ${shape} ${project.tone}`} {...link}>
           <Tile project={project} priority={priority} />
         </Link>
         {project.cover && <CoverToggle />}
@@ -64,16 +66,29 @@ function ProjectCard({ project, priority }: { project: Project; priority: boolea
   );
 }
 
-/** Every published case study, two across, right under the hero. Unfinished ones (href "#") appear once they get a page. */
+/**
+ * Two equal columns with covers of different heights: on the left a tall one then a short one, on the right a short
+ * one then the tall Side quests card. Source order is the phone order. The middle row is the flexible one, so each
+ * column stacks on its own with no hole under the short card.
+ */
+const SLOTS = [
+  // 5:6 is the narrowest box that still holds Zenvyra's permit field whole.
+  { shape: "aspect-[5/6]", place: "md:col-start-1 md:row-start-1 md:row-span-2" },
+  { shape: "aspect-[3/2]", place: "md:col-start-2 md:row-start-1" },
+  { shape: "aspect-[3/2]", place: "md:col-start-1 md:row-start-3" },
+];
+
 export function SelectedWorks() {
+  const shown = homeProjects.flatMap((slug) => projects.filter((p) => p.slug === slug));
   return (
     <RevealSection id="selected-works" data-cursor="on-light" className="scroll-mt-10 bg-stone">
       <Container className="pb-8 md:pb-12">
         <h2 className="sr-only">Selected work</h2>
-        <div className="grid gap-x-6 gap-y-14 md:grid-cols-2 md:gap-y-20 xl:gap-x-8">
-          {orderedCaseStudies().map((p, i) => (
-            <ProjectCard key={p.slug} project={p} priority={i < 2} />
+        <div className="grid items-start gap-x-8 gap-y-14 md:grid-cols-2 md:grid-rows-[auto_1fr_auto] md:gap-y-20 xl:gap-x-12">
+          {shown.map((p, i) => (
+            <ProjectCard key={p.slug} project={p} priority={i < 2} shape={SLOTS[i].shape} className={SLOTS[i].place} />
           ))}
+          <SideQuestsCard className="md:col-start-2 md:row-start-2 md:row-span-2" />
         </div>
       </Container>
     </RevealSection>

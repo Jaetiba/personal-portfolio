@@ -297,6 +297,11 @@ const MEMBERS: Member[] = [
   },
 ];
 
+/** One character standing still, for use outside the footer: drawn standing on (0, 0) and facing right. */
+export function Character({ id }: { id: "butler" | "gentleman" | "baker" | "tiny" }) {
+  return MEMBERS.find((m) => m.id === id)?.body;
+}
+
 /** The strongman's arms bend to follow the bar. */
 function lift(part: Part, up: number) {
   const y = -104 - 178 * up;
