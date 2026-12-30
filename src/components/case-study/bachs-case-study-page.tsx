@@ -166,7 +166,7 @@ export function BachsCaseStudyPage({ slug }: { slug: string }) {
       <BackLink />
 
       <div className="mx-auto w-full max-w-[1440px] px-5 pb-24 sm:px-8 lg:grid lg:grid-cols-[240px_minmax(0,912px)] lg:gap-x-3 lg:px-9">
-        <aside className="hidden lg:sticky lg:top-10 lg:mt-4 lg:block lg:self-start">
+        <aside className="hidden lg:sticky lg:top-10 lg:mt-7 lg:block lg:self-start">
           <CaseStudySidebar sections={SECTIONS} />
         </aside>
 
