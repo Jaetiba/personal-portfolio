@@ -1,6 +1,5 @@
-/**
- * The case studies shown on the homepage, by slug (see projects in site.ts). The order is the phone order:
- * the first is the tall card on the left, the second the short card on the right, the third the short card on the
- * left. The Side quests card always follows. AURA is here for now: to replace it, change its slug.
- */
-export const homeProjects = ["zenvyra", "gdg-website", "auratradebot"];
+/** The flagship: the full-width card at the top of the homepage work, by slug (see projects in site.ts). */
+export const flagshipProject = "bachs-credit-billing";
+
+/** The smaller cards under it, left to right. The Side quests card always follows. */
+export const homeProjects = ["zenvyra", "gdg-website"];

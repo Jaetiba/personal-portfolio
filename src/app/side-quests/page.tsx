@@ -33,7 +33,7 @@ export default function SideQuestsPage() {
         <Container className="pb-20 md:pb-28">
           <CharacterStage />
           <h2 className="sr-only">Projects</h2>
-          <div className="mt-14 grid items-start gap-x-8 gap-y-14 md:mt-20 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid items-start gap-x-8 gap-y-14 md:mt-20 md:grid-cols-2">
             {cards.map(({ project, shape }) => (
               <ProjectCard key={project.slug} project={project} shape={shape} priority={false} />
             ))}

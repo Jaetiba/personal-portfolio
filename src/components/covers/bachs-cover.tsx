@@ -8,7 +8,7 @@ import { useCoversPaused, useReducedMotion } from "./cover-motion";
  * follows the same rules as the other covers: it plays only on screen, the pause button stops it, and with reduced
  * motion the finished still stays.
  */
-export function BachsCover({ className = "", label }: { className?: string; label?: string }) {
+export function BachsCover({ className = "", label, wide = false }: { className?: string; label?: string; /** The 2:1 version, for the full-width homepage card. */ wide?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const paused = useCoversPaused();
   const reduced = useReducedMotion();
@@ -36,8 +36,8 @@ export function BachsCover({ className = "", label }: { className?: string; labe
     <video
       ref={ref}
       data-cover
-      src="/work/bachs/cover.mp4"
-      poster="/work/bachs/cover.jpg"
+      src={wide ? "/work/bachs/cover-wide.mp4" : "/work/bachs/cover.mp4"}
+      poster={wide ? "/work/bachs/cover-wide.jpg" : "/work/bachs/cover.jpg"}
       muted
       loop
       playsInline
