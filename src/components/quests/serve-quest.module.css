@@ -1,0 +1,77 @@
+/* The footer's dishes and cloche make way for the chicken and a cloche over it. */
+.scene :global([data-part="dishes"]),
+.scene :global([data-part="cloche"]) {
+  display: none;
+}
+.cloche {
+  translate: 18px -84px;
+  rotate: 16deg;
+  transform-origin: 0 -20px;
+}
+
+/* A wobble, then the reveal at 36%. */
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-quests="ready"]) .cloche {
+    animation: cloche var(--loop) ease-out infinite;
+  }
+  :global([data-thief][data-quests="ready"]) .loot {
+    animation: robbed var(--loop) linear infinite;
+  }
+  :global([data-thief][data-quests="ready"]) .shock {
+    animation: shock var(--loop) ease-out infinite;
+  }
+}
+
+@keyframes cloche {
+  0%,
+  18%,
+  24% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  20% {
+    translate: 0 -5px;
+    rotate: -5deg;
+  }
+  22% {
+    translate: 0 -2px;
+    rotate: 5deg;
+  }
+  28% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  36%,
+  93% {
+    translate: 18px -84px;
+    rotate: 16deg;
+  }
+  98%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+@keyframes robbed {
+  0%,
+  88.4% {
+    opacity: 1;
+  }
+  88.5%,
+  99.9% {
+    opacity: 0;
+  }
+}
+@keyframes shock {
+  0%,
+  88.5% {
+    translate: 0 0;
+  }
+  89.7% {
+    translate: 0 -34px;
+  }
+  91.7%,
+  100% {
+    translate: 0 0;
+  }
+}

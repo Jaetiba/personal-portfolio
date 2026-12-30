@@ -1,0 +1,220 @@
+/* His cane makes way for the shovel. */
+.scene :global([data-part="cane"]) {
+  display: none;
+}
+
+/* The finished quest, which is also the still picture: shovel raised, chest open. */
+.shovel {
+  transform: rotate(138deg);
+}
+.lid {
+  transform: translateY(-34px) scaleY(0.75);
+}
+
+/* One loop, shared by every quest (--loop is set on the row): 0 to 26% dig, then the chest rises and opens. */
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-quests="ready"]) .shovel {
+    animation: shovel var(--loop) ease-in-out infinite;
+  }
+  :global([data-quests="ready"]) .chest {
+    animation: chest var(--loop) ease-out infinite;
+  }
+  :global([data-quests="ready"]) .lid {
+    animation: lid var(--loop) ease-out infinite;
+  }
+  :global([data-quests="ready"]) .inside {
+    animation: opened var(--loop) infinite;
+  }
+  :global([data-quests="ready"]) .coins {
+    animation: coins var(--loop) ease-out infinite;
+  }
+  :global([data-quests="ready"]) .dirt0 {
+    animation: dirt0 var(--loop) linear infinite;
+  }
+  :global([data-quests="ready"]) .dirt1 {
+    animation: dirt1 var(--loop) linear infinite;
+  }
+  :global([data-quests="ready"]) .dirt2 {
+    animation: dirt2 var(--loop) linear infinite;
+  }
+}
+
+@keyframes shovel {
+  0%,
+  10%,
+  19% {
+    transform: rotate(0deg);
+  }
+  6%,
+  15%,
+  24% {
+    transform: rotate(42deg);
+  }
+  31%,
+  94% {
+    transform: rotate(138deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes chest {
+  0%,
+  27% {
+    transform: translateY(84px);
+  }
+  36% {
+    transform: translateY(-5px);
+  }
+  39%,
+  93% {
+    transform: translateY(0);
+  }
+  99%,
+  100% {
+    transform: translateY(84px);
+  }
+}
+@keyframes lid {
+  0%,
+  41% {
+    transform: none;
+  }
+  46% {
+    transform: translateY(-40px) scaleY(0.7);
+  }
+  49%,
+  92% {
+    transform: translateY(-34px) scaleY(0.75);
+  }
+  96%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes opened {
+  0%,
+  41% {
+    opacity: 0;
+  }
+  42%,
+  93% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes coins {
+  0%,
+  42% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-6px);
+  }
+  53%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  95%,
+  100% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+/* Clods thrown back over the shovel, one for each stroke. */
+@keyframes dirt0 {
+  0%,
+  4% {
+    opacity: 0;
+    transform: none;
+  }
+  5% {
+    opacity: 1;
+  }
+  9% {
+    opacity: 1;
+    transform: translate(-30px, -44px);
+  }
+  12%,
+  100% {
+    opacity: 0;
+    transform: translate(-48px, -10px);
+  }
+}
+@keyframes dirt1 {
+  0%,
+  13% {
+    opacity: 0;
+    transform: none;
+  }
+  14% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 1;
+    transform: translate(34px, -48px);
+  }
+  21%,
+  100% {
+    opacity: 0;
+    transform: translate(56px, -12px);
+  }
+}
+@keyframes dirt2 {
+  0%,
+  22% {
+    opacity: 0;
+    transform: none;
+  }
+  23% {
+    opacity: 1;
+  }
+  27% {
+    opacity: 1;
+    transform: translate(16px, -58px);
+  }
+  30%,
+  100% {
+    opacity: 0;
+    transform: translate(30px, -20px);
+  }
+}
+
+/* Robbed, only where there is a thief: the coins go at 61.7% and he jumps. */
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-thief][data-quests="ready"]) .loot {
+    animation: robbed var(--loop) linear infinite;
+  }
+  :global([data-thief][data-quests="ready"]) .shock {
+    animation: shock var(--loop) ease-out infinite;
+  }
+}
+@keyframes robbed {
+  0%,
+  61.6% {
+    opacity: 1;
+  }
+  61.7%,
+  99.9% {
+    opacity: 0;
+  }
+}
+@keyframes shock {
+  0%,
+  61.7% {
+    translate: 0 0;
+  }
+  63% {
+    translate: 0 -34px;
+  }
+  65%,
+  100% {
+    translate: 0 0;
+  }
+}

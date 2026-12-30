@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CharacterStage } from "@/components/character-stage";
+import { QuestRow } from "@/components/quests/quest-row";
 import { RevealSection } from "@/components/reveal-section";
 import { ProjectCard } from "@/components/selected-works";
 import { SiteFooter } from "@/components/site-footer";
@@ -22,7 +22,7 @@ export default function SideQuestsPage() {
       <SiteHeader />
       <main id="main-content" data-cursor="on-light" tabIndex={-1} className="bg-stone focus:outline-none">
         <RevealSection as="header">
-          <Container className="pt-16 pb-10 md:pt-24 md:pb-12">
+          <Container className="pt-16 pb-10 md:pt-20">
             <h1 data-reveal className="font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-coal sm:text-5xl xl:text-[3.75rem]">
               Side quests
             </h1>
@@ -31,9 +31,9 @@ export default function SideQuestsPage() {
         </RevealSection>
 
         <Container className="pb-20 md:pb-28">
-          <CharacterStage />
+          <QuestRow />
           <h2 className="sr-only">Projects</h2>
-          <div className="mt-14 grid items-start gap-x-8 gap-y-14 md:mt-20 md:grid-cols-2">
+          <div className="mt-12 grid items-start gap-x-8 gap-y-14 md:grid-cols-2">
             {cards.map(({ project, shape }) => (
               <ProjectCard key={project.slug} project={project} shape={shape} priority={false} />
             ))}

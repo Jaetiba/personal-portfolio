@@ -1,0 +1,127 @@
+/* His own arms make way for the ones that follow the bar. */
+.scene :global([data-part="armL"]),
+.scene :global([data-part="armR"]) {
+  display: none;
+}
+.scene :global([data-part="bar"]) {
+  translate: 0 -178px;
+}
+
+/* A first try to 18%, dropped. The lift lands at 42%, the medal at 50%. */
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-quests="ready"]) .scene :global([data-part="bar"]) {
+    animation: bar var(--loop) ease-in-out infinite;
+  }
+  :global([data-quests="ready"]) .strain {
+    animation: strain var(--loop) linear infinite;
+  }
+  :global([data-quests="ready"]) .medal {
+    animation: medal var(--loop) ease-in infinite;
+  }
+  :global([data-thief][data-quests="ready"]) .loot {
+    animation: robbed var(--loop) linear infinite;
+  }
+  :global([data-thief][data-quests="ready"]) .shock {
+    animation: shock var(--loop) ease-out infinite;
+  }
+}
+
+@keyframes bar {
+  0%,
+  5% {
+    translate: 0 0;
+  }
+  14%,
+  18% {
+    translate: 0 -62px;
+  }
+  21% {
+    translate: 0 0;
+  }
+  22.5% {
+    translate: 0 -10px;
+  }
+  24%,
+  29% {
+    translate: 0 0;
+  }
+  42%,
+  93% {
+    translate: 0 -178px;
+  }
+  98%,
+  100% {
+    translate: 0 0;
+  }
+}
+/* Shaking while it will not go up. */
+@keyframes strain {
+  0%,
+  9%,
+  19%,
+  100% {
+    translate: 0 0;
+  }
+  10%,
+  12%,
+  14%,
+  16%,
+  18% {
+    translate: -5px 0;
+  }
+  11%,
+  13%,
+  15%,
+  17% {
+    translate: 5px 0;
+  }
+}
+@keyframes medal {
+  0%,
+  42% {
+    opacity: 0;
+    translate: 0 -330px;
+  }
+  43% {
+    opacity: 1;
+  }
+  50% {
+    translate: 0 0;
+  }
+  52% {
+    translate: 0 -12px;
+  }
+  54%,
+  93% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  96%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+}
+@keyframes robbed {
+  0%,
+  78.2% {
+    opacity: 1;
+  }
+  78.3%,
+  99.9% {
+    opacity: 0;
+  }
+}
+@keyframes shock {
+  0%,
+  78.3% {
+    translate: 0 0;
+  }
+  79.5% {
+    translate: 0 -34px;
+  }
+  81.5%,
+  100% {
+    translate: 0 0;
+  }
+}

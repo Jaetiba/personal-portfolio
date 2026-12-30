@@ -212,7 +212,7 @@ const MEMBERS: Member[] = [
             <Mirror><path d="M0 -5C5 -12 15 -11 22 -5C28 0 34 -4 38 -14C41 1 31 11 18 10C10 9 4 6 0 2Z" fill={COAL} stroke={COAL} strokeWidth="1.5" strokeLinejoin="round" /></Mirror>
           </Moustache>
           <path d="M-48 -70L-74 -58" stroke={BLUE} strokeWidth="18" strokeLinecap="round" />
-          <path d="M-76 6V-58A11 11 0 0 1 -98 -58" fill="none" stroke={COAL} strokeWidth="7" strokeLinecap="round" />
+          <path data-part="cane" d="M-76 6V-58A11 11 0 0 1 -98 -58" fill="none" stroke={COAL} strokeWidth="7" strokeLinecap="round" />
           <g transform="translate(0 -148)">
             <g data-part="hat">
               <path d="M-38 0L-42 -72H42L38 0Z" fill={COAL} />
