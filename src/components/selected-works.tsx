@@ -67,15 +67,15 @@ export function ProjectCard({ project, priority, shape, className = "" }: { proj
 }
 
 /**
- * Two equal columns with covers of different heights: on the left a tall one then a short one, on the right a short
- * one then the tall Side quests card. Source order is the phone order. The middle row is the flexible one, so each
- * column stacks on its own with no hole under the short card.
+ * Two equal columns: on the left a taller cover then a short one, on the right a short one then the taller Side quests
+ * card. The two tall boxes are the same shape, and so are the two short ones, so the columns end level whichever
+ * projects are in them. Source order is the phone order. The middle row is the flexible one and the lower cards carry
+ * their own top margin, so each column stacks on its own with no hole under the short card.
  */
 const SLOTS = [
-  // 5:6 is the narrowest box that still holds Zenvyra's permit field whole.
-  { shape: "aspect-[5/6]", place: "md:col-start-1 md:row-start-1 md:row-span-2" },
+  { shape: "aspect-[25/21]", place: "md:col-start-1 md:row-start-1 md:row-span-2" },
   { shape: "aspect-[3/2]", place: "md:col-start-2 md:row-start-1" },
-  { shape: "aspect-[3/2]", place: "md:col-start-1 md:row-start-3" },
+  { shape: "aspect-[3/2]", place: "md:col-start-1 md:row-start-3 md:mt-20" },
 ];
 
 export function SelectedWorks() {
@@ -84,11 +84,11 @@ export function SelectedWorks() {
     <RevealSection id="selected-works" data-cursor="on-light" className="scroll-mt-10 bg-stone">
       <Container className="pb-8 md:pb-12">
         <h2 className="sr-only">Selected work</h2>
-        <div className="grid items-start gap-x-8 gap-y-14 md:grid-cols-2 md:grid-rows-[auto_1fr_auto] md:gap-y-20 xl:gap-x-12">
+        <div className="grid items-start gap-x-8 gap-y-14 md:grid-cols-2 md:grid-rows-[auto_1fr_auto] md:gap-y-0 xl:gap-x-12">
           {shown.map((p, i) => (
             <ProjectCard key={p.slug} project={p} priority={i < 2} shape={SLOTS[i].shape} className={SLOTS[i].place} />
           ))}
-          <SideQuestsCard className="md:col-start-2 md:row-start-2 md:row-span-2" />
+          <SideQuestsCard className="md:col-start-2 md:row-start-2 md:row-span-2 md:mt-20" />
         </div>
       </Container>
     </RevealSection>
