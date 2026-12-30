@@ -238,7 +238,7 @@ export function BachsCaseStudyPage({ slug, eyebrow }: { slug: string; eyebrow: s
             </div>
             <h3 className={`mt-14 ${subTitle}`}>{bachsWhy.evidenceTitle}</h3>
             <Paragraphs lines={bachsWhy.evidence} />
-            <ImpactFacts facts={bachsWhy.stats} />
+            <ImpactFacts facts={bachsWhy.stats} open />
             <Paragraphs lines={bachsWhy.close} />
           </CaseSection>
 

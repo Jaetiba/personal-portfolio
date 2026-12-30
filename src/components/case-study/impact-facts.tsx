@@ -19,7 +19,7 @@ const DURATION = 0.9;
  * (tabular figures) and stays in the page for assistive tech, while a decorative overlay
  * does the counting, so nothing shifts. Reduced motion shows the final values at once.
  */
-export function ImpactFacts({ facts }: { facts: Fact[] }) {
+export function ImpactFacts({ facts, open = false }: { facts: Fact[]; /** No lines, two wide columns and more room around them. */ open?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -85,10 +85,14 @@ export function ImpactFacts({ facts }: { facts: Fact[] }) {
     <div
       ref={root}
       data-reveal-block="block"
-      className="mt-8 grid divide-y divide-line border-y border-line md:grid-cols-3 md:divide-x md:divide-y-0"
+      className={
+        open
+          ? "my-14 grid max-w-[44rem] gap-12 md:my-20 md:grid-cols-2 md:gap-16"
+          : "mt-8 grid divide-y divide-line border-y border-line md:grid-cols-3 md:divide-x md:divide-y-0"
+      }
     >
       {facts.map(({ numeral, label, count }) => (
-        <div key={numeral} className="py-8 md:px-8 md:py-10 md:first:pl-0 md:last:pr-0">
+        <div key={numeral} className={open ? undefined : "py-8 md:px-8 md:py-10 md:first:pl-0 md:last:pr-0"}>
           <p
             {...(count !== undefined ? { "data-count": count, "data-suffix": numeral.replace(/\d+/, "") } : {})}
             className="relative font-serif text-[3.5rem] leading-none font-light tracking-[-0.02em] text-coal tabular-nums in-data-[cursor=on-dark]:text-stone md:text-[4.5rem]"
@@ -100,7 +104,7 @@ export function ImpactFacts({ facts }: { facts: Fact[] }) {
               </span>
             )}
           </p>
-          <p className="mt-3 max-w-[20rem] text-[0.9375rem] leading-snug text-muted">{label}</p>
+          <p className={`${open ? "mt-5" : "mt-3"} max-w-[20rem] text-[0.9375rem] leading-snug text-muted`}>{label}</p>
         </div>
       ))}
     </div>
