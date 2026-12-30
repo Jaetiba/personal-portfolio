@@ -72,7 +72,6 @@ export default function AuraTradeBotCaseStudy() {
     <CaseStudyPage
       slug="auratradebot"
       cover="aura"
-      eyebrow="Fintech UX"
       title="Designing trust into an automated trading bot."
       meta={META}
       hero={{

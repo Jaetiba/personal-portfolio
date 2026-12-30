@@ -46,7 +46,6 @@ export const navItems = [
 export type Project = {
   slug: string;
   name: string;
-  tag: string;
   teaser: string;
   href: string;
   /** Placeholder background until real screenshots are added. */
@@ -70,7 +69,6 @@ export const projects: Project[] = [
   {
     slug: "bachs-credit-billing",
     name: "Bachs Credits",
-    tag: "Fintech · Unsolicited Concept",
     teaser: "What happens when a customer runs out of credits halfway through?",
     href: "/work/bachs-credit-billing",
     tone: "bg-[#3d57ea]",
@@ -81,7 +79,6 @@ export const projects: Project[] = [
   {
     slug: "shuttlers-teardown",
     name: "Shuttlers Teardown",
-    tag: "Mobility · UX Teardown",
     teaser: "What should a bus app say when it can’t tell where the bus is?",
     href: "/work/shuttlers-teardown",
     tone: "bg-[#22e884]",
@@ -93,7 +90,6 @@ export const projects: Project[] = [
   {
     slug: "zenvyra",
     name: "Zenvyra",
-    tag: "Proptech · Trust & Verification",
     teaser: "How do you get strangers to trust an agent they've never met?",
     href: "/work/zenvyra",
     tone: "bg-[#e3e1dc]",
@@ -105,7 +101,6 @@ export const projects: Project[] = [
   {
     slug: "gdg-website",
     name: "GDG on Campus CU",
-    tag: "Community · Website",
     teaser: "How do you give a community of 120 students a front door?",
     href: "/work/gdg-website",
     tone: "bg-[#f2f2f2]",
@@ -117,7 +112,6 @@ export const projects: Project[] = [
   {
     slug: "carbon-teardown",
     name: "Carbon Teardown",
-    tag: "Fintech · UX Teardown",
     teaser: "Rated 4.4 on Google Play, yet users kept reporting loan limit cuts with no explanation.",
     claimNeedsEvidence: true,
     href: "/work/carbon-teardown",
@@ -130,7 +124,6 @@ export const projects: Project[] = [
   {
     slug: "hsl-hub",
     name: "HSL Hub",
-    tag: "Startup Community · Dashboard",
     teaser: "Rebuilding a community's home base from the ground up.",
     href: "#",
     tone: "bg-[#2a2a2a]",
@@ -141,7 +134,6 @@ export const projects: Project[] = [
   {
     slug: "retour",
     name: "Retour",
-    tag: "Fintech · Founder-led",
     teaser: "What if a flight refund didn't take months to land?",
     href: "#",
     tone: "bg-[#1f5f46]",
@@ -152,7 +144,6 @@ export const projects: Project[] = [
   {
     slug: "auratradebot",
     name: "AURA TradeBot",
-    tag: "Fintech · Trading Platform",
     teaser: "Designing a trading bot platform Nigerian traders can actually trust.",
     href: "/work/auratradebot",
     tone: "bg-[#111827]",
@@ -164,7 +155,6 @@ export const projects: Project[] = [
   {
     slug: "loop",
     name: "Loop",
-    tag: "Product Design and Management",
     teaser: "Tracking and proof of delivery for Nigerian sellers who use riders they already trust. I led product and design direction.",
     href: "/work/loop",
     tone: "bg-[#316c51]",
@@ -178,7 +168,6 @@ export const projects: Project[] = [
   {
     slug: "taxnova",
     name: "Taxnova",
-    tag: "Tax-tech · UX Audit",
     teaser: "A cold outreach audit turned into a redesign proposal for a US R&D tax-credit platform.",
     href: "#",
     tone: "bg-[#f5f4f1]",

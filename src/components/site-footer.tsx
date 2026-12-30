@@ -21,7 +21,7 @@ const footerLink = "link-draw inline-flex items-center text-ink pointer-coarse:m
 /** The links down the left, one line about working together, and the moustache club in the space beside them. */
 export function SiteFooter() {
   return (
-    <footer data-track-location="footer" data-cursor="on-light" className="relative overflow-hidden border-t border-line bg-stone text-ink">
+    <footer data-track-location="footer" data-cursor="on-light" className="relative overflow-hidden border-t border-line clean:border-0 bg-stone text-ink">
       <Container className="relative flex flex-col pt-16 pb-28 md:min-h-[44rem] md:pt-20">
         <nav aria-label="Footer" className="relative z-10 self-start">
           <ul className="space-y-1.5 text-xl font-semibold tracking-tight pointer-coarse:space-y-0">

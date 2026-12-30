@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { hasEvidence } from "@/content/case-studies";
-import { flagshipProject, homeProjects } from "@/content/home-projects";
+import { flagshipName, flagshipProject, homeProjects } from "@/content/home-projects";
 import { projects, type Project } from "@/content/site";
 import { SHOW_DRAFTS } from "./case-study/blocks";
 import { BachsCover } from "./covers/bachs-cover";
@@ -60,7 +60,6 @@ export function ProjectCard({ project, priority, shape, className = "" }: { proj
         <Link href={project.href} className="card-title font-semibold tracking-tight text-ink" {...link}>
           {project.name}
         </Link>
-        <span className="text-[0.9375rem] font-normal text-muted">{project.tag}</span>
       </h3>
       <Teaser project={project} />
     </article>
@@ -84,14 +83,13 @@ function FlagshipCard({ project }: { project: Project }) {
       </div>
       <div className="mt-6 grid gap-x-8 gap-y-3 md:mt-8 md:grid-cols-[1fr_2fr] md:items-baseline">
         <div>
-          <h3 className="text-xl leading-snug font-semibold tracking-tight">
+          <h3 className="text-xl leading-snug font-semibold tracking-tight text-balance lg:whitespace-nowrap">
             <Link href={project.href} className="card-title text-ink" {...link}>
-              {project.name}
+              {flagshipName}
             </Link>
           </h3>
-          <p className="mt-1 text-[0.9375rem] text-muted">{project.tag}</p>
         </div>
-        <p className="max-w-3xl text-balance font-serif text-[1.75rem] leading-[1.2] font-light tracking-[-0.01em] text-coal md:text-[2.25rem] lg:text-[2.75rem]">
+        <p className="max-w-3xl text-balance font-serif text-[1.75rem] leading-[1.2] font-light tracking-[-0.01em] text-coal md:justify-self-end md:text-right md:text-[2.25rem] lg:text-[2.75rem]">
           {project.teaser}
         </p>
       </div>

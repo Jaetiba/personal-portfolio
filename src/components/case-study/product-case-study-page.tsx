@@ -13,13 +13,13 @@ import {
   loopOutcome,
   loopRole,
 } from "@/content/loop";
+import { BackLink } from "./back-link";
 import { RevealSection } from "../reveal-section";
 import { CoverToggle, ProjectCover, type CoverName } from "../covers/project-cover";
 import { SiteFooter } from "../site-footer";
 import { SiteHeader } from "../site-header";
 import { CaseSection } from "./blocks";
 import { NextCaseStudy } from "./next-case-study";
-import { KickerRow } from "./kicker-row";
 import { CaseFacts, type CaseFact } from "./case-facts";
 import { CaseStudySidebar } from "./case-study-sidebar";
 import { CaseTable } from "./case-table";
@@ -28,7 +28,6 @@ import { ImpactFacts } from "./impact-facts";
 
 type Props = {
   slug: string;
-  eyebrow: string;
   title: string;
   meta: CaseFact[];
   hero: { src: StaticImageData; alt: string };
@@ -76,19 +75,19 @@ function Bullets({ items }: { items: ReactNode[] }) {
  * Design-led case study for Loop. Same header, sidebar, headings, cards and
  * footer as the other case studies; the content comes from content/loop.ts.
  */
-export function ProductCaseStudyPage({ slug, eyebrow, title, meta, hero, cover }: Props) {
+export function ProductCaseStudyPage({ slug, title, meta, hero, cover }: Props) {
   return (
     <div id="top">
       <SiteHeader progress />
-      <KickerRow slug={slug} category={eyebrow} />
+      <BackLink />
 
       <div className="mx-auto w-full max-w-[1440px] px-5 pb-24 sm:px-8 lg:grid lg:grid-cols-[240px_minmax(0,912px)] lg:gap-x-3 lg:px-9">
-        <aside className="hidden lg:sticky lg:top-10 lg:mt-14 lg:block lg:self-start">
+        <aside className="hidden lg:sticky lg:top-10 lg:mt-4 lg:block lg:self-start">
           <CaseStudySidebar sections={SECTIONS} />
         </aside>
 
         <main id="main-content" data-cursor="on-light" tabIndex={-1} className="min-w-0 focus:outline-none">
-          <RevealSection as="header" data-spy-for="overview" className="pt-6 lg:pt-14">
+          <RevealSection as="header" data-spy-for="overview" className="pt-2 lg:pt-4">
             <h1 data-reveal className="max-w-3xl text-balance font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-coal sm:text-5xl lg:text-[4rem]">
               {title}
             </h1>

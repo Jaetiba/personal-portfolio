@@ -36,7 +36,6 @@ export default function ShuttlersTeardownCaseStudy() {
     <CaseStudyPage
       slug="shuttlers-teardown"
       cover="shuttlers"
-      eyebrow="Mobility UX"
       title="What should a bus app say when it can’t tell where the bus is?"
       meta={META}
       hero={{

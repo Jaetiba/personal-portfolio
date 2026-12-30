@@ -10,5 +10,5 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function BachsCreditBillingCaseStudy() {
-  return <BachsCaseStudyPage slug="bachs-credit-billing" eyebrow="Fintech Concept" />;
+  return <BachsCaseStudyPage slug="bachs-credit-billing" />;
 }

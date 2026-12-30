@@ -22,13 +22,31 @@ export function DecisionBlock({
   title,
   rows,
   open = false,
+  clean = false,
 }: {
   index: number;
   title?: string;
   rows: { label: string; text: string; draft?: boolean }[];
   /** No lines or lime bar: spacing alone separates the decisions and their rows. */
   open?: boolean;
+  /** One readable column: no lines, label or number, with bold lead-ins. */
+  clean?: boolean;
 }) {
+  if (clean) {
+    return (
+      <li data-reveal-block="block" className="max-w-[40rem]">
+        {title && <h3 className="mb-6 font-serif text-[1.5rem] leading-[1.25] font-light text-balance text-coal md:text-[2rem]">{title}</h3>}
+        <dl className="space-y-4 md:space-y-6">
+          {rows.filter((row) => !row.draft).map(({ label, text }) => (
+            <div key={label}>
+              <dt className="font-semibold text-ink">{label}</dt>
+              <dd className="mt-1 text-[1.0625rem] leading-[1.7] text-ink">{text}</dd>
+            </div>
+          ))}
+        </dl>
+      </li>
+    );
+  }
   return (
     <li data-reveal-block="block" className={open ? "relative" : "relative border-t border-(--hairline) py-12"}>
       {!open && <span aria-hidden className="absolute -top-px left-0 h-2 w-16 bg-lime" />}
@@ -62,11 +80,11 @@ export function DecisionBlock({
 }
 
 /** A teardown decision (chosen, rejected, why). Missing fields show a dev-only placeholder. */
-export function Decision({ decision, index }: { decision: CaseDecision; index: number }) {
+export function Decision({ decision, index, clean }: { decision: CaseDecision; index: number; clean?: boolean }) {
   const rows = FIELDS.flatMap(({ key, label }) => {
     const value = decision[key].trim();
     if (!value && !SHOW_DRAFTS) return [];
     return [{ label, text: value || "[Draft: write this yourself]", draft: !value }];
   });
-  return <DecisionBlock index={index} rows={rows} />;
+  return <DecisionBlock index={index} rows={rows} clean={clean} />;
 }

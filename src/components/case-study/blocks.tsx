@@ -28,16 +28,16 @@ export function CaseSection({
   children?: ReactNode;
 }) {
   return (
-    <RevealSection id={id} data-spy-for={spyFor} tabIndex={-1} className={`scroll-mt-10 pt-14 pb-8 focus:outline-none ${divider ? "border-t border-line" : ""}`}>
+    <RevealSection id={id} data-spy-for={spyFor} tabIndex={-1} className={`scroll-mt-10 pt-14 pb-8 focus:outline-none clean:border-0 clean:pt-12 clean:pb-8 clean:md:pt-[4.5rem] clean:md:pb-12 ${divider ? "border-t border-line" : ""}`}>
       {eyebrow && <CaseEyebrow>{eyebrow}</CaseEyebrow>}
-      {title && <CaseTitle className={eyebrow ? "mt-5" : ""}>{title}</CaseTitle>}
+      {title && <CaseTitle className={eyebrow ? "mt-5 clean:mt-0" : ""}>{title}</CaseTitle>}
       {children}
     </RevealSection>
   );
 }
 
 export function CaseEyebrow({ children }: { children: ReactNode }) {
-  return <Eyebrow className="font-medium text-muted">{children}</Eyebrow>;
+  return <Eyebrow className="font-medium text-muted clean:hidden">{children}</Eyebrow>;
 }
 
 export function CaseTitle({ className = "", children }: { className?: string; children: ReactNode }) {
@@ -62,6 +62,9 @@ export function CaseCard({ title, children }: { title: string; children: ReactNo
 }
 
 /** True in `next dev`, false in production builds. Drafts only ever render in dev. */
+/** Temporary: which pages have the visual clean-up while it is being approved. */
+export const isClean = (slug: string) => slug === "carbon-teardown";
+
 export const SHOW_DRAFTS = process.env.NODE_ENV !== "production";
 
 /** A reminder to add real details. Dev only: renders nothing in production builds. */

@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Temporary: the visual clean-up, on pages marked data-clean while it is being approved. */
+@custom-variant clean (&:where([data-clean] *));
+
 @theme {
   /* Palette */
   --color-coal: #1e1e1e;
@@ -404,35 +407,6 @@ html.has-custom-cursor *:not(input, textarea, select, [contenteditable="true"], 
 html.has-custom-cursor:not(.cursor-top-layer) dialog[open],
 html.has-custom-cursor:not(.cursor-top-layer) dialog[open] * {
   cursor: auto !important;
-}
-
-/* The Side quests card on Home: one moustache in its pattern gives a short wiggle every few seconds. Reduced motion:
-   it stays still. It also stops with the covers' pause button. */
-@media (prefers-reduced-motion: no-preference) {
-  .mark-wiggle {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: mark-wiggle 4s ease-in-out infinite;
-  }
-}
-@keyframes mark-wiggle {
-  0%,
-  80%,
-  100% {
-    transform: rotate(0);
-  }
-  84% {
-    transform: rotate(-16deg);
-  }
-  88% {
-    transform: rotate(13deg);
-  }
-  92% {
-    transform: rotate(-8deg);
-  }
-  96% {
-    transform: rotate(4deg);
-  }
 }
 
 /* The Doherty idle tooltip: fades in with a 4px rise over 150ms, holds, and fades out when removed.

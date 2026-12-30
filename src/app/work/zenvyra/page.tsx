@@ -190,7 +190,6 @@ export default function ZenvyraCaseStudy() {
     <CaseStudyPage
       slug="zenvyra"
       cover="zenvyra"
-      eyebrow="Zenvyra · Real Estate Proptech · 2026"
       title="Designing the trust layer for modern real estate."
       meta={META}
       hero={{

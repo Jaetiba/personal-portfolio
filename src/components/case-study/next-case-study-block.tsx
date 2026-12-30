@@ -50,7 +50,7 @@ export function NextCaseStudyBlock({ project, minutes }: { project: Project; min
     <div ref={block}>
       <RevealSection aria-label="Up next" data-cursor="on-dark" className="bg-coal text-stone">
         <Container className="py-20 md:py-28">
-          <div className="border-t border-(--hairline) pt-12">
+          <div className="border-t border-(--hairline) pt-12 clean:border-0 clean:pt-0">
             {/* data-next: where the transition marks the arrow as "leaving", so it stays pointing right. */}
             <div data-next className="group/card">
               <Link
@@ -59,7 +59,7 @@ export function NextCaseStudyBlock({ project, minutes }: { project: Project; min
                 className="grid items-center gap-10 md:grid-cols-[3fr_2fr] md:gap-16"
               >
                 <span className="flex flex-col items-start gap-5">
-                  <span className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-stone/70">
+                  <span className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-stone/70 clean:hidden">
                     Up next{minutes ? ` · ${minutes} min read` : ""}
                   </span>
                   <span
@@ -81,7 +81,7 @@ export function NextCaseStudyBlock({ project, minutes }: { project: Project; min
                 </span>
                 {/* The cover: cropped, not shrunk. Logos that sit centred on a colour keep that. */}
                 <span
-                  className={`relative block aspect-[4/3] w-full overflow-hidden rounded-xl border border-(--hairline) ${project.tone}`}
+                  className={`relative block aspect-[4/3] w-full overflow-hidden rounded-xl border border-(--hairline) clean:border-0 ${project.tone}`}
                 >
                   {project.cover ? (
                     <ProjectCover name={project.cover} className="absolute inset-0" />
