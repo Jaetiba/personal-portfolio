@@ -68,6 +68,17 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "bachs-credit-billing",
+    name: "Bachs Credits",
+    tag: "Fintech · Unsolicited Concept",
+    teaser: "What happens when a customer runs out of credits halfway through?",
+    href: "/work/bachs-credit-billing",
+    tone: "bg-[#3d57ea]",
+    toneText: "text-white",
+    aspect: "aspect-[4/3]",
+    cover: "bachs",
+  },
+  {
     slug: "shuttlers-teardown",
     name: "Shuttlers Teardown",
     tag: "Mobility · UX Teardown",
