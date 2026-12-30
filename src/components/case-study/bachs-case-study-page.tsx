@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { StaticImageData } from "next/image";
+import { VideoPlayer } from "../video-player";
 import { BackLink } from "./back-link";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -182,18 +183,15 @@ export function BachsCaseStudyPage({ slug }: { slug: string }) {
 
             {/* The film has music but no speech; every word in it is on screen. */}
             <div data-reveal-block="cover" className="mt-8">
-              <video
-                controls
-                playsInline
-                preload="none"
-                poster="/work/bachs/film-poster.jpg"
+              <VideoPlayer
+                src="/work/bachs/film.mp4"
+                poster="/work/bachs/film-poster-title.jpg"
                 width={1920}
                 height={1080}
-                aria-label="20-second film with music. A song plays and each note costs a credit. At zero it stops. The founder has switched on credits in Bachs, so the customer buys 500 more inside the app and the music plays on. Every credit is on record."
-                className="block aspect-video h-auto w-full border border-coal bg-[#eef0fb]"
-              >
-                <source src="/work/bachs/film.mp4" type="video/mp4" />
-              </video>
+                seconds={20}
+                sound
+                label="20-second film with music. A song plays and each note costs a credit. At zero it stops. The founder has switched on credits in Bachs, so the customer buys 500 more inside the app and the music plays on. Every credit is on record."
+              />
             </div>
           </RevealSection>
 

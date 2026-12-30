@@ -42,6 +42,8 @@ function stateFor(el: Element, x: number, y: number): State {
   const link = el.closest("[data-card] a, [data-next] a");
   if (link && !size) return { mode: "word", word: "View project" };
   if (el.closest("[data-cursor-drag]")) return { mode: "word", word: "Drag" };
+  const own = el.closest("[data-cursor-word]")?.getAttribute("data-cursor-word");
+  if (own) return { mode: "word", word: own };
   const zoom = el.closest("[data-zoom]");
   if (zoom && !el.closest("button[aria-label]")) return { mode: "word", word: zoom.getAttribute("data-zoom") || "Expand" };
   return size ? { mode: "text", height: Math.min(Math.max(size, 18), 64) } : { mode: "rest" };
@@ -49,7 +51,7 @@ function stateFor(el: Element, x: number, y: number): State {
 
 /**
  * One small square, exactly on the pointer. Over text it becomes a caret as tall as the words, and over a project it
- * opens into a small rectangle that says "View project" (also Drag, Expand and Close). It never changes colour to say
+ * opens into a small rectangle that says "View project" (also Drag, Expand, Close, and Play on a film). It never changes colour to say
  * that something can be clicked: the lime highlight on the words does that. Its look is the .cursor-* rules in
  * globals.css. Fine pointers only; text fields keep the native cursor.
  */
@@ -139,6 +141,7 @@ export function CustomCursor() {
     window.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("pointerup", onUp, { passive: true });
     window.addEventListener("scroll", recheck, { passive: true, capture: true });
+    window.addEventListener("cursor:recheck", recheck);
     html.addEventListener("mouseleave", onLeave);
     return () => {
       html.classList.remove("has-custom-cursor", "cursor-top-layer");
@@ -148,6 +151,7 @@ export function CustomCursor() {
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("scroll", recheck, true);
+      window.removeEventListener("cursor:recheck", recheck);
       html.removeEventListener("mouseleave", onLeave);
     };
   }, [enabled]);

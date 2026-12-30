@@ -408,6 +408,11 @@ html.has-custom-cursor:not(.cursor-top-layer) dialog[open],
 html.has-custom-cursor:not(.cursor-top-layer) dialog[open] * {
   cursor: auto !important;
 }
+/* A film in full screen covers the custom cursor. */
+html.has-custom-cursor .video-player:fullscreen,
+html.has-custom-cursor .video-player:fullscreen * {
+  cursor: auto !important;
+}
 
 /* The Doherty idle tooltip: fades in with a 4px rise over 150ms, holds, and fades out when removed.
    Reduced motion: a plain fade. */
