@@ -7,6 +7,7 @@ import { flagshipName, flagshipProject, homeProjects } from "@/content/home-proj
 import { projects, type Project } from "@/content/site";
 import { SHOW_DRAFTS } from "./case-study/blocks";
 import { BachsCover } from "./covers/bachs-cover";
+import { HeroDoherty } from "./crew/hero-doherty";
 import { CoverToggle, ProjectCover } from "./covers/project-cover";
 import { useTransitionLink } from "./page-transition";
 import { RevealSection } from "./reveal-section";
@@ -73,7 +74,7 @@ export function ProjectCard({ project, priority, shape, className = "" }: { proj
 function FlagshipCard({ project }: { project: Project }) {
   const link = useTransitionLink(project.href);
   return (
-    <article data-card className="group/card md:col-span-3">
+    <article data-card className="group/card">
       <div className="relative">
         <Link href={project.href} aria-hidden tabIndex={-1} className={`relative block aspect-[4/3] overflow-hidden md:aspect-[2/1] ${project.tone}`} {...link}>
           <BachsCover className="md:hidden" />
@@ -106,7 +107,12 @@ export function SelectedWorks() {
       <Container className="pb-8 md:pb-12">
         <h2 className="sr-only">Selected work</h2>
         <div className="grid items-start gap-x-6 gap-y-14 md:grid-cols-3 md:gap-y-20 xl:gap-x-8">
-          {flagship && <FlagshipCard project={flagship} />}
+          {flagship && (
+            <div className="relative md:col-span-3">
+              <HeroDoherty />
+              <FlagshipCard project={flagship} />
+            </div>
+          )}
           {shown.map((p) => (
             <ProjectCard key={p.slug} project={p} priority={false} shape="aspect-[25/21]" />
           ))}
