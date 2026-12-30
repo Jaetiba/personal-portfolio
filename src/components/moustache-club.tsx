@@ -298,7 +298,7 @@ const MEMBERS: Member[] = [
 ];
 
 /** One character standing still, for use outside the footer: drawn standing on (0, 0) and facing right. */
-export function Character({ id }: { id: "butler" | "gentleman" | "baker" | "tiny" }) {
+export function Character({ id }: { id: "strongman" | "butler" | "gentleman" | "baker" | "tiny" }) {
   return MEMBERS.find((m) => m.id === id)?.body;
 }
 

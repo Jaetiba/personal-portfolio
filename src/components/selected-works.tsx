@@ -43,7 +43,7 @@ function Teaser({ project }: { project: Project }) {
   );
 }
 
-function ProjectCard({ project, priority, shape, className = "" }: { project: Project; priority: boolean; shape: string; className?: string }) {
+export function ProjectCard({ project, priority, shape, className = "" }: { project: Project; priority: boolean; shape: string; className?: string }) {
   const link = useTransitionLink(project.href);
   return (
     <article data-card className={`group/card ${className}`}>
