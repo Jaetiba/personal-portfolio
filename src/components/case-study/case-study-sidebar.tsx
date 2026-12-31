@@ -1,15 +1,14 @@
 "use client";
 
+import { BackLink } from "./back-link";
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 
 export type CaseStudySection = { id: string; label: string };
 
-// Sections are contiguous blocks; the one crossing this line (a 1px band at
-// ~1/3 of the viewport) is active. Because blocks touch, at most one
-// intersects at a time, and observers report the new state even after a jump.
-// Regions outside the listed sections (e.g. the hero) can stand in for one by
-// carrying data-spy-for="<section id>", so every scroll position maps to a link.
-const SPY_LINE = "-33% 0px -66.9% 0px";
+// The section being read is the last one that starts above this line, a third of the way down the screen. Regions
+// that have no link of their own (the introduction, the next case study, the footer) stand in for one with
+// data-spy-for="<section id>", so every scroll position maps to a link.
+const SPY_LINE = 0.33;
 
 /**
  * After a link click we hold the clicked item: first while the smooth scroll
@@ -19,10 +18,11 @@ const SPY_LINE = "-33% 0px -66.9% 0px";
  */
 type Hold = { id: string; phase: "scrolling" | "holding" } | null;
 
+/** Back and the section links, pinned together beside the article. On phones only Back is shown. */
 export function CaseStudySidebar({ sections }: { sections: CaseStudySection[] }) {
   const [active, setActive] = useState(sections[0]?.id);
   const hold = useRef<Hold>(null);
-  const onLine = useRef<string | null>(null); // section currently crossing the spy line
+  const onLine = useRef<string | null>(null); // the section being read
   const list = useRef<HTMLUListElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
   const barPlaced = useRef(false);
@@ -41,20 +41,23 @@ export function CaseStudySidebar({ sections }: { sections: CaseStudySection[] })
   }, [active]);
 
   useEffect(() => {
-    // One observer per section (watching the section plus any stand-in regions).
-    const observers = sections.map(({ id }) => {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          if (!entries.some((e) => e.isIntersecting)) return;
-          onLine.current = id;
-          if (!hold.current) setActive(id);
-        },
-        { rootMargin: SPY_LINE, threshold: 0 },
-      );
-      const targets = [document.getElementById(id), ...document.querySelectorAll(`[data-spy-for="${id}"]`)];
-      targets.forEach((el) => el && observer.observe(el));
-      return observer;
-    });
+    // In page order: the film sits inside the header, and wins because it starts later.
+    const ids = new Set(sections.map((s) => s.id));
+    const regions = [...document.querySelectorAll<HTMLElement>("[id], [data-spy-for]")]
+      .map((el) => ({ el, id: el.dataset.spyFor ?? el.id }))
+      .filter((r) => ids.has(r.id));
+    let frame = 0;
+    const look = () => {
+      frame = 0;
+      const line = window.innerHeight * SPY_LINE;
+      const id = regions.findLast((r) => r.el.getBoundingClientRect().top <= line)?.id ?? sections[0].id;
+      onLine.current = id;
+      if (!hold.current) setActive(id);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(look);
+    };
+    schedule();
 
     const release = () => {
       if (!hold.current) return;
@@ -67,15 +70,18 @@ export function CaseStudySidebar({ sections }: { sections: CaseStudySection[] })
     const onScroll = () => {
       // Scrolling after the programmatic scroll finished is the visitor's own.
       if (hold.current?.phase === "holding") release();
+      schedule();
     };
 
     window.addEventListener("scrollend", onScrollEnd);
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", schedule);
     window.addEventListener("wheel", release, { passive: true });
     window.addEventListener("touchstart", release, { passive: true });
     window.addEventListener("keydown", release);
     return () => {
-      observers.forEach((o) => o.disconnect());
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", schedule);
       window.removeEventListener("scrollend", onScrollEnd);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("wheel", release);
@@ -92,7 +98,7 @@ export function CaseStudySidebar({ sections }: { sections: CaseStudySection[] })
     setActive(id);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // The section's scroll-margin-top provides the offset from the top of the screen.
-    target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    target.scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "start" });
     history.replaceState(null, "", `#${id}`);
     // Keyboard and screen-reader users continue from the section they chose.
     target.focus({ preventScroll: true });
@@ -103,8 +109,14 @@ export function CaseStudySidebar({ sections }: { sections: CaseStudySection[] })
   }
 
   return (
-    <nav aria-label="Case study sections" className="text-[0.9375rem]">
-      <ul ref={list} className="relative flex flex-col gap-5 pointer-coarse:gap-0">
+    <aside className="lg:sticky lg:top-4 lg:mt-4 lg:self-start">
+      <BackLink />
+      {/* Short screens: tighter, so every link still fits. */}
+      <nav
+        aria-label="Case study sections"
+        className="mt-7 hidden text-[0.9375rem] lg:block [@media(max-height:699px)]:mt-3 [@media(max-height:480px)]:mt-0"
+      >
+      <ul ref={list} className="relative flex flex-col gap-5 pointer-coarse:gap-0 [@media(max-height:699px)]:gap-3 [@media(max-height:480px)]:gap-1.5">
         <span
           ref={bar}
           aria-hidden
@@ -123,6 +135,7 @@ export function CaseStudySidebar({ sections }: { sections: CaseStudySection[] })
           </li>
         ))}
       </ul>
-    </nav>
+      </nav>
+    </aside>
   );
 }

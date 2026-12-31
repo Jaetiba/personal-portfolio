@@ -13,7 +13,6 @@ import {
   loopOutcome,
   loopRole,
 } from "@/content/loop";
-import { BackLink } from "./back-link";
 import { RevealSection } from "../reveal-section";
 import { CoverToggle, ProjectCover, type CoverName } from "../covers/project-cover";
 import { SiteFooter } from "../site-footer";
@@ -78,15 +77,12 @@ export function ProductCaseStudyPage({ slug, title, meta, hero, cover }: Props) 
   return (
     <div id="top">
       <SiteHeader progress />
-      <BackLink />
 
       <div className="mx-auto w-full max-w-[1440px] px-5 pb-24 sm:px-8 lg:grid lg:grid-cols-[240px_minmax(0,912px)] lg:gap-x-3 lg:px-9">
-        <aside className="hidden lg:sticky lg:top-10 lg:mt-7 lg:block lg:self-start">
-          <CaseStudySidebar sections={SECTIONS} />
-        </aside>
+        <CaseStudySidebar sections={SECTIONS} />
 
         <main id="main-content" data-cursor="on-light" tabIndex={-1} className="min-w-0 focus:outline-none">
-          <RevealSection as="header" data-spy-for="overview" className="pt-2 lg:pt-4">
+          <RevealSection as="header" id="overview" tabIndex={-1} className="scroll-mt-40 pt-2 focus:outline-none lg:pt-19">
             <h1 data-reveal className="max-w-3xl text-balance font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-coal sm:text-5xl lg:text-[4rem]">
               {title}
             </h1>
@@ -114,7 +110,7 @@ export function ProductCaseStudyPage({ slug, title, meta, hero, cover }: Props) 
             )}
           </RevealSection>
 
-          <CaseSection id="overview" title={loopHook.question}>
+          <CaseSection spyFor="overview" title={loopHook.question}>
             <Paragraphs lines={loopHook.body} />
           </CaseSection>
 

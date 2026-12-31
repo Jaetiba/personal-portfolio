@@ -1,4 +1,4 @@
-import { DRAW, INK, JOINT, REST, type Kind, type Side } from "./drawings";
+import { DRAW, INK, JOINT, REST, STONE, type Kind, type Side } from "./drawings";
 import { back, clamp, ez, vis } from "./motion";
 
 const { sin, hypot, PI } = Math;
@@ -15,6 +15,8 @@ export type Pose = {
   hop?: number;
   squash?: number;
   run?: unknown;
+  /** Steps a second for a walk. Left out, they run. */
+  gait?: number;
   /** Where the pupils point, each from -1 to 1. */
   look?: number[];
   /** Surprise, 0 to 1. */
@@ -45,12 +47,17 @@ export class Rig {
   p = {} as Record<Part, SVGElement>;
   legs: SVGElement[] = [];
   arm: Partial<Record<Side, SVGElement>> = {};
+  /** Pale copies of the arms, behind everything, so an arm shows against a doorway of the same colour. */
+  private under: SVGElement[] = [];
 
   constructor(
     readonly kind: Kind,
     line = INK,
+    /** Adds the pale edge around the arms. The footer's styles draw the one around the body. */
+    edged = false,
   ) {
-    this.html = `<g data-rig="${this.id}">${DRAW[kind](line, `crew-${this.id}`)}</g>`;
+    const under = edged ? `<g data-under fill="none" stroke="${STONE}" stroke-linecap="round"><path/><path/></g>` : "";
+    this.html = `<g data-rig="${this.id}">${under}${DRAW[kind](line, `crew-${this.id}`)}</g>`;
   }
 
   mount(root: Element) {
@@ -58,6 +65,7 @@ export class Rig {
     const q = (s: string) => this.g.querySelector<SVGElement>(s) ?? undefined;
     this.legs = [...this.g.querySelectorAll<SVGElement>("[data-leg]")];
     PARTS.forEach((n) => (this.p[n] = q(`[data-${n}]`)!));
+    this.under = [...(q("[data-under]")?.children ?? [])] as SVGElement[];
     this.arm = { L: q("[data-arm=L]"), R: q("[data-arm=R]") };
     this.set({ x: 0, y: 0 });
     return this;
@@ -67,7 +75,7 @@ export class Rig {
     const p = this.p as Partial<Record<Part, SVGElement>> & Pick<Record<Part, SVGElement>, "eye" | "pup" | "tache" | "bang" | "lines">;
     const [s, t, S, q, f] = [clamp(o.shock || 0), o.t || 0, o.s || 1, o.squash || 0, o.flip ? -1 : 1];
     this.g.setAttribute("transform", `translate(${o.x} ${o.y - (o.hop || 0)}) rotate(${o.lean || 0}) scale(${S * f * (1 - q * 0.12)} ${S * (1 + q * 0.14)})`);
-    this.legs.forEach((l, i) => l.setAttribute("transform", o.run ? `rotate(${sin(t * 22 + i * PI) * 34})` : ""));
+    this.legs.forEach((l, i) => l.setAttribute("transform", o.run ? `rotate(${sin(t * (o.gait || 22) + i * PI) * (o.gait ? 24 : 34)})` : ""));
 
     const bl = s < 0.05 && (t + this.id * 1.37) % 4.3 < 0.13 ? 0.1 : 1;
     const e = 1 + s * 0.42;
@@ -107,7 +115,12 @@ export class Rig {
       const [dx, dy] = [h[0] - j[0], h[1] - j[1]];
       const d = hypot(dx, dy) || 1;
       const n = (h[2] || 0) * 2;
-      A.firstElementChild!.setAttribute("d", `M${j[0]} ${j[1]}Q${(j[0] + h[0]) / 2 - (dy / d) * n} ${(j[1] + h[1]) / 2 + (dx / d) * n} ${h[0]} ${h[1]}`);
+      const line = A.firstElementChild!;
+      const path = `M${j[0]} ${j[1]}Q${(j[0] + h[0]) / 2 - (dy / d) * n} ${(j[1] + h[1]) / 2 + (dx / d) * n} ${h[0]} ${h[1]}`;
+      line.setAttribute("d", path);
+      const u = this.under[k === "L" ? 0 : 1];
+      u?.setAttribute("d", path);
+      u?.setAttribute("stroke-width", String(Number(line.getAttribute("stroke-width")) + 11));
       const c = A.querySelector("circle");
       c?.setAttribute("cx", String(h[0]));
       c?.setAttribute("cy", String(h[1]));

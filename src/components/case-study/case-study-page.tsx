@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import Image, { type StaticImageData } from "next/image";
-import { BackLink } from "./back-link";
 import { caseStudies, hasEvidence } from "@/content/case-studies";
 import { RevealSection } from "../reveal-section";
 import { SiteFooter } from "../site-footer";
@@ -98,17 +97,12 @@ export function CaseStudyPage({ slug, title, meta, hero, cover, question, screen
   return (
     <div id="top">
       <SiteHeader progress />
-      <BackLink />
 
       <div className="mx-auto w-full max-w-[1440px] px-5 pb-24 sm:px-8 lg:grid lg:grid-cols-[240px_minmax(0,912px)] lg:gap-x-3 lg:px-9">
-        {/* Sticky within the grid row: pinned near the top while the
-            article scrolls, and released (not overlapping) when the article ends. */}
-        <aside className="hidden lg:sticky lg:top-10 lg:mt-7 lg:block lg:self-start">
-          <CaseStudySidebar sections={visible.map(({ id, label }) => ({ id, label }))} />
-        </aside>
+        <CaseStudySidebar sections={visible.map(({ id, label }) => ({ id, label }))} />
 
         <main id="main-content" data-cursor="on-light" tabIndex={-1} className="min-w-0 focus:outline-none">
-          <RevealSection as="header" data-spy-for="overview" className="pt-2 lg:pt-4">
+          <RevealSection as="header" id="overview" tabIndex={-1} className="scroll-mt-40 pt-2 focus:outline-none lg:pt-19">
             <h1 data-reveal className="max-w-3xl text-balance font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-coal sm:text-5xl lg:text-[4rem]">
               {title}
             </h1>
@@ -139,7 +133,7 @@ export function CaseStudyPage({ slug, title, meta, hero, cover, question, screen
 
           <CaseSummary slug={slug} />
 
-          <CaseSection id="overview" title={question}>
+          <CaseSection spyFor="overview" title={question}>
             <Paragraphs lines={c.context.slice(0, 3)} />
           </CaseSection>
 

@@ -10,7 +10,7 @@ export const bachsSummary = "A concept for selling, spending and tracking credit
 
 export const bachsTitle = "What happens when a customer runs out of credits halfway through?";
 
-export const bachsStatus = "This is my own concept. I don’t work with Bachs, and they haven’t reviewed it.";
+export const bachsStatus = "This is my own concept. I don’t work with Bachs yet, and they haven’t reviewed it.";
 
 export const bachsMeta = [
   { label: "Type", value: ["Unsolicited concept"] },
@@ -18,6 +18,14 @@ export const bachsMeta = [
   { label: "Date", value: ["December 2026"] },
   { label: "Built", value: ["Working prototype"] },
 ];
+
+export const bachsChoice = {
+  title: "Why I chose Bachs",
+  body: [
+    "I picked Bachs because I love how much they care about their product and their customers. They answer people’s threads on X, they run webinars about the product, and they’re always adding something new, useful and cool to it. They also have a really cool team.",
+    "I wanted to design something for people who care about their craft that much.",
+  ],
+};
 
 export const bachsOverview = {
   title: "What Bachs does",
@@ -36,7 +44,7 @@ export const bachsWhy = {
   title: "Why this matters to Bachs",
   body: [
     "A lot of AI tools charge with credits. That’s a big part of the market, and Bachs could be missing out on it, because a founder can take the money through Bachs but has nowhere to keep count of the credits.",
-    "That’s why this is so important. Bachs already has [credit billing on its roadmap](https://bachs.userjot.com/feedback/p/credit-based-billing), and this is how I’d design it.",
+    "That’s why this is so important. This is how I’d design it.",
   ],
   evidenceTitle: "Is it a real problem?",
   evidence: [
@@ -151,9 +159,9 @@ export const bachsDecisions: LoopDecision[] = [
     ],
   },
   {
-    title: "The label makes the event name",
+    title: "The label makes the code name",
     fields: [
-      { label: "At first", text: "Each action needed two names, one for customers and an event name for the code." },
+      { label: "At first", text: "Each action needed two names, one for customers and a code name for the code." },
       { label: "Where it broke", text: "I mixed them up on my own screen." },
       { label: "Now", text: "The founder types “Image made” and Bachs writes image_made. They can edit it before saving. Renaming the label later won’t break the app." },
     ],

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { StaticImageData } from "next/image";
 import {
   PROTOTYPE_URL,
+  bachsChoice,
   bachsDecisions,
   bachsDesign,
   bachsFounder,
@@ -16,17 +17,18 @@ import {
   bachsWhy,
 } from "@/content/bachs";
 import { newTab } from "@/content/site";
+import { buttonClass, NewTabHint } from "../ui";
 import { VideoPlayer } from "../video-player";
 import { RevealSection } from "../reveal-section";
 import { SiteFooter } from "../site-footer";
 import { SiteHeader } from "../site-header";
 import { CaseSection } from "./blocks";
 import { CaseFacts } from "./case-facts";
+import { PrototypeCard } from "./prototype-card";
 import { CaseStudySidebar } from "./case-study-sidebar";
 import { CaseTable } from "./case-table";
 import { DecisionBlock, decisionList } from "./decision";
 import { ImpactFacts } from "./impact-facts";
-import { BackLink } from "./back-link";
 import { ZoomImage } from "./lightbox";
 import { NextCaseStudy } from "./next-case-study";
 
@@ -96,6 +98,7 @@ const SHOTS: Record<string, { src: StaticImageData; alt: string }> = {
 
 const SECTIONS = [
   { id: "overview", label: "Overview" },
+  { id: "film", label: "Film" },
   { id: "why", label: "Why it matters" },
   { id: "founder", label: "Using Bachs first" },
   { id: "design", label: "The design" },
@@ -143,33 +146,17 @@ function Shot({ id, caption, sizes = wide }: { id: string; caption: string; size
   );
 }
 
-function PrototypeLink() {
-  return (
-    <a
-      href={PROTOTYPE_URL}
-      {...newTab}
-      className="group mt-8 inline-flex min-h-11 items-center gap-1.5 text-lg font-medium text-coal underline decoration-1 underline-offset-4"
-    >
-      Try the prototype
-      <span className="sr-only"> (opens in a new tab)</span>
-    </a>
-  );
-}
-
 /** The Bachs credit billing concept: what Bachs does and why it matters, then the design. All copy is in content/bachs.ts. */
 export function BachsCaseStudyPage({ slug }: { slug: string }) {
   return (
     <div id="top">
       <SiteHeader progress />
-      <BackLink />
 
       <div className="mx-auto w-full max-w-[1440px] px-5 pb-24 sm:px-8 lg:grid lg:grid-cols-[240px_minmax(0,912px)] lg:gap-x-3 lg:px-9">
-        <aside className="hidden lg:sticky lg:top-10 lg:mt-7 lg:block lg:self-start">
-          <CaseStudySidebar sections={SECTIONS} />
-        </aside>
+        <CaseStudySidebar sections={SECTIONS} />
 
         <main id="main-content" data-cursor="on-light" tabIndex={-1} className="min-w-0 focus:outline-none">
-          <RevealSection as="header" data-spy-for="overview" className="pt-2 lg:pt-4">
+          <RevealSection as="header" id="overview" tabIndex={-1} className="scroll-mt-40 pt-2 focus:outline-none lg:pt-19">
             <h1 data-reveal className="max-w-3xl text-balance font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-coal sm:text-5xl lg:text-[4rem]">
               {bachsTitle}
             </h1>
@@ -183,7 +170,15 @@ export function BachsCaseStudyPage({ slug }: { slug: string }) {
               <Paragraphs lines={bachsDesign.film} />
             </div>
             {/* The film has music but no speech; every word in it is on screen. */}
-            <div data-reveal-block="cover" className="mt-8">
+            <div className="mt-8 [container-type:inline-size]">
+              {/* Its link shows the whole film and its controls (60px) above the dock (6rem with a gap): 80px from the top
+                  where there is room, nearer where there isn't. Very short screens get a smaller film, so it still fits. */}
+              <div
+                id="film"
+                tabIndex={-1}
+                className="max-w-[max(20rem,calc((100svh-10.75rem)*16/9))] scroll-mt-[clamp(1rem,calc(100svh-9.75rem-56.25cqw),5rem)] focus:outline-none"
+              >
+              <div data-reveal-block="cover">
               <VideoPlayer
                 src="/work/bachs/film.mp4"
                 poster="/work/bachs/film-poster.jpg"
@@ -194,9 +189,19 @@ export function BachsCaseStudyPage({ slug }: { slug: string }) {
                 label="57-second film with music. A song stops because the customer is two credits short. The founder switches on credits in Bachs, prices each action, adds a second credit type, lets unused credits roll over and sells it with one link. The customer gets a warning, then pays inside the app through Bachs Elements, which takes the app’s own colours and font. The song finishes, and both sides see the same 498 credits."
               />
             </div>
+              </div>
+            </div>
+            <a href={PROTOTYPE_URL} {...newTab} className={buttonClass("lime", "mt-8 px-6! py-3.5! text-base!")}>
+              Try the prototype
+              <NewTabHint target="_blank" />
+            </a>
           </RevealSection>
 
-          <CaseSection id="overview" title={bachsOverview.title}>
+          <CaseSection spyFor="overview" title={bachsChoice.title}>
+            <Paragraphs lines={bachsChoice.body} />
+          </CaseSection>
+
+          <CaseSection spyFor="overview" title={bachsOverview.title}>
             <Paragraphs lines={bachsOverview.body} />
             <h3 className={`mt-14 ${subTitle}`}>{bachsOverview.creditsTitle}</h3>
             <Paragraphs lines={bachsOverview.credits} />
@@ -277,7 +282,7 @@ export function BachsCaseStudyPage({ slug }: { slug: string }) {
 
           <CaseSection id="unknown" title={bachsUnknown.title}>
             <Paragraphs lines={bachsUnknown.body} />
-            <PrototypeLink />
+            <PrototypeCard href={PROTOTYPE_URL} />
           </CaseSection>
         </main>
       </div>

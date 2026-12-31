@@ -16,8 +16,8 @@ import { Container } from "./ui";
 const sizes = "(min-width: 768px) 50vw, 100vw";
 
 /** The card's animated cover, its picture, or a labelled block until a real image is added. */
-function Tile({ project, priority }: { project: Project; priority: boolean }) {
-  if (project.cover) return <ProjectCover name={project.cover} className="absolute inset-0" />;
+function Tile({ project, priority, tall }: { project: Project; priority: boolean; tall?: boolean }) {
+  if (project.cover) return <ProjectCover name={project.cover} tall={tall} className="absolute inset-0" />;
   return project.image ? (
     <Image
       src={project.image}
@@ -38,7 +38,23 @@ function Teaser({ project }: { project: Project }) {
   return <p className="mt-1.5 max-w-lg text-[0.9375rem] leading-relaxed text-muted">{project.teaser}</p>;
 }
 
-export function ProjectCard({ project, priority, shape, className = "" }: { project: Project; priority: boolean; shape: string; className?: string }) {
+export function ProjectCard({
+  project,
+  priority,
+  shape,
+  tall,
+  toggle,
+  className = "",
+}: {
+  project: Project;
+  priority: boolean;
+  shape: string;
+  /** The cover is taller than it is wide. */
+  tall?: boolean;
+  /** Where the pause button goes, instead of the bottom left. */
+  toggle?: string;
+  className?: string;
+}) {
   const link = useTransitionLink(project.href);
   return (
     <article data-card className={`group/card ${className}`}>
@@ -46,9 +62,9 @@ export function ProjectCard({ project, priority, shape, className = "" }: { proj
           tree; mouse users can still click the cover. The pause button sits beside it, never inside it. */}
       <div className="relative">
         <Link href={project.href} aria-hidden tabIndex={-1} className={`relative block overflow-hidden ${shape} ${project.tone}`} {...link}>
-          <Tile project={project} priority={priority} />
+          <Tile project={project} priority={priority} tall={tall} />
         </Link>
-        {project.cover && <CoverToggle />}
+        {project.cover && <CoverToggle className={toggle} />}
       </div>
       <h3 className="mt-5 flex flex-wrap items-baseline gap-x-2.5 text-lg leading-snug">
         <Link href={project.href} className="card-title font-semibold tracking-tight text-ink" {...link}>

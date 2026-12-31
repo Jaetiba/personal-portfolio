@@ -22,12 +22,15 @@ export const emailAddress = "nadetiba@gmail.com";
  */
 export const resumePath = "/Nifemi_Adetiba_CV.pdf?v=20261228-2";
 
+/** Every outside link to me, in one place. Change one here and the whole site follows. */
 export const links = {
   bookCall: "https://calendly.com/nadetiba/30min",
   telegram: "https://t.me/nifemi_adetiba",
   email: `mailto:${emailAddress}`,
-  linkedin: "https://linkedin.com/in/nifemi-adetiba-b17476321",
+  linkedin: "https://www.linkedin.com/in/nifemiadetiba/",
   github: "https://github.com/Jaetiba",
+  instagram: "https://www.instagram.com/bakedbynifemi/",
+  x: "https://x.com/nifemi_adetiba",
   resume: resumePath,
 };
 
@@ -39,9 +42,12 @@ export const aboutHref = aboutHasContent() || process.env.NODE_ENV !== "producti
 
 export const navItems = [
   { label: "Work", href: "/#selected-works" },
+  { label: "Side quests", href: "/side-quests" },
+  { label: "Writing", href: "/writing" },
   { label: "About", href: aboutHref },
-  { label: "Freelance", href: "/#freelance" },
 ];
+/** In the phone menu and the footer, but not in the dock. */
+export const freelanceItem = { label: "Freelance", href: "/#freelance" };
 
 export type Project = {
   slug: string;

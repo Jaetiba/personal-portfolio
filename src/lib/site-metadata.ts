@@ -7,13 +7,13 @@ export const SITE_URL = "https://www.nifemiadetiba.com";
  * The link preview is a 1200 x 630 picture in public/og: a case study shows its own cover, every other page the home
  * card. Apps keep a preview for a long time, so give a changed picture a new file name.
  */
-export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }): Metadata {
+export function pageMetadata({ title, description, path, picture }: { title: string; description: string; path: string; /** A page's own preview picture. */ picture?: { url: string; alt: string } }): Metadata {
   const project = path.startsWith("/work/") ? path.slice("/work/".length) : null;
   const image = {
-    url: `/og/${project ?? "home"}.jpg`,
+    url: picture?.url ?? `/og/${project ?? "home"}.jpg`,
     width: 1200,
     height: 630,
-    alt: project ? title : "I make complex products easy to use and trust. Five characters with moustaches look up at the words.",
+    alt: picture ? picture.alt : project ? title : "I make complex products easy to use and trust. Five characters with moustaches look up at the words.",
   };
   return {
     title,

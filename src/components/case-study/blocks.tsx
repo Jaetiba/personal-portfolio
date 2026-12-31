@@ -4,11 +4,12 @@ import { RevealSection } from "../reveal-section";
 /**
  * A case-study section: a title and space around it. The title animates in word by word when the section scrolls into
  * view. Sections stack with no gaps between them (spacing is padding inside each), which the sidebar's scroll-spy
- * relies on. scroll-margin puts the section's first line near the top of the screen.
+ * relies on. scroll-margin puts the title 80px from the top of the screen. The introduction has no id of its own:
+ * its link goes to the top of the page, so it only names that link (`spyFor`).
  */
-export function CaseSection({ id, title, children }: { id: string; title?: ReactNode; children?: ReactNode }) {
+export function CaseSection({ id, spyFor, title, children }: { id?: string; spyFor?: string; title?: ReactNode; children?: ReactNode }) {
   return (
-    <RevealSection id={id} tabIndex={-1} className="scroll-mt-10 pt-12 pb-8 focus:outline-none md:pt-[4.5rem] md:pb-12">
+    <RevealSection id={id} data-spy-for={spyFor} tabIndex={-1} className="scroll-mt-8 md:scroll-mt-2 pt-12 pb-8 focus:outline-none md:pt-[4.5rem] md:pb-12">
       {title && <CaseTitle>{title}</CaseTitle>}
       {children}
     </RevealSection>

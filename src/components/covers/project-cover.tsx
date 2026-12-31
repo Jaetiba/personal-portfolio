@@ -14,7 +14,20 @@ const COVERS = { gdg: GdgCover, zenvyra: ZenvyraCover, shuttlers: ShuttlersCover
 export type CoverName = keyof typeof COVERS;
 
 /** An animated cover that fills its box. Decorative unless it gets a `label`. */
-export function ProjectCover({ name, label, className }: { name: CoverName; label?: string; className?: string }) {
+export function ProjectCover({
+  name,
+  label,
+  className,
+  tall,
+}: {
+  name: CoverName;
+  label?: string;
+  className?: string;
+  /** For a box taller than it is wide. Shuttlers and Carbon have a drawing for it; the others crop. */
+  tall?: boolean;
+}) {
+  if (tall && name === "shuttlers") return <ShuttlersCover tall label={label} className={className} />;
+  if (tall && name === "carbon") return <CarbonCover tall label={label} className={className} />;
   const Cover = COVERS[name];
   return <Cover label={label} className={className} />;
 }

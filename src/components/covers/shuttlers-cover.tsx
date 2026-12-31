@@ -70,14 +70,15 @@ function build(q: (s: string) => Element[]) {
   return tl;
 }
 
-export function ShuttlersCover({ className = "", label }: { className?: string; label?: string }) {
+/** `tall` is the same scene for a 4:5 box: bigger words above, the stop nearer the bus, and a deeper road. */
+export function ShuttlersCover({ className = "", label, tall }: { className?: string; label?: string; tall?: boolean }) {
   const ref = useCoverTimeline<SVGSVGElement>(build);
   const id = useId().replace(/:/g, "");
   return (
     <svg
       ref={ref}
       data-cover
-      viewBox="0 0 1200 900"
+      viewBox={tall ? "0 -250 1000 1250" : "0 0 1200 900"}
       preserveAspectRatio="xMidYMid slice"
       className={`absolute inset-0 block size-full font-sans ${className}`}
       {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
@@ -86,27 +87,29 @@ export function ShuttlersCover({ className = "", label }: { className?: string; 
         <clipPath id={`${id}solid`}><rect className="solid" x="-20" y="-20" width="700" height="340" /></clipPath>
         <clipPath id={`${id}outline`}><rect className="outline" x="660" y="-20" width="720" height="340" /></clipPath>
       </defs>
-      <rect width="1200" height="900" fill={GREEN} />
+      <rect y="-250" width="1200" height="1250" fill={GREEN} />
 
-      <g fontSize="112" fontWeight="600" letterSpacing="-4" fill={INK}>
+      <g fontSize="112" fontWeight="600" letterSpacing="-4" fill={INK} transform={tall ? "translate(-6 -290) scale(1.07)" : undefined}>
         <text x="84" y="212">Your bus is</text>
         {LINES.map((line, i) => (
           <text key={line} className="line" x="84" y="326" opacity={i === 2 ? 1 : 0}>{line}</text>
         ))}
       </g>
 
-      <rect y={ROAD} width="1200" height="160" fill={INK} />
+      <rect y={ROAD} width="1200" height={tall ? 260 : 160} fill={INK} />
       <g className="dashes" fill={GREEN}>
         {Array.from({ length: 12 }, (_, i) => <rect key={i} x={i * 120 + 20} y={ROAD + 56} width="64" height="8" rx="4" />)}
       </g>
 
       {/* Someone waiting at the stop. */}
+      <g transform={tall ? "translate(-150 0)" : undefined}>
       <g className="stop" fill={INK}>
         <rect x="1000" y="452" width="10" height={ROAD - 452} />
         <circle cx="1005" cy="440" r="46" />
         <path d="M987 428a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v24a5 5 0 0 1-5 5v4h-7v-4h-12v4h-7v-4a5 5 0 0 1-5-5zM993 428v12h24v-12z" fill={GREEN} fillRule="evenodd" />
         <circle cx="1088" cy="572" r="27" />
         <path d={`M1050 ${ROAD}V648a38 38 0 0 1 76 0V${ROAD}Z`} />
+      </g>
       </g>
 
       <g transform={`translate(84 ${ROAD - 280})`}>

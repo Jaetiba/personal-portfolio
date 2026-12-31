@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { emailAddress } from "@/content/site";
+import { useCopyEmail } from "@/lib/copy-email";
 import { NewTabHint } from "./ui";
 
 const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(emailAddress)}`;
@@ -35,13 +36,10 @@ export function EmailLink({
   tone?: "light" | "dark";
 }) {
   const [open, setOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const { copied, copy, announcement } = useCopyEmail();
   const root = useRef<HTMLSpanElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const timer = useRef<number | undefined>(undefined);
   const panelId = useId();
-
-  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   useEffect(() => {
     if (!open) return;
@@ -60,17 +58,6 @@ export function EmailLink({
       document.removeEventListener("pointerdown", onPointerDown);
     };
   }, [open]);
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(emailAddress);
-      setCopied(true);
-      window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setCopied(false), 2500);
-    } catch {
-      // Clipboard blocked: the address is still shown in the panel.
-    }
-  }
 
   return (
     <span
@@ -113,7 +100,7 @@ export function EmailLink({
           Open in mail app
         </a>
         <span role="status" className="sr-only">
-          {copied ? `Email address copied: ${emailAddress}` : ""}
+          {announcement}
         </span>
       </div>
     </span>

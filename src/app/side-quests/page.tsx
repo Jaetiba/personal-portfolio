@@ -16,7 +16,6 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function SideQuestsPage() {
-  const cards = sideQuests.flatMap(({ slug, shape }) => projects.filter((p) => p.slug === slug).map((project) => ({ project, shape })));
   return (
     <div id="top">
       <SiteHeader />
@@ -33,9 +32,16 @@ export default function SideQuestsPage() {
         <Container className="pb-20 md:pb-28">
           <QuestScenes />
           <h2 className="sr-only">Projects</h2>
-          <div className="mt-12 grid items-start gap-x-8 gap-y-14 md:grid-cols-2">
-            {cards.map(({ project, shape }) => (
-              <ProjectCard key={project.slug} project={project} shape={shape} priority={false} />
+          {/* Three columns that start at different heights. Narrow screens drop the columns and put the cards in order. */}
+          <div className="quest-grid mt-12 grid items-start gap-x-9 gap-y-16 min-[900px]:grid-cols-3">
+            {sideQuests.map(({ start, cards }, i) => (
+              <div key={i} className={`contents min-[900px]:grid min-[900px]:gap-y-16 ${start}`}>
+                {cards.map((card) => {
+                  const className = `${card.order} min-[900px]:order-none`;
+                  const project = projects.find((p) => p.slug === card.slug);
+                  return project && <ProjectCard key={card.slug} project={project} shape={card.shape} tall={card.tall} toggle={card.toggle} priority={false} className={className} />;
+                })}
+              </div>
             ))}
           </div>
         </Container>

@@ -18,7 +18,8 @@ const useSmall = () =>
   );
 
 /**
- * The crew at the bottom of every page. Hover, focus or press one and they say something. With reduced motion they
+ * The crew at the bottom of every page, each with a pale edge so nobody disappears in front of a doorway of their own
+ * colour. Hover, focus or press one and they say something. With reduced motion they
  * stand still and still talk. The box has the drawing's shape before it is filled, so nothing moves on the page.
  */
 export function FooterScene() {
@@ -67,8 +68,8 @@ export function FooterScene() {
   useEffect(() => scene.current?.pause(paused), [paused, reduced, small]);
 
   return (
-    <div className="relative">
-      <div ref={host} className="aspect-[1440/456] max-[899px]:aspect-[760/364] [&>svg]:block" />
+    <div className="relative -mt-5 max-[899px]:mt-0">
+      <div ref={host} className="aspect-[1440/500] max-[899px]:aspect-[760/390] [&_[data-body]]:stroke-stone [&_[data-body]]:[paint-order:stroke] [&_[data-body]]:[stroke-width:9] [&>svg]:block [&>svg]:overflow-visible" />
       <div
         ref={bubble}
         aria-live="polite"

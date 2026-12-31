@@ -12,6 +12,12 @@
   --color-night: #141413;
   /* The accent: main actions, highlights, progress, hover and selection. Always with coal text on it. */
   --color-lime: #cff35b;
+  /* Credits in the prototype card, and "not yet" in article diagrams. */
+  --color-peach: #f6bc86;
+
+  /* Motion: "grow" for things under the pointer, "settle" for things that drop into place. */
+  --ease-grow: cubic-bezier(0.3, 0.65, 0.05, 1);
+  --ease-settle: cubic-bezier(0.19, 1, 0.22, 1);
 
   /* Type */
   --font-serif: var(--font-gloock), Georgia, "Times New Roman", serif;
@@ -109,7 +115,8 @@ body {
   transform-origin: right center;
   transition: transform 200ms ease-out;
 }
-.link-draw:focus-visible::after {
+.link-draw:focus-visible::after,
+a:focus-visible .link-draw::after {
   transform: scaleX(1);
   transform-origin: left center;
   transition-duration: 260ms;
@@ -123,6 +130,20 @@ body {
 }
 [data-card] .link-draw::after {
   display: none;
+}
+/* Icons: the marker answers to the whole 44px link, and reaches past the icon so a solid one does not hide it. */
+[data-cursor="on-light"] .icon-link .link-draw::after {
+  right: -5px;
+  bottom: -5px;
+  left: -5px;
+  height: 0.875rem;
+}
+@media (hover: hover) {
+  .icon-link:hover .link-draw::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+    transition-duration: 260ms;
+  }
 }
 /* A thin lime line would vanish on stone, so on light surfaces the underline is a lime marker behind the words.
    On dark surfaces it is a lime line. */
@@ -151,8 +172,42 @@ body {
 }
 @media (hover: hover) {
   [data-card]:hover .card-title,
+  [data-article-card]:hover .card-title,
   .group:hover .offer-name {
     background-size: 100% 0.5em;
+  }
+}
+
+.card-title:has(a:focus-visible) {
+  background-size: 100% 0.5em;
+}
+
+/* Articles: a step of a diagram drops into place. With reduced motion every change in an article is instant. */
+.step-in {
+  animation: step-in 550ms var(--ease-settle) both;
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-article] *,
+  [data-article] *::before,
+  [data-article] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Side quests: the other cards step back while one is hovered. */
+@media (hover: hover) {
+  .quest-grid [data-card] {
+    transition: opacity 250ms ease-out;
+  }
+  .quest-grid:has([data-card]:hover) [data-card]:not(:hover) {
+    opacity: 0.45;
   }
 }
 
@@ -258,7 +313,8 @@ body {
     opacity: 0;
     transition: opacity 120ms;
   }
-  .link-draw:focus-visible::after {
+  .link-draw:focus-visible::after,
+  a:focus-visible .link-draw::after {
     opacity: 1;
   }
   .btn-fill {
@@ -274,7 +330,8 @@ body {
   }
 }
 @media (prefers-reduced-motion: reduce) and (hover: hover) {
-  .link-draw:hover::after {
+  .link-draw:hover::after,
+  .icon-link:hover .link-draw::after {
     opacity: 1;
   }
   .btn-fill:hover::before {
