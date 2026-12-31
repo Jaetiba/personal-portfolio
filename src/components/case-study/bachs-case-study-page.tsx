@@ -219,7 +219,6 @@ export function BachsCaseStudyPage({ slug }: { slug: string }) {
           </CaseSection>
 
           <CaseSection id="design" title={bachsDesign.title}>
-            <PrototypeLink />
             <Paragraphs lines={bachsDesign.intro} />
             {bachsMoments.map((m) => (
               <section key={m.title} className="mt-11 md:mt-16">
