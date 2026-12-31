@@ -35,9 +35,8 @@ export const bachsOverview = {
 export const bachsWhy = {
   title: "Why this matters to Bachs",
   body: [
-    "Lots of AI apps sell credits. With Bachs, a founder can take the money, but they have to build the counting themselves.",
-    "Some payment companies, like [Dodo Payments](https://docs.dodopayments.com/features/credit-based-billing), already do the counting for them. So a founder who sells credits has a reason to go there instead.",
-    "Bachs has already said it plans to build this. Here’s how I’d do it.",
+    "A lot of AI tools charge with credits. That’s a big part of the market, and Bachs could be missing out on it, because a founder can take the money through Bachs but has nowhere to keep count of the credits.",
+    "That’s why this is so important. Bachs already has [credit billing on its roadmap](https://bachs.userjot.com/feedback/p/credit-based-billing), and this is how I’d design it.",
   ],
   evidenceTitle: "Is it a real problem?",
   evidence: [
