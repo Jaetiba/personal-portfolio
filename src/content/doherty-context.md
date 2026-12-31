@@ -3,6 +3,7 @@
 - GDG on Campus CU (community website): designed and built the chapter's website after his track members ran the research. Live at https://gdgcu-website.vercel.app
 - Carbon Teardown (fintech UX teardown): "Rated 4.4 on Google Play, yet users kept reporting loan limit cuts with no explanation."
 - Shuttlers Teardown (mobility UX teardown): "What should a bus app say when it can't tell where the bus is?"
+- Bachs Credits (fintech, unsolicited concept): "What happens when a customer runs out of credits halfway through?"
 - HSL Hub (startup community dashboard): "Rebuilding a community's home base from the ground up."
 - Retour (founder-led): a refund management product for merchants.
 - AURA TradeBot (fintech UX, automated trading): "Designing trust into an automated trading bot." Status: launched, since discontinued by the team.
@@ -41,6 +42,15 @@ Final screens: Landing Page Hero ("Trade automatically. Stay in control."), Moni
 What this demonstrates: trust built into the product, not bolted on after.
 For founders: designed a full trust-building funnel for a product category people are inherently skeptical of, from first landing to live trading. The progression from paper trading to live execution gives users control at every step, turning a high-friction signup into a gradual commitment.
 For recruiters: shows fintech UX judgment applied to a high-stakes product (automated money movement). The design decisions here are about reducing risk with real money, not styling a dashboard.
+
+## Bachs Credits case study (/work/bachs-credit-billing)
+Fintech, unsolicited concept, December 2026. Bachs is a payments platform for founders. Not affiliated with Bachs; Bachs has not reviewed it. Nothing was tested with users and there are no live results. Prototype: https://bachs-credit-billing.vercel.app
+Problem: a founder can take payment for credits through Bachs, but in the sandbox there was no place to set up, count or show the credits. Credit billing is marked Planned on Bachs' public roadmap.
+Design in four moments: 1) set up credits with one Include credits switch on the existing product form, with action costs, expiry or rollover, and a test before publishing; 2) sell them with the same payment link, with credits shown at checkout; 3) run out: the app says how many credits are missing, offers a $5 pack of 500 inside the app through Bachs Elements, then finishes the image; 4) track them: customer and founder see the same balance and history.
+Example: a made-up AI image app called Pixel AI. The plan is $10 a month for 1,000 credits and an image costs 5.
+Decisions: one action name instead of two; what credits buy is shown while typing the amount; checking and taking credits is one step, and failed actions give credits back; prepaid first, with no automatic top-ups or going over the limit yet.
+Refund rule: pay back only the value of unused credits and remove them. The credit endpoints are proposals, not real Bachs APIs.
+Unsure: what Bachs has already designed, how many founders would switch, and whether warning at 25% left is right. No founder interviews yet.
 
 ## Shuttlers Teardown case study (/work/shuttlers-teardown)
 Mobility UX, unsolicited teardown, October 2026, market: Nigeria (Lagos). Shuttlers is a Lagos app for booking a seat on a shared shuttle bus and tracking it to your stop; most riders are office workers on fixed schedules, so a late or missed bus has a real cost. Nothing was tested: it was unsolicited, so there is no usage data.

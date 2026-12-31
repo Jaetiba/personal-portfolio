@@ -45,12 +45,12 @@ export const MOTION = {
    * Scrolled into view below the fold: a shorter, quicker roll.
    */
   roll: { duration: 520, stagger: 22, staggerMax: 420, scrollDuration: 420, scrollStagger: 16, opacityDone: 0.4 },
+  /** The dock shrinking into its round button, and growing back. */
+  dock: 350,
   /** Opacity finishes at this share of the movement. */
   opacityDone: 0.7,
   /** If the page-ready signal has not fired this long after a page mounts, everything is shown at once. */
   failsafe: 1200,
-  /** Hover shift of the Back arrow in the kicker row. */
-  kicker: 150,
   /** The page underneath moves this share of the distance, in the same direction, during a swipe. */
   parallax: 0.15,
   ease: "cubic-bezier(0.32, 0.72, 0, 1)",
@@ -71,6 +71,5 @@ export const motionCssVars = {
   "--motion-slide": `${SIDE * 100}%`,
   /** How far the page underneath drifts, in the direction of travel (+15% for ltr). */
   "--motion-shift": `${-SIDE * MOTION.parallax * 100}%`,
-  "--motion-kicker": `${MOTION.kicker}ms`,
   "--motion-ease": MOTION.ease,
 } as React.CSSProperties;

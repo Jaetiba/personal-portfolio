@@ -2,7 +2,7 @@ import Image from "next/image";
 import { howIUseAi } from "@/content/about-ai";
 import { links, newTab } from "@/content/site";
 import { CopyEmail } from "./copy-email";
-import { ButtonLink, Container, Eyebrow } from "./ui";
+import { ButtonLink, Container } from "./ui";
 import { RevealSection } from "./reveal-section";
 
 import headshot from "@/assets/work/headshot.jpeg";
@@ -52,7 +52,7 @@ export function About() {
             </div>
           )}
 
-          <Eyebrow className="mt-8 text-ink">Education</Eyebrow>
+          <h3 className="mt-10 font-semibold text-ink">Education</h3>
           <ul className="mt-3 space-y-1.5 text-sm text-muted">
             {education.map((item) => (
               <li key={item}>{item}</li>

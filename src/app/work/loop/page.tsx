@@ -15,7 +15,6 @@ export default function LoopCaseStudy() {
   return (
     <ProductCaseStudyPage
       slug="loop"
-      eyebrow="Product Design and Management"
       title="Loop"
       meta={loopMeta}
       cover="loop"

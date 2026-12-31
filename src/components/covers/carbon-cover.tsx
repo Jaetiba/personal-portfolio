@@ -89,14 +89,15 @@ function Row({ y, amount, date, children }: { y: number; amount: string; date: s
   );
 }
 
-export function CarbonCover({ className = "", label }: { className?: string; label?: string }) {
+/** `tall` is the same phone for a 3:4.4 box, showing more of its screen: all four repayments from the redesign. */
+export function CarbonCover({ className = "", label, tall }: { className?: string; label?: string; tall?: boolean }) {
   const ref = useCoverTimeline<SVGSVGElement>(build);
   const id = useId().replace(/:/g, "");
   return (
     <svg
       ref={ref}
       data-cover
-      viewBox="0 0 1200 900"
+      viewBox={tall ? "170 10 860 1261.33" : "0 0 1200 900"}
       preserveAspectRatio="xMidYMid slice"
       className={`absolute inset-0 block size-full font-sans ${className}`}
       {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
@@ -124,7 +125,7 @@ export function CarbonCover({ className = "", label }: { className?: string; lab
           <rect x={LEFT - 10} y="274" width="380" height="110" fill={`url(#${id}fade)`} />
         </mask>
       </defs>
-      <rect width="1200" height="900" fill={`url(#${id}ground)`} />
+      <rect width="1200" height={tall ? 1280 : 900} fill={`url(#${id}ground)`} />
       <g className="camera" transform="translate(-60 -12) scale(1.1)">
         <rect x="316" y="170" width="568" height="1000" rx="90" fill="#1c0a66" opacity="0.55" filter={`url(#${id}shadow)`} />
         <rect x="296" y="112" width="608" height="1200" rx="92" fill={`url(#${id}edge)`} />
@@ -170,14 +171,24 @@ export function CarbonCover({ className = "", label }: { className?: string; lab
           <rect x={LEFT} y="400" width={RIGHT - LEFT} height="78" rx="18" fill={INK} />
           <text x="600" y="448" fontSize="25" fontWeight="600" fill="#ffffff" {...middle}>Get a loan now</text>
           <text x={LEFT} y="546" fontSize="29" fontWeight="600" letterSpacing="-0.5" fill={INK}>Repayment history</text>
-          <Row y={606} amount="$1,070.00" date="Due 01/10/26">
+          {tall && (
+            <Row y={606} amount="$2,000.00" date="Due 15/09/26">
+              <Badge text="Active" fill="#eceaf2" ink={INK} width={94} />
+            </Row>
+          )}
+          <Row y={tall ? 706 : 606} amount="$1,070.00" date="Due 01/10/26">
             <Badge className="due" text="Due" fill="#eceaf2" ink={INK} width={74} />
             <Badge className="paid" text="Paid on time" fill={VIOLET} ink="#ffffff" width={146} />
             <circle className="tap" cx={RIGHT - 38} r="34" fill={VIOLET} fillOpacity="0.28" opacity="0" />
           </Row>
-          <Row y={706} amount="$600.00" date="Due 15/08/26, settled 19/08/26">
+          <Row y={tall ? 806 : 706} amount="$600.00" date="Due 15/08/26, settled 19/08/26">
             <Badge text="Late" fill="#eceaf2" ink={INK} width={78} />
           </Row>
+          {tall && (
+            <Row y={906} amount="$745.00" date="Due 01/08/26">
+              <Badge text="Overdue" fill={INK} ink="#ffffff" width={112} />
+            </Row>
+          )}
         </g>
       </g>
     </svg>

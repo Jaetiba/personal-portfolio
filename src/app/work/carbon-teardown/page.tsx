@@ -39,7 +39,6 @@ export default function CarbonTeardownCaseStudy() {
     <CaseStudyPage
       slug="carbon-teardown"
       cover="carbon"
-      eyebrow="Fintech UX"
       title="Redesigning Carbon’s loan dashboard so a limit cut explains itself."
       meta={META}
       hero={{

@@ -4,13 +4,12 @@ import { caseStudies, hasEvidence } from "@/content/case-studies";
 import { RevealSection } from "../reveal-section";
 import { SiteFooter } from "../site-footer";
 import { SiteHeader } from "../site-header";
-import { CaseCard, CaseSection, SHOW_DRAFTS } from "./blocks";
+import { CaseCard, CaseSection, subLabel } from "./blocks";
 import { NextCaseStudy } from "./next-case-study";
-import { KickerRow } from "./kicker-row";
 import { CaseFacts, type CaseFact } from "./case-facts";
 import { CaseStudySidebar, type CaseStudySection } from "./case-study-sidebar";
 import { CaseSummary } from "./case-summary";
-import { Decision, isCompleteDecision } from "./decision";
+import { Decision, decisionList } from "./decision";
 import { ImpactFacts } from "./impact-facts";
 import { CoverToggle, ProjectCover, type CoverName } from "../covers/project-cover";
 
@@ -24,7 +23,6 @@ export type CaseScreen = {
 
 type Props = {
   slug: string;
-  eyebrow: string;
   title: string;
   meta: CaseFact[];
   hero: { src: StaticImageData; alt: string };
@@ -41,11 +39,9 @@ type Props = {
   evidenceRequired?: boolean;
 };
 
-const screenFrame = "border border-coal";
 // Clips a trailing hero element so it rises into view like the headline's words.
 const revealMask = "-mb-[0.12em] overflow-clip pb-[0.12em]";
 const filled = (lines: string[]) => lines.some((line) => line.trim());
-const DRAFT = "[Draft: write this yourself]";
 
 function Paragraphs({ lines }: { lines: string[] }) {
   return lines
@@ -72,31 +68,27 @@ function Linkified({ text }: { text: string }) {
   );
 }
 
-function DraftBlock({ text = DRAFT }: { text?: string }) {
-  if (!SHOW_DRAFTS) return null;
-  return <p className="mt-6 border border-dashed border-coal/50 bg-paper p-5 font-mono text-xs text-coal">{text}</p>;
-}
-
 /** Shared case study layout: Context, Problem, Constraints, Decisions, Rejection states, Final screens, Outcome, What I would do differently. */
-export function CaseStudyPage({ slug, eyebrow, title, meta, hero, cover, question, screens, screensExtra, problemExtra, evidenceRequired }: Props) {
+export function CaseStudyPage({ slug, title, meta, hero, cover, question, screens, screensExtra, problemExtra, evidenceRequired }: Props) {
   const c = caseStudies[slug];
-  const decisions = SHOW_DRAFTS ? c.decisions : c.decisions.filter(isCompleteDecision);
+  // Every decision that has been written. Parts that aren't written yet are left out, never shown as notes.
+  const decisions = c.decisions.filter((d) => d.chosen.trim());
   const changes = c.changes ?? [];
   const quotes = c.quotes ?? [];
   const hasOutcome = filled(c.outcome) || c.outcomeLists.length > 0;
 
-  // Which standard sections appear: filled ones always, empty ones only in dev (as drafts).
+  // Which standard sections appear: only the ones with content.
   const sections: (CaseStudySection & { show: boolean })[] = [
     { id: "overview", label: "Overview", show: true },
     { id: "impact", label: "Impact", show: (c.impact ?? []).length > 0 },
-    { id: "problem", label: "Problem", show: filled(c.problem) || SHOW_DRAFTS },
-    { id: "constraints", label: "Constraints", show: filled(c.constraints) || SHOW_DRAFTS },
+    { id: "problem", label: "Problem", show: filled(c.problem) },
+    { id: "constraints", label: "Constraints", show: filled(c.constraints) },
     { id: "research", label: "Research", show: !!c.research },
-    { id: "decisions", label: "Decisions", show: decisions.length > 0 || changes.length > 0 || SHOW_DRAFTS },
+    { id: "decisions", label: "Decisions", show: decisions.length > 0 || changes.length > 0 },
     { id: "rejection-states", label: "Rejection and error states", show: filled(c.rejectionStates) },
     { id: "final-screens", label: "Final screens", show: true },
-    { id: "outcome", label: "Outcome and status", show: hasOutcome || SHOW_DRAFTS },
-    { id: "differently", label: "What I would do differently", show: filled(c.differently) || SHOW_DRAFTS },
+    { id: "outcome", label: "Outcome and status", show: hasOutcome },
+    { id: "differently", label: "What I would do differently", show: filled(c.differently) },
   ];
   const visible = sections.filter((s) => s.show);
   const show = (id: string) => visible.some((s) => s.id === id);
@@ -105,36 +97,23 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, cover, questio
   return (
     <div id="top">
       <SiteHeader progress />
-      <KickerRow slug={slug} category={eyebrow} />
 
       <div className="mx-auto w-full max-w-[1440px] px-5 pb-24 sm:px-8 lg:grid lg:grid-cols-[240px_minmax(0,912px)] lg:gap-x-3 lg:px-9">
-        {/* Sticky within the grid row: pinned near the top while the
-            article scrolls, and released (not overlapping) when the article ends. */}
-        <aside className="hidden lg:sticky lg:top-10 lg:mt-14 lg:block lg:self-start">
-          <CaseStudySidebar sections={visible.map(({ id, label }) => ({ id, label }))} />
-        </aside>
+        <CaseStudySidebar sections={visible.map(({ id, label }) => ({ id, label }))} />
 
         <main id="main-content" data-cursor="on-light" tabIndex={-1} className="min-w-0 focus:outline-none">
-          <RevealSection as="header" data-spy-for="overview" className="pt-6 lg:pt-14">
+          <RevealSection as="header" id="overview" tabIndex={-1} className="scroll-mt-40 pt-2 focus:outline-none lg:pt-19">
             <h1 data-reveal className="max-w-3xl text-balance font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-coal sm:text-5xl lg:text-[4rem]">
               {title}
             </h1>
-            {c.status.trim() ? (
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{c.status}</p>
-            ) : (
-              SHOW_DRAFTS && (
-                <p className="mt-5 font-mono text-xs text-coal">
-                  [Draft: say where the project stands, as a sentence, in src/content/case-studies.ts]
-                </p>
-              )
-            )}
+            {c.status.trim() && <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{c.status}</p>}
 
             <div data-reveal-block="meta" className={`mt-10 ${revealMask}`}>
               <CaseFacts facts={meta} />
             </div>
 
             {cover ? (
-              <div data-reveal-block="cover" className={`relative mt-8 aspect-[4/3] w-full overflow-hidden sm:aspect-[3/2] ${screenFrame}`}>
+              <div data-reveal-block="cover" className="relative mt-8 aspect-[4/3] w-full overflow-hidden sm:aspect-[3/2]">
                 <ProjectCover name={cover} label={hero.alt} />
                 <CoverToggle />
               </div>
@@ -147,15 +126,15 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, cover, questio
               quality={90}
               unoptimized
               sizes="(min-width: 1024px) 912px, 100vw"
-              className={`mt-8 h-auto w-full ${screenFrame}`}
+              className="mt-8 h-auto w-full"
             />
             )}
           </RevealSection>
 
           <CaseSummary slug={slug} />
 
-          <CaseSection id="overview" eyebrow="Overview" title={question}>
-            {filled(c.context) ? <Paragraphs lines={c.context.slice(0, 3)} /> : <DraftBlock />}
+          <CaseSection spyFor="overview" title={question}>
+            <Paragraphs lines={c.context.slice(0, 3)} />
           </CaseSection>
 
           {show("impact") && (
@@ -166,35 +145,28 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, cover, questio
 
           {show("problem") && (
             <CaseSection id="problem" title="Problem">
-              {filled(c.problem) ? <Paragraphs lines={c.problem} /> : <DraftBlock />}
-              {evidenceRequired && (
-                <div className="mt-8 border-l-4 border-lime pl-5">
-                  <p className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">Evidence</p>
-                  {hasEvidence(slug) ? (
-                    <>
-                      <ul className="mt-4 space-y-3 text-[0.9375rem] leading-relaxed text-ink">
-                        {c.evidence.filter((line) => line.trim()).map((line) => (
-                          <li key={line}>
-                            <Linkified text={line} />
-                          </li>
-                        ))}
-                      </ul>
-                      <DraftBlock text="[Reminder, dev only: Re-check the live Play Store rating before publishing.]" />
-                    </>
-                  ) : (
-                    <DraftBlock text="[Draft: which reviews, how many, and when you pulled them. The homepage claim stays hidden until this is filled.]" />
-                  )}
+              <Paragraphs lines={c.problem} />
+              {evidenceRequired && hasEvidence(slug) && (
+                <div className="mt-10">
+                  <p className={subLabel}>Evidence</p>
+                  <ul className="mt-4 space-y-3 text-[0.9375rem] leading-relaxed text-ink">
+                    {c.evidence.filter((line) => line.trim()).map((line) => (
+                      <li key={line}>
+                        <Linkified text={line} />
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
               {quotes.length > 0 && c.quotesLabel && (
-                <p className="mt-8 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">{c.quotesLabel}</p>
+                <p className={`mt-10 ${subLabel}`}>{c.quotesLabel}</p>
               )}
               {quotes.length > 0 && (
                 <ul className={`${c.quotesLabel ? "mt-4" : "mt-8"} grid gap-x-12 gap-y-10 md:grid-cols-2`}>
                   {quotes.map((q) => (
-                    <li key={q.name + q.date} className="border-l-4 border-lime pl-6">
+                    <li key={q.name + q.date}>
                       <blockquote className="font-serif text-xl font-light leading-snug text-coal">“{q.text}”</blockquote>
-                      <p className="mt-4 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">
+                      <p className="mt-3 text-sm text-muted">
                         {q.name} · {q.store} · {q.date}
                       </p>
                     </li>
@@ -207,12 +179,12 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, cover, questio
 
           {show("constraints") && (
             <CaseSection id="constraints" title="Constraints">
-              {filled(c.constraints) ? <Paragraphs lines={c.constraints} /> : <DraftBlock />}
+              <Paragraphs lines={c.constraints} />
             </CaseSection>
           )}
 
           {show("research") && c.research && (
-            <CaseSection id="research" eyebrow="Research" title={c.research.heading}>
+            <CaseSection id="research" title={c.research.heading}>
               <Paragraphs lines={[c.research.intro]} />
               <ImpactFacts facts={c.research.stats} />
               <Paragraphs lines={[c.research.closing]} />
@@ -223,7 +195,7 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, cover, questio
             <CaseSection id="decisions" title="Decisions">
               {changes.length > 0 && (
                 <>
-                  <p className="mt-6 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">What I changed</p>
+                  <p className={`mt-6 ${subLabel}`}>What I changed</p>
                   <ol className="mt-4 list-decimal space-y-3 pl-6 text-[1.0625rem] leading-[1.7] text-ink">
                     {changes.map((line) => (
                       <li key={line}>{line}</li>
@@ -231,14 +203,12 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, cover, questio
                   </ol>
                 </>
               )}
-              {decisions.length > 0 ? (
-                <ul className="mt-10">
-                  {decisions.map((d, i) => (
-                    <Decision key={i} decision={d} index={i} />
+              {decisions.length > 0 && (
+                <ul className={decisionList}>
+                  {decisions.map((d) => (
+                    <Decision key={d.title} decision={d} />
                   ))}
                 </ul>
-              ) : (
-                changes.length === 0 && <DraftBlock />
               )}
             </CaseSection>
           )}
@@ -250,7 +220,7 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, cover, questio
           )}
 
           <CaseSection id="final-screens" title="Final screens">
-            <div className="mt-10 flex flex-col gap-14">
+            <div className="mt-10 flex flex-col gap-14 md:gap-16">
               {screens.map(({ id, title: screenTitle, media, side }) => {
                 const caption = c.captions[id]?.trim();
                 return (
@@ -264,15 +234,11 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, cover, questio
                       <h3 data-reveal className="font-serif text-2xl font-light leading-[1.4] text-coal">
                         {screenTitle}
                       </h3>
-                      {caption ? (
-                        caption.split(/\n\s*\n/).map((p) => (
-                          <p key={p} className="mt-3 text-[0.9375rem] leading-relaxed text-ink">
-                            {p}
-                          </p>
-                        ))
-                      ) : (
-                        <DraftBlock text="[Draft: write your reasoning for this screen]" />
-                      )}
+                      {caption?.split(/\n\s*\n/).map((p) => (
+                        <p key={p} className="mt-3 max-w-[44rem] text-[0.9375rem] leading-relaxed text-ink">
+                          {p}
+                        </p>
+                      ))}
                     </figcaption>
                   </RevealSection>
                 );
@@ -288,24 +254,21 @@ export function CaseStudyPage({ slug, eyebrow, title, meta, hero, cover, questio
                 <div className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
                   {c.outcomeLists.map(({ title: listTitle, items }) => (
                     <CaseCard key={listTitle} title={listTitle}>
-                      <ul className="divide-y divide-(--hairline) border-y border-(--hairline)">
+                      <ul className="space-y-4 md:space-y-6">
                         {items.map((item) => (
-                          <li key={item} className="py-4">
-                            {item}
-                          </li>
+                          <li key={item}>{item}</li>
                         ))}
                       </ul>
                     </CaseCard>
                   ))}
                 </div>
               )}
-              {!filled(c.outcome) && c.outcomeLists.length === 0 && <DraftBlock />}
             </CaseSection>
           )}
 
           {show("differently") && (
             <CaseSection id="differently" title="What I would do differently">
-              {filled(c.differently) ? <Paragraphs lines={c.differently} /> : <DraftBlock />}
+              <Paragraphs lines={c.differently} />
             </CaseSection>
           )}
 

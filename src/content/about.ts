@@ -1,7 +1,6 @@
 /**
- * Everything on /about that only you can write. Empty fields show
- * "[Draft: write this yourself]" in `next dev` and nothing in production; a
- * section whose fields are all empty is hidden in production.
+ * Everything on /about that only you can write. Empty fields, and
+ * sections with nothing in them, are left out of the page.
  *
  * Photos are imported images, e.g.
  *   import portrait from "@/assets/about/portrait.jpg";

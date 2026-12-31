@@ -12,6 +12,12 @@
   --color-night: #141413;
   /* The accent: main actions, highlights, progress, hover and selection. Always with coal text on it. */
   --color-lime: #cff35b;
+  /* Credits in the prototype card, and "not yet" in article diagrams. */
+  --color-peach: #f6bc86;
+
+  /* Motion: "grow" for things under the pointer, "settle" for things that drop into place. */
+  --ease-grow: cubic-bezier(0.3, 0.65, 0.05, 1);
+  --ease-settle: cubic-bezier(0.19, 1, 0.22, 1);
 
   /* Type */
   --font-serif: var(--font-gloock), Georgia, "Times New Roman", serif;
@@ -62,45 +68,32 @@ body {
   color: var(--color-coal);
 }
 
-/* The lime highlight behind "trust" in the hero headline: a marker stroke that sweeps in left to right once the
+/* The lime highlight behind "design" in the hero headline: a marker stroke, exactly as wide as the letters, that sweeps in left to right once the
    headline has entered (hero.tsx sets data-underline="on"). It is there from the start when motion is reduced or
    scripting is off. Only transform animates. */
-.trust-underline {
+.hero-highlight {
   position: relative;
   isolation: isolate;
 }
-.trust-underline::after {
+.hero-highlight::after {
   content: "";
   position: absolute;
   z-index: -1;
-  left: -0.06em;
-  right: -0.06em;
+  left: 0.035em;
+  right: -0.033em;
   bottom: 0.04em;
   height: 0.46em;
   background: var(--color-lime);
   transform-origin: left center;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .trust-underline::after {
+  .hero-highlight::after {
     transform: scaleX(0);
   }
-  [data-underline="on"] .trust-underline::after {
+  [data-underline="on"] .hero-highlight::after {
     transform: scaleX(1);
     transition: transform 620ms cubic-bezier(0.65, 0, 0.35, 1);
   }
-}
-
-/* Hairlines for case study blocks and tables: the same line colour as the Impact section on
-   light surfaces, stone at 20 percent on dark ones. Custom properties inherit, so the nearest
-   [data-cursor] marker wins. */
-:root {
-  --hairline: var(--color-line);
-}
-[data-cursor="on-light"] {
-  --hairline: var(--color-line);
-}
-[data-cursor="on-dark"] {
-  --hairline: color-mix(in srgb, var(--color-stone) 20%, transparent);
 }
 
 /* Link underline: draws left to right on hover and keyboard focus (260ms), retracts to the
@@ -122,7 +115,8 @@ body {
   transform-origin: right center;
   transition: transform 200ms ease-out;
 }
-.link-draw:focus-visible::after {
+.link-draw:focus-visible::after,
+a:focus-visible .link-draw::after {
   transform: scaleX(1);
   transform-origin: left center;
   transition-duration: 260ms;
@@ -136,6 +130,20 @@ body {
 }
 [data-card] .link-draw::after {
   display: none;
+}
+/* Icons: the marker answers to the whole 44px link, and reaches past the icon so a solid one does not hide it. */
+[data-cursor="on-light"] .icon-link .link-draw::after {
+  right: -5px;
+  bottom: -5px;
+  left: -5px;
+  height: 0.875rem;
+}
+@media (hover: hover) {
+  .icon-link:hover .link-draw::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+    transition-duration: 260ms;
+  }
 }
 /* A thin lime line would vanish on stone, so on light surfaces the underline is a lime marker behind the words.
    On dark surfaces it is a lime line. */
@@ -164,56 +172,53 @@ body {
 }
 @media (hover: hover) {
   [data-card]:hover .card-title,
+  [data-article-card]:hover .card-title,
   .group:hover .offer-name {
     background-size: 100% 0.5em;
   }
 }
 
+.card-title:has(a:focus-visible) {
+  background-size: 100% 0.5em;
+}
+
+/* Articles: a step of a diagram drops into place. With reduced motion every change in an article is instant. */
+.step-in {
+  animation: step-in 550ms var(--ease-settle) both;
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-article] *,
+  [data-article] *::before,
+  [data-article] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Side quests: the other cards step back while one is hovered. */
+@media (hover: hover) {
+  .quest-grid [data-card] {
+    transition: opacity 250ms ease-out;
+  }
+  .quest-grid:has([data-card]:hover) [data-card]:not(:hover) {
+    opacity: 0.45;
+  }
+}
+
 /* On a lime surface the accent flips: buttons and link markers use paper. */
-/* Case study tables, side-by-side layout only: the hovered or keyboard-focused row gets a 2px
-   coal bar on its left edge that grows from the middle (180ms), and the other rows dim to
-   55% (150ms). The bar lives in the row's first cell, so no text moves. Touch screens skip the
-   dimming and show just the bar on tap. Reduced motion: the bar appears without growing. */
-@media (min-width: 768px) {
+/* Case study tables, side-by-side layout only: the other rows dim to 55% while one is hovered. */
+@media (min-width: 768px) and (hover: hover) {
   .case-table tbody tr {
-    outline: none;
     transition: opacity 150ms ease-out;
   }
-  .case-table tbody tr td:first-child {
-    position: relative;
-  }
-  .case-table tbody tr td:first-child::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 2px;
-    background: var(--color-coal);
-    transform: scaleY(0);
-    transform-origin: center;
-    transition: transform 180ms ease-out;
-  }
-  .case-table tbody tr:focus-visible td:first-child::before {
-    transform: scaleY(1);
-  }
-  @media (hover: hover) {
-    .case-table tbody tr:hover td:first-child::before {
-      transform: scaleY(1);
-    }
-    .case-table tbody:has(tr:hover, tr:focus-visible) tr:not(:hover, :focus-visible) {
-      opacity: 0.55;
-    }
-  }
-  @media (hover: none) {
-    .case-table tbody tr:focus td:first-child::before {
-      transform: scaleY(1);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .case-table tbody tr td:first-child::before {
-      transition: none;
-    }
+  .case-table tbody:has(tr:hover) tr:not(:hover) {
+    opacity: 0.55;
   }
 }
 
@@ -308,7 +313,8 @@ body {
     opacity: 0;
     transition: opacity 120ms;
   }
-  .link-draw:focus-visible::after {
+  .link-draw:focus-visible::after,
+  a:focus-visible .link-draw::after {
     opacity: 1;
   }
   .btn-fill {
@@ -324,7 +330,8 @@ body {
   }
 }
 @media (prefers-reduced-motion: reduce) and (hover: hover) {
-  .link-draw:hover::after {
+  .link-draw:hover::after,
+  .icon-link:hover .link-draw::after {
     opacity: 1;
   }
   .btn-fill:hover::before {
@@ -404,6 +411,30 @@ html.has-custom-cursor *:not(input, textarea, select, [contenteditable="true"], 
 html.has-custom-cursor:not(.cursor-top-layer) dialog[open],
 html.has-custom-cursor:not(.cursor-top-layer) dialog[open] * {
   cursor: auto !important;
+}
+/* A film in full screen covers the custom cursor. */
+html.has-custom-cursor .video-player:fullscreen,
+html.has-custom-cursor .video-player:fullscreen * {
+  cursor: auto !important;
+}
+
+/* Doherty's face in the dock and the chat blinks now and then, as often as the rest of the crew. */
+@media (prefers-reduced-motion: no-preference) {
+  .doherty-face :is([data-eye], [data-pup]) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: doherty-blink 4.3s linear infinite;
+  }
+}
+@keyframes doherty-blink {
+  0%,
+  96.9% {
+    transform: none;
+  }
+  97%,
+  99.9% {
+    transform: scaleY(0.1);
+  }
 }
 
 /* The Doherty idle tooltip: fades in with a 4px rise over 150ms, holds, and fades out when removed.
@@ -553,7 +584,7 @@ html.has-custom-cursor:not(.cursor-top-layer) dialog[open] * {
     opacity 120ms;
 }
 .cursor-shape[data-tone="light"] {
-  --fill: var(--color-stone);
+  --fill: #fff;
   --edge: var(--color-coal);
 }
 .cursor-shape[data-mode="text"] {
@@ -567,6 +598,13 @@ html.has-custom-cursor:not(.cursor-top-layer) dialog[open] * {
   --fill: var(--color-coal);
   left: -5px;
   box-shadow: none;
+}
+/* The labelled rectangle turns white on dark backgrounds, with coal words. */
+.cursor-shape[data-mode="word"][data-tone="light"] {
+  --fill: #fff;
+}
+.cursor-shape[data-tone="light"] .cursor-word {
+  color: var(--color-coal);
 }
 /* Near the right edge of the screen it opens to the left. */
 .cursor-shape[data-mode="word"][data-side="left"] {

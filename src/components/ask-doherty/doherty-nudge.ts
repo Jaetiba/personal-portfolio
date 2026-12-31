@@ -26,7 +26,7 @@ const markSeen = () => {
 
 /**
  * A one-time nudge towards Doherty: on case study pages only, 12s in, once per browser session, a tooltip for 4s.
- * Not while the chat is open, text is being selected, or the button is hovered or focused. Opening the chat,
+ * Not while the dock is shrunk, the chat is open, text is being selected, or the button is hovered or focused. Opening the chat,
  * hovering or clicking dismisses it at once.
  */
 export function useDohertyNudge(open: boolean, button: RefObject<HTMLElement | null>) {
@@ -73,6 +73,7 @@ export function useDohertyNudge(open: boolean, button: RefObject<HTMLElement | n
         openRef.current ||
         hovered.current ||
         btn.matches(":focus-visible") ||
+        !!btn.closest("[inert]") || // the dock has shrunk into its round button
         pointerDown ||
         (!!sel && !sel.isCollapsed)
       );

@@ -56,7 +56,6 @@ export default function GdgWebsiteCaseStudy() {
     <CaseStudyPage
       slug="gdg-website"
       cover="gdg"
-      eyebrow="Community website"
       title="The chapter with no front door"
       meta={META}
       hero={{

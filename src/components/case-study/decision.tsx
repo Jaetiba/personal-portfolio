@@ -1,4 +1,3 @@
-import { SHOW_DRAFTS } from "./blocks";
 import type { CaseDecision } from "@/content/case-studies";
 
 const FIELDS = [
@@ -7,63 +6,33 @@ const FIELDS = [
   { key: "why", label: "Why" },
 ] as const;
 
-export const isCompleteDecision = (d: CaseDecision) => FIELDS.every(({ key }) => d[key].trim());
-
-const mono = "font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted";
-
-/**
- * One decision, drawn like the Impact section: no fill, hairlines, display type.
- * Left (about 40 percent): the mono caption, a large numeral and, if there is one, the
- * title. Right: the rows (label left, text right) between hairlines. A short lime rule
- * anchors the top-left corner. Single column below 768px, numeral above the title.
- */
-export function DecisionBlock({
-  index,
-  title,
-  rows,
-}: {
-  index: number;
-  title?: string;
-  rows: { label: string; text: string; draft?: boolean }[];
-}) {
+/** One decision in one readable column: a heading, then short paragraphs with bold lead-ins. */
+export function DecisionBlock({ title, rows }: { title: string; rows: { label: string; text: string }[] }) {
   return (
-    <li data-reveal-block="block" className="relative border-t border-(--hairline) py-12">
-      <span aria-hidden className="absolute -top-px left-0 h-2 w-16 bg-lime" />
-      <div className="grid gap-8 md:grid-cols-[2fr_3fr] md:gap-12">
-        <div>
-          <p className={mono}>Decision</p>
-          <p className="mt-3 font-serif text-[3.5rem] leading-none font-light tracking-[-0.02em] text-coal tabular-nums in-data-[cursor=on-dark]:text-stone md:text-[4.5rem]">
-            {String(index + 1).padStart(2, "0")}
-          </p>
-          {title && (
-            <h3 className="mt-5 font-serif text-[1.5rem] leading-[1.25] font-light text-ink in-data-[cursor=on-dark]:text-stone md:text-[2rem]">
-              {title}
-            </h3>
-          )}
-        </div>
-        <dl className="divide-y divide-(--hairline) border-y border-(--hairline)">
-          {rows.map(({ label, text, draft }) => (
-            <div key={label} className="grid gap-1 py-5 md:grid-cols-[140px_1fr] md:gap-6">
-              <dt className={mono}>{label}</dt>
-              <dd
-                className={`text-[0.9375rem] leading-relaxed ${draft ? "font-mono text-xs text-coal" : "text-ink in-data-[cursor=on-dark]:text-stone"}`}
-              >
-                {text}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+    <li data-reveal-block="block" className="max-w-[40rem]">
+      <h3 className="font-serif text-2xl leading-[1.25] font-light text-balance text-coal">{title}</h3>
+      <dl className="mt-5 space-y-4 md:mt-6 md:space-y-6">
+        {rows.map(({ label, text }) => (
+          <div key={label}>
+            <dt className="font-semibold text-ink">{label}</dt>
+            <dd className="mt-1 text-[1.0625rem] leading-[1.7] text-ink">{text}</dd>
+          </div>
+        ))}
+      </dl>
     </li>
   );
 }
 
-/** A teardown decision (chosen, rejected, why). Missing fields show a dev-only placeholder. */
-export function Decision({ decision, index }: { decision: CaseDecision; index: number }) {
-  const rows = FIELDS.flatMap(({ key, label }) => {
-    const value = decision[key].trim();
-    if (!value && !SHOW_DRAFTS) return [];
-    return [{ label, text: value || "[Draft: write this yourself]", draft: !value }];
+/** Decisions, 64px apart (44px on phones). */
+export const decisionList = "mt-10 space-y-11 md:mt-12 md:space-y-16";
+
+/** A decision in the chosen, rejected, why form. Parts that aren't written yet are left out. */
+export function Decision({ decision }: { decision: CaseDecision }) {
+  const { title } = decision;
+  const rows = FIELDS.map(({ key, label }) => {
+    const text = decision[key].trim();
+    // The heading is the first sentence of "What I chose", so it isn't said twice.
+    return { label, text: key === "chosen" && text.startsWith(`${title}. `) ? text.slice(title.length + 2) : text === `${title}.` ? "" : text };
   });
-  return <DecisionBlock index={index} rows={rows} />;
+  return <DecisionBlock title={title} rows={rows.filter((row) => row.text)} />;
 }

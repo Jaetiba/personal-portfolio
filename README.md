@@ -47,7 +47,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 | `GROQ_MODEL` | No | Overrides the default Groq model. |
 | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | No | Turns on Umami analytics. Set in Vercel only. |
 
-4. Deploy. After the first deploy, check `/sitemap.xml`, `/robots.txt` and the social card at `/og/home.jpg`.
+4. Deploy. After the first deploy, check `/sitemap.xml`, `/robots.txt` and the social card at `/og/home-hero.jpg`.
 
 ### Before publishing
 

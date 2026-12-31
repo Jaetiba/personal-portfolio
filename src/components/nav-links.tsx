@@ -3,13 +3,16 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { navItems } from "@/content/site";
+import { isOnHome } from "@/content/home-projects";
+import { freelanceItem, navItems } from "@/content/site";
 
 // A section counts as "in view" when it crosses this line (fraction of viewport height).
 const ACTIVE_LINE = 0.35;
 
 const sectionId = (href: string) => href.split("#")[1] ?? "";
-const sectionIds = navItems.map((item) => sectionId(item.href)).filter(Boolean);
+const ITEMS = { desktop: navItems, mobile: [...navItems, freelanceItem] };
+const sectionIds = (items: typeof navItems) => items.map((item) => sectionId(item.href)).filter(Boolean);
+const SECTIONS = { desktop: sectionIds(ITEMS.desktop), mobile: sectionIds(ITEMS.mobile) };
 
 /** Id of the home section under the active line, or null (e.g. over the hero). */
 function useActiveSection(ids: string[], enabled: boolean) {
@@ -93,22 +96,22 @@ function useNavMarker(deps: unknown[]) {
 
 /**
  * Nav items. On the homepage an item is highlighted only while its section is
- * in view; on a case study (/work/…) "Work" is highlighted as the current page.
+ * in view; on a case study (/work/…) the page that shows its card is highlighted: "Work" (Home) or "Side quests".
+ * Every article highlights "Writing".
  */
 export function NavLinks({ variant }: { variant: "desktop" | "mobile" }) {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const activeSection = useActiveSection(sectionIds, isHome);
+  const activeSection = useActiveSection(SECTIONS[variant], isHome);
   const { marker, onEnter, onLeave } = useNavMarker([pathname, activeSection, variant]);
 
-  const items = navItems.map((item) => {
+  const project = pathname.match(/^\/work\/([^/]+)/)?.[1];
+  const home = project ? (isOnHome(project) ? "/#selected-works" : "/side-quests") : pathname.startsWith("/writing/") && "/writing";
+
+  const items = ITEMS[variant].map((item) => {
     const id = sectionId(item.href);
     const isPage = !item.href.includes("#");
-    const current = isPage
-      ? pathname === item.href && "page"
-      : isHome
-        ? activeSection === id && "location"
-        : pathname.startsWith("/work") && id === "selected-works" && "page";
+    const current = isPage || !isHome ? (pathname === item.href || home === item.href) && "page" : activeSection === id && "location";
 
     return (
       <li key={item.href} onPointerEnter={onEnter} onFocus={onEnter} onPointerLeave={onLeave} onBlur={onLeave}>
@@ -117,7 +120,7 @@ export function NavLinks({ variant }: { variant: "desktop" | "mobile" }) {
           aria-current={current || undefined}
           className={
             variant === "desktop"
-              ? "inline-flex items-center text-muted pointer-coarse:min-h-11 transition-colors hover:text-ink aria-[current]:font-medium aria-[current]:text-coal"
+              ? "inline-flex items-center whitespace-nowrap text-muted pointer-coarse:min-h-11 transition-colors hover:text-ink aria-[current]:font-medium aria-[current]:text-coal"
               : "flex items-center py-2 text-ink pointer-coarse:min-h-11 aria-[current]:font-medium aria-[current]:text-coal"
           }
         >

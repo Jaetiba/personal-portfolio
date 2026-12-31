@@ -22,12 +22,15 @@ export const emailAddress = "nadetiba@gmail.com";
  */
 export const resumePath = "/Nifemi_Adetiba_CV.pdf?v=20261228-2";
 
+/** Every outside link to me, in one place. Change one here and the whole site follows. */
 export const links = {
   bookCall: "https://calendly.com/nadetiba/30min",
   telegram: "https://t.me/nifemi_adetiba",
   email: `mailto:${emailAddress}`,
-  linkedin: "https://linkedin.com/in/nifemi-adetiba-b17476321",
+  linkedin: "https://www.linkedin.com/in/nifemiadetiba/",
   github: "https://github.com/Jaetiba",
+  instagram: "https://www.instagram.com/bakedbynifemi/",
+  x: "https://x.com/nifemi_adetiba",
   resume: resumePath,
 };
 
@@ -39,14 +42,16 @@ export const aboutHref = aboutHasContent() || process.env.NODE_ENV !== "producti
 
 export const navItems = [
   { label: "Work", href: "/#selected-works" },
+  { label: "Side quests", href: "/side-quests" },
+  { label: "Writing", href: "/writing" },
   { label: "About", href: aboutHref },
-  { label: "Freelance", href: "/#freelance" },
 ];
+/** In the phone menu and the footer, but not in the dock. */
+export const freelanceItem = { label: "Freelance", href: "/#freelance" };
 
 export type Project = {
   slug: string;
   name: string;
-  tag: string;
   teaser: string;
   href: string;
   /** Placeholder background until real screenshots are added. */
@@ -68,9 +73,18 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "bachs-credit-billing",
+    name: "Bachs Credits",
+    teaser: "What happens when a customer runs out of credits halfway through?",
+    href: "/work/bachs-credit-billing",
+    tone: "bg-[#3d57ea]",
+    toneText: "text-white",
+    aspect: "aspect-[4/3]",
+    cover: "bachs",
+  },
+  {
     slug: "shuttlers-teardown",
     name: "Shuttlers Teardown",
-    tag: "Mobility · UX Teardown",
     teaser: "What should a bus app say when it can’t tell where the bus is?",
     href: "/work/shuttlers-teardown",
     tone: "bg-[#22e884]",
@@ -82,7 +96,6 @@ export const projects: Project[] = [
   {
     slug: "zenvyra",
     name: "Zenvyra",
-    tag: "Proptech · Trust & Verification",
     teaser: "How do you get strangers to trust an agent they've never met?",
     href: "/work/zenvyra",
     tone: "bg-[#e3e1dc]",
@@ -94,7 +107,6 @@ export const projects: Project[] = [
   {
     slug: "gdg-website",
     name: "GDG on Campus CU",
-    tag: "Community · Website",
     teaser: "How do you give a community of 120 students a front door?",
     href: "/work/gdg-website",
     tone: "bg-[#f2f2f2]",
@@ -106,7 +118,6 @@ export const projects: Project[] = [
   {
     slug: "carbon-teardown",
     name: "Carbon Teardown",
-    tag: "Fintech · UX Teardown",
     teaser: "Rated 4.4 on Google Play, yet users kept reporting loan limit cuts with no explanation.",
     claimNeedsEvidence: true,
     href: "/work/carbon-teardown",
@@ -119,7 +130,6 @@ export const projects: Project[] = [
   {
     slug: "hsl-hub",
     name: "HSL Hub",
-    tag: "Startup Community · Dashboard",
     teaser: "Rebuilding a community's home base from the ground up.",
     href: "#",
     tone: "bg-[#2a2a2a]",
@@ -130,7 +140,6 @@ export const projects: Project[] = [
   {
     slug: "retour",
     name: "Retour",
-    tag: "Fintech · Founder-led",
     teaser: "What if a flight refund didn't take months to land?",
     href: "#",
     tone: "bg-[#1f5f46]",
@@ -141,7 +150,6 @@ export const projects: Project[] = [
   {
     slug: "auratradebot",
     name: "AURA TradeBot",
-    tag: "Fintech · Trading Platform",
     teaser: "Designing a trading bot platform Nigerian traders can actually trust.",
     href: "/work/auratradebot",
     tone: "bg-[#111827]",
@@ -153,7 +161,6 @@ export const projects: Project[] = [
   {
     slug: "loop",
     name: "Loop",
-    tag: "Product Design and Management",
     teaser: "Tracking and proof of delivery for Nigerian sellers who use riders they already trust. I led product and design direction.",
     href: "/work/loop",
     tone: "bg-[#316c51]",
@@ -167,7 +174,6 @@ export const projects: Project[] = [
   {
     slug: "taxnova",
     name: "Taxnova",
-    tag: "Tax-tech · UX Audit",
     teaser: "A cold outreach audit turned into a redesign proposal for a US R&D tax-credit platform.",
     href: "#",
     tone: "bg-[#f5f4f1]",

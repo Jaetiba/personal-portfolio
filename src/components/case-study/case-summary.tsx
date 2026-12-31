@@ -13,11 +13,11 @@ export function CaseSummary({ slug }: { slug: string }) {
   if (rows.length === 0) return null;
 
   return (
-    <section aria-label="Summary" className="mt-10 border-y border-line py-2">
-      <dl className="divide-y divide-line">
+    <section aria-label="Summary" className="mt-11 pb-8 md:mt-16 md:pb-12">
+      <dl className="space-y-4 md:space-y-6">
         {rows.map(({ key, label }) => (
-          <div key={key} className="grid gap-1 py-4 md:grid-cols-[8rem_1fr] md:gap-6">
-            <dt className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">{label}</dt>
+          <div key={key} className="grid gap-1 md:grid-cols-[8rem_1fr] md:items-baseline md:gap-6">
+            <dt className="text-sm font-medium text-muted">{label}</dt>
             <dd className="text-[1.0625rem] leading-snug text-ink">{summary[key]}</dd>
           </div>
         ))}

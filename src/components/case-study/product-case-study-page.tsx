@@ -17,18 +17,16 @@ import { RevealSection } from "../reveal-section";
 import { CoverToggle, ProjectCover, type CoverName } from "../covers/project-cover";
 import { SiteFooter } from "../site-footer";
 import { SiteHeader } from "../site-header";
-import { CaseSection } from "./blocks";
+import { CaseSection, subLabel } from "./blocks";
 import { NextCaseStudy } from "./next-case-study";
-import { KickerRow } from "./kicker-row";
 import { CaseFacts, type CaseFact } from "./case-facts";
 import { CaseStudySidebar } from "./case-study-sidebar";
 import { CaseTable } from "./case-table";
-import { DecisionBlock } from "./decision";
+import { DecisionBlock, decisionList } from "./decision";
 import { ImpactFacts } from "./impact-facts";
 
 type Props = {
   slug: string;
-  eyebrow: string;
   title: string;
   meta: CaseFact[];
   hero: { src: StaticImageData; alt: string };
@@ -50,7 +48,6 @@ const SECTIONS = [
 ];
 
 const revealMask = "-mb-[0.12em] overflow-clip pb-[0.12em]";
-const monoLabel = "font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted";
 
 function Paragraphs({ lines }: { lines: string[] }) {
   return lines
@@ -76,19 +73,16 @@ function Bullets({ items }: { items: ReactNode[] }) {
  * Design-led case study for Loop. Same header, sidebar, headings, cards and
  * footer as the other case studies; the content comes from content/loop.ts.
  */
-export function ProductCaseStudyPage({ slug, eyebrow, title, meta, hero, cover }: Props) {
+export function ProductCaseStudyPage({ slug, title, meta, hero, cover }: Props) {
   return (
     <div id="top">
       <SiteHeader progress />
-      <KickerRow slug={slug} category={eyebrow} />
 
       <div className="mx-auto w-full max-w-[1440px] px-5 pb-24 sm:px-8 lg:grid lg:grid-cols-[240px_minmax(0,912px)] lg:gap-x-3 lg:px-9">
-        <aside className="hidden lg:sticky lg:top-10 lg:mt-14 lg:block lg:self-start">
-          <CaseStudySidebar sections={SECTIONS} />
-        </aside>
+        <CaseStudySidebar sections={SECTIONS} />
 
         <main id="main-content" data-cursor="on-light" tabIndex={-1} className="min-w-0 focus:outline-none">
-          <RevealSection as="header" data-spy-for="overview" className="pt-6 lg:pt-14">
+          <RevealSection as="header" id="overview" tabIndex={-1} className="scroll-mt-40 pt-2 focus:outline-none lg:pt-19">
             <h1 data-reveal className="max-w-3xl text-balance font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-coal sm:text-5xl lg:text-[4rem]">
               {title}
             </h1>
@@ -111,18 +105,18 @@ export function ProductCaseStudyPage({ slug, eyebrow, title, meta, hero, cover }
               quality={90}
               unoptimized
               sizes="(min-width: 1024px) 912px, 100vw"
-              className="mt-8 h-auto w-full border border-coal"
+              className="mt-8 h-auto w-full"
             />
             )}
           </RevealSection>
 
-          <CaseSection id="overview" eyebrow="Overview" title={loopHook.question}>
+          <CaseSection spyFor="overview" title={loopHook.question}>
             <Paragraphs lines={loopHook.body} />
           </CaseSection>
 
           <CaseSection id="role" title="Role and constraints">
             <Paragraphs lines={loopRole.body} />
-            <p className={`mt-8 ${monoLabel}`}>{loopRole.constraintsLabel}</p>
+            <p className={`mt-10 ${subLabel}`}>{loopRole.constraintsLabel}</p>
             <Bullets items={loopRole.constraints} />
           </CaseSection>
 
@@ -136,16 +130,16 @@ export function ProductCaseStudyPage({ slug, eyebrow, title, meta, hero, cover }
 
           <CaseSection id="decisions" title="Decisions">
             <Paragraphs lines={[loopDecisionsIntro]} />
-            <ul className="mt-10">
-              {loopDecisions.map((d, i) => (
-                <DecisionBlock key={d.title} index={i} title={d.title} rows={d.fields} />
+            <ul className={decisionList}>
+              {loopDecisions.map((d) => (
+                <DecisionBlock key={d.title} title={d.title} rows={d.fields} />
               ))}
             </ul>
           </CaseSection>
 
           <CaseSection id="ia-audit" title="Information architecture audit">
             <Paragraphs lines={[loopIa.intro]} />
-            <p className={`mt-8 ${monoLabel}`}>{loopIa.problemsLabel}</p>
+            <p className={`mt-10 ${subLabel}`}>{loopIa.problemsLabel}</p>
             <Bullets
               items={loopIa.problems.map((p) => (
                 <span key={p.lead}>
@@ -153,7 +147,7 @@ export function ProductCaseStudyPage({ slug, eyebrow, title, meta, hero, cover }
                 </span>
               ))}
             />
-            <p className={`mt-8 ${monoLabel}`}>{loopIa.fixLabel}</p>
+            <p className={`mt-10 ${subLabel}`}>{loopIa.fixLabel}</p>
             <CaseTable {...loopIa.fix} caption="The four dashboard layers" />
             <Paragraphs lines={loopIa.after} />
           </CaseSection>

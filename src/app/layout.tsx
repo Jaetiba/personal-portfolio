@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   ...pageMetadata({
     title: "Nifemi Adetiba | Product Designer",
     description:
-      "Nifemi Adetiba is a product designer who makes complex products easy to use and trust, across real estate, transport, delivery, finance and communities.",
+      "Nifemi Adetiba designs and manages digital products, working with founders and teams to figure out what’s worth building, design how it works and take it from an idea to launch.",
     path: "/",
   }),
 };
@@ -55,7 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <noscript>
-          <style>{".trust-underline::after{transform:none!important}"}</style>
+          <style>{".hero-highlight::after{transform:none!important}"}</style>
         </noscript>
       </head>
       <body data-cursor="on-light" className="min-h-full">

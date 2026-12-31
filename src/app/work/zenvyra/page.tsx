@@ -36,17 +36,17 @@ const TRUST_STEPS: { label: string; Icon: LucideIcon }[] = [
   { label: "Manage and update", Icon: RotateCcw },
 ];
 
-const frame = "h-auto w-full border border-coal";
+const frame = "h-auto w-full";
 const wide = "(min-width: 1024px) 912px, 100vw";
 
 /**
- * A full-width screen inside the coal frame, cropped to its first `cropTo`
+ * A full-width screen cropped to its first `cropTo`
  * source rows. The directory export's last pixel row is semi-transparent, which
  * would otherwise show as a faint line against the frame.
  */
 function CroppedScreen({ src, alt, cropTo }: { src: StaticImageData; alt: string; cropTo: number }) {
   return (
-    <div className="relative w-full overflow-hidden border border-coal" style={{ aspectRatio: `${src.width} / ${cropTo}` }}>
+    <div className="relative w-full overflow-hidden" style={{ aspectRatio: `${src.width} / ${cropTo}` }}>
       <Image src={src} alt={alt} quality={90} unoptimized sizes={wide} className="absolute inset-x-0 top-0 h-auto w-full" />
     </div>
   );
@@ -83,7 +83,7 @@ const SCREENS = [
     title: "The verified badge on the live profile",
     side: true,
     media: (
-      <div className="flex aspect-[2/1] items-center justify-center border border-coal bg-[#e3e1dc] px-[9%]">
+      <div className="flex aspect-[2/1] items-center justify-center bg-[#e3e1dc] px-[9%]">
         <Image
           src={verifiedProfile}
           alt="Verified agent profile card for Guillemio Giovanni of ApexRealty Group, showing a Verified Agent badge, rating, membership date and verified credentials."
@@ -137,33 +137,15 @@ function TrustProcess() {
   const caption = caseStudies.zenvyra.captions["trust-process"]?.trim();
   return (
     <figure>
-      <ol className="grid gap-10 md:grid-cols-5 md:gap-0">
-        {TRUST_STEPS.map(({ label, Icon }, i) => (
+      <ol className="grid gap-10 md:grid-cols-5 md:gap-6">
+        {TRUST_STEPS.map(({ label, Icon }) => (
           <li key={label} className="relative flex items-center gap-5 md:flex-col md:gap-3.5">
             <span data-cursor="on-dark" className="flex size-14 shrink-0 items-center justify-center rounded-full bg-coal text-stone">
               <Icon aria-hidden className="size-6" strokeWidth={1.5} />
             </span>
-            <span className="font-mono text-[0.625rem] font-medium uppercase tracking-[0.08em] text-coal md:text-center">
-              <span className="sr-only">Step {i + 1}: </span>
+            <span className="text-sm font-medium text-coal md:text-center">
               {label}
             </span>
-            {i < TRUST_STEPS.length - 1 && (
-              // Hand-drawn-style connector to the next step; desktop only.
-              <svg
-                aria-hidden
-                viewBox="0 0 100 20"
-                preserveAspectRatio="none"
-                className="pointer-events-none absolute left-[calc(50%+2.5rem)] top-[18px] hidden h-5 w-[calc(100%-5rem)] text-coal/60 md:block"
-              >
-                <path
-                  d={i % 2 === 0 ? "M0 12 C 30 -2, 60 22, 100 8" : "M0 8 C 30 22, 60 -2, 100 12"}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </svg>
-            )}
           </li>
         ))}
       </ol>
@@ -171,15 +153,7 @@ function TrustProcess() {
         <h3 className="font-serif text-2xl font-light leading-[1.4] text-coal">
           Five steps, so “verified” stops being a buzzword
         </h3>
-        {caption ? (
-          <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink">{caption}</p>
-        ) : (
-          process.env.NODE_ENV !== "production" && (
-            <p className="mt-6 border border-dashed border-coal/50 bg-paper p-5 font-mono text-xs text-coal">
-              [Draft: write your reasoning for this screen]
-            </p>
-          )
-        )}
+        {caption && <p className="mt-3 max-w-[44rem] text-[0.9375rem] leading-relaxed text-ink">{caption}</p>}
       </figcaption>
     </figure>
   );
@@ -190,7 +164,6 @@ export default function ZenvyraCaseStudy() {
     <CaseStudyPage
       slug="zenvyra"
       cover="zenvyra"
-      eyebrow="Zenvyra · Real Estate Proptech · 2026"
       title="Designing the trust layer for modern real estate."
       meta={META}
       hero={{

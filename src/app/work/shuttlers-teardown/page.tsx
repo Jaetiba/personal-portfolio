@@ -36,7 +36,6 @@ export default function ShuttlersTeardownCaseStudy() {
     <CaseStudyPage
       slug="shuttlers-teardown"
       cover="shuttlers"
-      eyebrow="Mobility UX"
       title="What should a bus app say when it can’t tell where the bus is?"
       meta={META}
       hero={{
@@ -47,7 +46,7 @@ export default function ShuttlersTeardownCaseStudy() {
       evidenceRequired
       problemExtra={
         <figure className="mt-10">
-          <p className="mb-4 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted">Process: the reviews</p>
+          <p className="mb-4 text-sm font-medium text-muted">Process: the reviews</p>
           <ZoomImage src={reviews} sizes={wide} alt={REVIEWS_ALT} />
         </figure>
       }

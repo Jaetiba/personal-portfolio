@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { usePathname } from "next/navigation";
-import { ArrowUp, CornerDownRight, Info, RotateCcw, X } from "lucide-react";
+import { ArrowUp, Info, RotateCcw, X } from "lucide-react";
 import {
   DohertyError,
   parseReply,
@@ -10,6 +10,7 @@ import {
   type ChatMessage,
   type ScrollTarget,
 } from "@/lib/ask-doherty";
+import { DohertyFace } from "@/components/crew/doherty-face";
 import { suggestionsFor } from "@/content/doherty-suggestions";
 
 export const PANEL_ID = "ask-doherty-panel";
@@ -55,13 +56,8 @@ function Chip({ children, onClick }: { children: string; onClick: () => void }) 
       <button
         type="button"
         onClick={onClick}
-        className="group flex min-h-11 w-full cursor-pointer items-start gap-2.5 py-2.5 text-left text-sm leading-relaxed text-muted transition-colors duration-150 hover:text-ink"
+        className="flex min-h-11 w-full cursor-pointer items-start py-2.5 text-left text-sm leading-relaxed text-muted transition-colors duration-150 hover:text-ink"
       >
-        <CornerDownRight
-          aria-hidden
-          className="mt-[0.2rem] size-3.5 shrink-0 text-muted/70 transition-colors duration-150 group-hover:text-coal"
-          strokeWidth={1.5}
-        />
         {children}
       </button>
     </li>
@@ -228,15 +224,14 @@ export function ChatPanel({ open, modal, onClose, prefill }: Props) {
           : "invisible translate-x-full transition-[translate,visibility]"
       }`}
     >
-      <div className="shrink-0 border-b border-line">
+      <div className="shrink-0">
         <div className="flex h-14 items-center justify-between pl-5 pr-3">
           <div className="flex items-center gap-1">
-            <h2 id="ask-doherty-title" className="text-xs font-semibold uppercase tracking-[0.18em] text-ink">
+            <DohertyFace className="mr-2 h-8" />
+            <h2 id="ask-doherty-title" className="font-semibold text-ink">
               Doherty
             </h2>
-            <span className="ml-1.5 rounded-[3px] bg-coal px-1.5 py-0.5 font-mono text-[0.625rem] font-medium leading-none text-stone">
-              AI
-            </span>
+            <span className="ml-1 text-sm text-muted">AI</span>
             <button
               type="button"
               onClick={() => setInfoOpen((v) => !v)}
@@ -299,7 +294,7 @@ export function ChatPanel({ open, modal, onClose, prefill }: Props) {
               m.role === "user" ? (
                 <p
                   key={m.id}
-                  className="ml-auto w-fit max-w-[85%] rounded-lg border border-line px-4 py-2.5 text-sm leading-relaxed text-ink"
+                  className="ml-auto w-fit max-w-[85%] text-right text-sm leading-relaxed font-semibold text-ink"
                 >
                   <span className="sr-only">You: </span>
                   {m.content}
@@ -329,7 +324,7 @@ export function ChatPanel({ open, modal, onClose, prefill }: Props) {
             )}
 
             {showFollowUps && (
-              <div className="border-t border-line pt-4">
+              <div>
                 <ul aria-label="Follow-up questions" className="space-y-1">
                   {followUps.map((q) => (
                     <Chip key={q} onClick={() => ask(q)}>

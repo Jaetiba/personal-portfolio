@@ -33,8 +33,9 @@ const canTransition = () => supported() && !reduced();
 
 type Ctx = {
   navigate: (href: string, card?: HTMLElement | null, direction?: "forward" | "back") => void;
-  /** Back to the in-site page before this one (router.back), or to the home page work section when there is none. */
-  goBack: () => void;
+  /** Back to the in-site page before this one (router.back), or to the home page work section when there is none. With
+   *  `to`, Back always ends on that page: at the place it was left if that is where the visitor came from. */
+  goBack: (to?: string) => void;
 };
 const TransitionContext = createContext<Ctx | null>(null);
 
@@ -58,6 +59,8 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   const lastPath = useRef(pathname);
   // Callbacks waiting for the next route commit.
   const waiting = useRef<(() => void)[]>([]);
+  /** Back was pressed: steps within the same page (a skip link's #address) are passed over. */
+  const leaving = useRef(false);
 
   // The route has committed: let any waiting transition take its new snapshot.
   useLayoutEffect(() => {
@@ -137,10 +140,13 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     [router, run],
   );
 
-  const goBack = useCallback(() => {
+  const goBack = useCallback((to?: string) => {
     // router.back() is the browser's own back: popstate sets the direction, the scroll position is restored.
-    if (previousPage(location.pathname)) router.back();
-    else navigate(HOME_WORK, null, "back");
+    const previous = previousPage(location.pathname);
+    if (to ? previous === to : previous) {
+      leaving.current = true;
+      router.back();
+    } else navigate(to ?? HOME_WORK, null, "back");
   }, [router, navigate]);
 
   // Keep the visited-pages record: every page opened is recorded once.
@@ -153,6 +159,11 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const onPopState = () => {
       const destination = location.pathname;
+      if (leaving.current && destination === lastPath.current) {
+        history.back();
+        return;
+      }
+      leaving.current = false;
       // Decided before the transition starts: a step back to the previous page takes the back swipe,
       // whether it came from the Back button, the browser's button or a back gesture.
       const back = isStepBack(destination);

@@ -1,18 +1,19 @@
 /**
  * Everything only you can write for the three case studies, keyed by project
- * slug. Empty fields render nothing in production; in `next dev` each empty
- * section shows a "[Draft: write this yourself]" block.
+ * slug. Empty fields and sections are left out
+ * of the page; nothing is shown in their place.
  *
  * Text already here is your existing copy, moved from the old pages unchanged
  * (except em dashes). Rewrite or delete it as you like.
  */
-export type CaseDecision = { chosen: string; rejected: string; why: string };
+/** `title` is taken from the start of "What I chose". Leave a part empty to hide it. */
+export type CaseDecision = { title: string; chosen: string; rejected: string; why: string };
 
 /** A review quoted on the page. `text` must match the screenshot word for word. */
 export type CaseQuote = { name: string; store: string; date: string; text: string };
 
 export type CaseStudyContent = {
-  /** One plain sentence under the title saying where the project stands. Empty shows a dev-only placeholder. */
+  /** One plain sentence under the title saying where the project stands. */
   status: string;
   /** Up to three short lines of context under the overview question. */
   context: string[];
@@ -26,7 +27,7 @@ export type CaseStudyContent = {
   quotesLabel?: string;
   /** Optional: a numbered "What I changed" list shown at the top of Decisions. */
   changes?: string[];
-  /** Two or three. A decision shows in production only when all three fields are filled. */
+  /** Two or three. A part that is empty is left out. */
   decisions: CaseDecision[];
   /** Optional: rejection and error states. Hidden everywhere when empty. */
   rejectionStates: string[];
@@ -81,16 +82,19 @@ export const caseStudies: Record<string, CaseStudyContent> = {
     ],
     decisions: [
       {
+        title: "Verification built on real regulatory credentials",
         chosen: "Verification built on real regulatory credentials: license type, LASRERA permit and ESVARBON registration.",
         rejected: "",
         why: "In Lagos, agents are licensed and regulated. These credentials separate a real agent from a listing name.",
       },
       {
+        title: "A Verified Only toggle inside the primary search bar",
         chosen: "A Verified Only toggle inside the primary search bar, next to the price and location filters.",
         rejected: "",
         why: "Most platforms verify agents after a buyer has already fallen for a listing, when trust is no longer optional but urgent. This lets a buyer filter out unverified listings before they see a single photo.",
       },
       {
+        title: "The verification process shown as five visible steps",
         chosen: "The verification process shown as five visible steps, from submission, with a target of approval within 24 hours, and a short FAQ underneath.",
         rejected: "",
         why: "A badge earns trust only if people understand what it took to get there.",
@@ -161,21 +165,25 @@ export const caseStudies: Record<string, CaseStudyContent> = {
     },
     decisions: [
       {
+        title: "Design for laptop and tablet widths first",
         chosen: "Design for laptop and tablet widths first, and mobile second.",
         rejected: "Starting from a phone screen and stretching it.",
         why: "The first thing that shaped the design wasn’t a brand guide. It was a campus rule: no phones. That let the home page use wide layouts, large event photos and generous type.",
       },
       {
+        title: "Go from paper wireframes straight into code",
         chosen: "Go from paper wireframes straight into code, with Next.js, TypeScript and Tailwind.",
         rejected: "Spending days on polished Figma mockups.",
         why: "It kept a two-day deadline honest, because every decision was tested in the browser right away. I got the home page layout right before adding any animation.",
       },
       {
+        title: "A quiet, monochrome interface",
         chosen: "A quiet, monochrome interface, with the Google colours saved for the moments that matter.",
         rejected: "Brand colours across every screen.",
         why: "Restraint lets the chapter’s real people do the talking. Holding colour back also made it land harder where I did use it, like the footer collage.",
       },
       {
+        title: "Nest the tracks under Community",
         chosen: "Nest the tracks under Community.",
         rejected: "Treating tracks as a separate journey.",
         why: "Joining a track is how students join the community.",
@@ -217,7 +225,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
       "Why it matters (hypothesis, untested): Users feel confused when their limit drops. The question in their head is “why did my limit just drop?”",
     ],
     evidence: [
-      "App index listing of Carbon on Google Play showing a 4.4 review score, checked 29 Oct 2026: https://index.interceptd.com/detail/app/com.lenddo.mobile.paylater",
+      "App index listing of Carbon on Google Play showing a 4.4 review score, checked 29 Oct 2026",
       "Nairametrics, Aug 2022, “Review: Carbon is a great loan app but has issues with recent update”, which quotes three users reporting reduced loan limits or denied top-ups: https://nairametrics.com/2022/08/23/review-carbon-is-a-great-loan-app-but-has-issues-with-recent-update/",
     ],
     constraints: ["Solo, unsolicited teardown, done in under a day."],
@@ -228,12 +236,14 @@ export const caseStudies: Record<string, CaseStudyContent> = {
     ],
     decisions: [
       {
+        title: "A reason banner, inline with the limit",
         chosen:
           "A reason banner, inline with the limit. When a limit changes, the dashboard now states why in plain language: “Repaid 4 days late. Pay on time to recover it.”",
         rejected: "",
         why: "No digging through a notifications tab, no contacting support to ask what happened. The explanation sits right where the number changed.",
       },
       {
+        title: "A limit deduction badge on the number itself",
         chosen:
           "A limit deduction badge on the number itself. The dashboard shows the exact amount removed (-$100) directly next to the loan limit.",
         rejected: "A warning icon next to the limit. It cluttered the UI.",
@@ -301,6 +311,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
     ],
     decisions: [
       {
+        title: "Show a range, not a single number",
         chosen: "Show a range, not a single number.",
         rejected: "Predicting the exact arrival time.",
         why: "Network data in Nigeria is too unreliable to make an exact time trustworthy. A range is right more often, so riders can plan around it.",
@@ -348,12 +359,14 @@ export const caseStudies: Record<string, CaseStudyContent> = {
     constraints: ["A team of two: me as the designer and one frontend developer."],
     decisions: [
       {
+        title: "Choose your mode and set your parameters",
         chosen:
           "Choose your mode and set your parameters. Users start in paper trading mode: simulated trades with real market data but no real money at risk. They set their own risk tolerance, choose which assets to track, and define stop-loss thresholds before a single trade executes. The bot doesn’t decide for them; it operates within the boundaries they draw. When they’re ready, switching to live mode is a deliberate, reversible choice, not a default they got opted into.",
         rejected: "",
         why: "",
       },
       {
+        title: "Monitor with clarity",
         chosen:
           "Monitor with clarity: see what the bot is doing, and why. The monitoring dashboard doesn’t just show profit and loss. It surfaces the bot’s reasoning: why it entered a position, what signal triggered a sell, where the user’s parameters constrained a decision it would have otherwise made.",
         rejected: "",
