@@ -81,7 +81,7 @@ export const bachsFounder = {
 
 export const bachsDesign = {
   title: "The design, in four moments",
-  film: ["Here’s the whole idea in 20 seconds. The film uses a music app, where every note costs a credit."],
+  film: ["Here’s the whole idea in under a minute. The film uses a music app I made up, called Orin, where every note costs a credit."],
   intro: [
     "The prototype uses an AI image app I made up, called Pixel AI. Aisha is a customer. She pays $10 a month for 1,000 image credits, and making one image costs 5 of them.",
   ],
