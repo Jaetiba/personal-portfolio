@@ -225,7 +225,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
       "Why it matters (hypothesis, untested): Users feel confused when their limit drops. The question in their head is “why did my limit just drop?”",
     ],
     evidence: [
-      "App index listing of Carbon on Google Play showing a 4.4 review score, checked 29 Oct 2026: https://index.interceptd.com/detail/app/com.lenddo.mobile.paylater",
+      "App index listing of Carbon on Google Play showing a 4.4 review score, checked 29 Oct 2026",
       "Nairametrics, Aug 2022, “Review: Carbon is a great loan app but has issues with recent update”, which quotes three users reporting reduced loan limits or denied top-ups: https://nairametrics.com/2022/08/23/review-carbon-is-a-great-loan-app-but-has-issues-with-recent-update/",
     ],
     constraints: ["Solo, unsolicited teardown, done in under a day."],

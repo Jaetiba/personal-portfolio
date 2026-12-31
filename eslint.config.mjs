@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Not part of the site: other checkouts and local reference files, neither of them in git.
+    ".claude/**",
+    "reference/**",
   ]),
 ]);
 
