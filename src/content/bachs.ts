@@ -139,35 +139,42 @@ export const bachsMoments: BachsMoment[] = [
 
 export const bachsDecisions: LoopDecision[] = [
   {
-    title: "One name instead of two",
+    title: "Fixing a race condition",
     fields: [
-      { label: "At first", text: "I asked the founder for an action name and an event name for their developer." },
-      { label: "What happened", text: "I got confused using my own screen." },
-      { label: "Now", text: "They type one name, and Bachs makes the code name from it." },
+      { label: "At first", text: "The app made three moves: check the balance, make the image, record the usage." },
+      { label: "Where it broke", text: "Two requests arrive with 5 credits left. Both read 5, both pass, and one image is free." },
+      {
+        label: "Now",
+        text: "One call checks and takes the credits together: POST /v1/customers/{id}/credits/use. An idempotency key stops a retry charging twice. Not enough credits returns a 402. If the image fails, a reverse call gives them back.",
+      },
+      { label: "The API", text: "This is my proposal. Bachs doesn’t have a credits API yet." },
     ],
   },
   {
-    title: "The answer sits next to the question",
+    title: "The label makes the event name",
     fields: [
-      { label: "At first", text: "The founder saw what credits buy while they were naming them." },
-      { label: "What happened", text: "That’s too early. “Am I giving away too much?” is what you ask while typing the amount." },
-      { label: "Now", text: "The product form shows it before they save: 1,000 credits is 200 images or 50 videos." },
+      { label: "At first", text: "Each action needed two names, one for customers and an event name for the code." },
+      { label: "Where it broke", text: "I mixed them up on my own screen." },
+      { label: "Now", text: "The founder types “Image made” and Bachs writes image_made. They can edit it before saving. Renaming the label later won’t break the app." },
     ],
   },
   {
-    title: "Taking credits is one step",
+    title: "Show the maths at the moment of pricing",
     fields: [
-      { label: "At first", text: "The app checked the balance, made the image, then recorded the usage." },
-      { label: "What happened", text: "If two images are asked for at once and there are only 5 credits, both checks see 5 and both go through." },
-      { label: "Now", text: "Checking and taking the credits happen together. If the image fails, the credits come back." },
+      { label: "At first", text: "I showed what credits buy while the founder was naming them." },
+      { label: "Where it broke", text: "There’s no amount yet. “Am I giving away too much?” comes up when they type the number." },
+      { label: "Now", text: "Under the plan’s amount, before they save: 1,000 credits is 200 images or 50 videos." },
     ],
   },
   {
-    title: "Prepaid first",
+    title: "A balance that stops at zero",
     fields: [
-      { label: "Left out", text: "Automatic top-ups and going over the limit." },
-      { label: "Why", text: "They’re useful, but they bring questions about consent, failed payments and spending limits. I wanted to get prepaid right first." },
-      { label: "How sure I am", text: "This is my call, not something I’ve tested." },
+      { label: "Left out", text: "Automatic top-ups and overage billing." },
+      {
+        label: "Why",
+        text: "Both mean charging someone who isn’t there. That needs consent, payment retries and a spending cap. Also, only USD cards can renew in Bachs today. Prepaid avoids all of it.",
+      },
+      { label: "How sure I am", text: "It’s my call. I haven’t tested it with founders." },
     ],
   },
 ];
