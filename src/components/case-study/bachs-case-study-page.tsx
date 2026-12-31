@@ -225,8 +225,9 @@ export function BachsCaseStudyPage({ slug, eyebrow }: { slug: string; eyebrow: s
                 <source src="/work/bachs/film.mp4" type="video/mp4" />
               </video>
             </div>
-            <PrototypeLink />
-            <Paragraphs lines={bachsDesign.intro} />
+            <div className="mt-8">
+              <Paragraphs lines={bachsDesign.intro} />
+            </div>
             {bachsMoments.map((m, i) => (
               <section key={m.title} className="mt-16 border-t border-line pt-8">
                 <p className={monoLabel}>Moment {i + 1}</p>
