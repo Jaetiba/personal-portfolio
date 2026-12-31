@@ -184,9 +184,9 @@ export function BachsCaseStudyPage({ slug }: { slug: string }) {
                 poster="/work/bachs/film-poster.jpg"
                 width={1920}
                 height={1080}
-                seconds={55}
+                seconds={57}
                 sound
-                label="55-second film with music. A song stops because the customer is two credits short. The founder switches on credits in Bachs, prices each action, adds a second credit type, lets unused credits roll over and sells it with one link. The customer gets a warning, then pays inside the app through Bachs Elements, which takes the app’s own colours and font. The song finishes, and both sides see the same 498 credits."
+                label="57-second film with music. A song stops because the customer is two credits short. The founder switches on credits in Bachs, prices each action, adds a second credit type, lets unused credits roll over and sells it with one link. The customer gets a warning, then pays inside the app through Bachs Elements, which takes the app’s own colours and font. The song finishes, and both sides see the same 498 credits."
               />
             </div>
           </RevealSection>
