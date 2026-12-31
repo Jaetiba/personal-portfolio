@@ -173,6 +173,22 @@ export function BachsCaseStudyPage({ slug }: { slug: string }) {
             <div data-reveal-block="meta" className={`mt-10 ${revealMask}`}>
               <CaseFacts facts={bachsMeta} />
             </div>
+
+            <div data-reveal-block="film-intro" className="mt-10">
+              <Paragraphs lines={bachsDesign.film} />
+            </div>
+            {/* The film has music but no speech; every word in it is on screen. */}
+            <div data-reveal-block="cover" className="mt-8">
+              <VideoPlayer
+                src="/work/bachs/film.mp4"
+                poster="/work/bachs/film-poster.jpg"
+                width={1920}
+                height={1080}
+                seconds={55}
+                sound
+                label="55-second film with music. A song stops because the customer is two credits short. The founder switches on credits in Bachs, prices each action, adds a second credit type, lets unused credits roll over and sells it with one link. The customer gets a warning, then pays inside the app through Bachs Elements, which takes the app’s own colours and font. The song finishes, and both sides see the same 498 credits."
+              />
+            </div>
           </RevealSection>
 
           <CaseSection id="overview" title={bachsOverview.title}>
@@ -207,19 +223,6 @@ export function BachsCaseStudyPage({ slug }: { slug: string }) {
           </CaseSection>
 
           <CaseSection id="design" title={bachsDesign.title}>
-            <Paragraphs lines={bachsDesign.film} />
-            {/* The film has music but no speech; every word in it is on screen. */}
-            <div data-reveal-block="cover" className="mt-8">
-              <VideoPlayer
-                src="/work/bachs/film.mp4"
-                poster="/work/bachs/film-poster.jpg"
-                width={1920}
-                height={1080}
-                seconds={55}
-                sound
-                label="55-second film with music. A song stops because the customer is two credits short. The founder switches on credits in Bachs, prices each action, adds a second credit type, lets unused credits roll over and sells it with one link. The customer gets a warning, then pays inside the app through Bachs Elements, which takes the app’s own colours and font. The song finishes, and both sides see the same 498 credits."
-              />
-            </div>
             <PrototypeLink />
             <Paragraphs lines={bachsDesign.intro} />
             {bachsMoments.map((m) => (
