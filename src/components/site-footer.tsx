@@ -21,7 +21,7 @@ const footerLink = "link-draw inline-flex items-center text-ink pointer-coarse:m
 /** The links, one line about working together, then the whole crew across the page. */
 export function SiteFooter() {
   return (
-    <footer data-track-location="footer" data-cursor="on-light" className="relative overflow-hidden border-t border-line clean:border-0 bg-stone text-ink">
+    <footer data-track-location="footer" data-cursor="on-light" className="relative overflow-hidden bg-stone text-ink">
       <Container className="flex flex-col gap-8 pt-16 pb-10 md:pt-20 lg:flex-row lg:items-start lg:justify-between">
         <nav aria-label="Footer">
           <ul className="grid grid-cols-[auto_auto] justify-start gap-x-12 gap-y-1.5 text-xl font-semibold tracking-tight pointer-coarse:gap-y-0 md:flex md:flex-wrap md:gap-x-8">

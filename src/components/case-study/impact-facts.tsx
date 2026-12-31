@@ -13,13 +13,13 @@ const DURATION = 0.9;
 
 /**
  * The impact teaser: three stat blocks with the numeral as the hero, a short label under
- * each, separated by hairlines (side by side from 768px, stacked below). Numerals with a
+ * each, separated by space (side by side from 768px, stacked below). Numerals with a
  * `count` go from 0 to their value over 900ms, ease-out, once, when the section first
  * reaches 40 percent visible. The real numeral always holds its full width in the layout
  * (tabular figures) and stays in the page for assistive tech, while a decorative overlay
  * does the counting, so nothing shifts. Reduced motion shows the final values at once.
  */
-export function ImpactFacts({ facts, open = false }: { facts: Fact[]; /** No lines, two wide columns and more room around them. */ open?: boolean }) {
+export function ImpactFacts({ facts, open = false }: { facts: Fact[]; /** Two wide columns and more room around them. */ open?: boolean }) {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -88,11 +88,11 @@ export function ImpactFacts({ facts, open = false }: { facts: Fact[]; /** No lin
       className={
         open
           ? "my-14 grid max-w-[44rem] gap-12 md:my-20 md:grid-cols-2 md:gap-16"
-          : "mt-8 grid divide-y divide-line border-y border-line md:grid-cols-3 md:divide-x md:divide-y-0"
+          : "my-10 grid gap-10 md:my-12 md:grid-cols-3 md:gap-12"
       }
     >
       {facts.map(({ numeral, label, count }) => (
-        <div key={numeral} className={open ? undefined : "py-8 md:px-8 md:py-10 md:first:pl-0 md:last:pr-0"}>
+        <div key={numeral}>
           <p
             {...(count !== undefined ? { "data-count": count, "data-suffix": numeral.replace(/\d+/, "") } : {})}
             className="relative font-serif text-[3.5rem] leading-none font-light tracking-[-0.02em] text-coal tabular-nums in-data-[cursor=on-dark]:text-stone md:text-[4.5rem]"

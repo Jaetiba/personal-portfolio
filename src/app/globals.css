@@ -1,8 +1,5 @@
 @import "tailwindcss";
 
-/* Temporary: the visual clean-up, on pages marked data-clean while it is being approved. */
-@custom-variant clean (&:where([data-clean] *));
-
 @theme {
   /* Palette */
   --color-coal: #1e1e1e;
@@ -93,19 +90,6 @@ body {
   }
 }
 
-/* Hairlines for case study blocks and tables: the same line colour as the Impact section on
-   light surfaces, stone at 20 percent on dark ones. Custom properties inherit, so the nearest
-   [data-cursor] marker wins. */
-:root {
-  --hairline: var(--color-line);
-}
-[data-cursor="on-light"] {
-  --hairline: var(--color-line);
-}
-[data-cursor="on-dark"] {
-  --hairline: color-mix(in srgb, var(--color-stone) 20%, transparent);
-}
-
 /* Link underline: draws left to right on hover and keyboard focus (260ms), retracts to the
    right on leave (200ms). A pseudo-element, never text-decoration. Cards are excluded, and
    the header nav has its own sliding marker. Reduced motion: a 120ms opacity change. */
@@ -173,50 +157,13 @@ body {
 }
 
 /* On a lime surface the accent flips: buttons and link markers use paper. */
-/* Case study tables, side-by-side layout only: the hovered or keyboard-focused row gets a 2px
-   coal bar on its left edge that grows from the middle (180ms), and the other rows dim to
-   55% (150ms). The bar lives in the row's first cell, so no text moves. Touch screens skip the
-   dimming and show just the bar on tap. Reduced motion: the bar appears without growing. */
-@media (min-width: 768px) {
+/* Case study tables, side-by-side layout only: the other rows dim to 55% while one is hovered. */
+@media (min-width: 768px) and (hover: hover) {
   .case-table tbody tr {
-    outline: none;
     transition: opacity 150ms ease-out;
   }
-  .case-table tbody tr td:first-child {
-    position: relative;
-  }
-  .case-table tbody tr td:first-child::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 2px;
-    background: var(--color-coal);
-    transform: scaleY(0);
-    transform-origin: center;
-    transition: transform 180ms ease-out;
-  }
-  .case-table tbody tr:focus-visible td:first-child::before {
-    transform: scaleY(1);
-  }
-  @media (hover: hover) {
-    .case-table tbody tr:hover td:first-child::before {
-      transform: scaleY(1);
-    }
-    .case-table tbody:has(tr:hover, tr:focus-visible) tr:not(:hover, :focus-visible) {
-      opacity: 0.55;
-    }
-  }
-  @media (hover: none) {
-    .case-table tbody tr:focus td:first-child::before {
-      transform: scaleY(1);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .case-table tbody tr td:first-child::before {
-      transition: none;
-    }
+  .case-table tbody:has(tr:hover) tr:not(:hover) {
+    opacity: 0.55;
   }
 }
 

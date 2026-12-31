@@ -43,18 +43,16 @@ export default async function ServicesPage({ searchParams }: { searchParams: Pro
         <section aria-label="What I offer">
           <Container>
             {offers.map(({ id, name, price, time, summary, includes, example }) => (
-              <RevealSection as="div" key={id} id={id} className="grid scroll-mt-4 gap-x-12 gap-y-8 border-t border-coal/25 py-12 md:grid-cols-2 md:py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,5fr)_minmax(0,3fr)]">
+              <RevealSection as="div" key={id} id={id} className="grid scroll-mt-4 gap-x-12 gap-y-8 py-10 md:grid-cols-2 md:py-[3.75rem] lg:grid-cols-[minmax(0,5fr)_minmax(0,5fr)_minmax(0,3fr)]">
                 <div className="md:max-lg:col-span-2">
                   <h2 data-reveal className={heading}>
                     {name}
                   </h2>
                   <p className="mt-4 max-w-md text-lg leading-relaxed text-muted">{summary}</p>
                 </div>
-                <ul className="space-y-3 leading-relaxed text-ink">
+                <ul className="list-disc space-y-3 pl-5 leading-relaxed text-ink marker:text-coal">
                   {includes.map((line) => (
-                    <li key={line} className="relative pl-6 before:absolute before:top-[0.6em] before:left-0 before:size-2 before:bg-lime before:outline-1 before:outline-coal/20">
-                      {line}
-                    </li>
+                    <li key={line}>{line}</li>
                   ))}
                 </ul>
                 <div>
@@ -70,7 +68,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: Pro
           </Container>
         </section>
 
-        <section className="border-t border-line bg-paper">
+        <section className="bg-paper">
           <Container className="py-16 md:py-24">
             <RevealSection as="div">
               <h2 data-reveal className={heading}>
@@ -100,10 +98,10 @@ export default async function ServicesPage({ searchParams }: { searchParams: Pro
               </h2>
               <p className="mt-5 max-w-sm text-lg leading-relaxed text-stone/75">You always know what is happening and what comes next.</p>
             </RevealSection>
-            <ol className="border-b border-stone/20">
+            <ol className="space-y-6">
               {processSteps.map(({ title, body }, i) => (
-                <li key={title} className="grid grid-cols-[2.5rem_1fr] gap-y-1 border-t border-stone/20 py-6 md:grid-cols-[3rem_13rem_1fr]">
-                  <span className="font-serif text-2xl leading-7 text-lime tabular-nums">{i + 1}</span>
+                <li key={title} className="grid grid-cols-[2.5rem_1fr] gap-y-1 md:grid-cols-[3rem_13rem_1fr]">
+                  <span className="font-serif text-2xl leading-7 text-stone/75 tabular-nums">{i + 1}</span>
                   <h3 className="text-xl leading-7 font-semibold tracking-tight">{title}</h3>
                   <p className="col-start-2 leading-relaxed text-stone/75 md:col-start-3">{body}</p>
                 </li>
@@ -132,7 +130,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: Pro
           </Container>
         </section>
 
-        <section className="border-t border-line bg-paper">
+        <section className="bg-paper">
           <Container className="grid gap-12 py-20 md:py-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
             <RevealSection as="div">
               <h2 data-reveal className={`${heading} max-w-sm text-balance`}>
@@ -140,9 +138,9 @@ export default async function ServicesPage({ searchParams }: { searchParams: Pro
               </h2>
             </RevealSection>
             <div>
-              <dl className="border-b border-(--hairline)">
+              <dl className="space-y-6 md:space-y-8">
                 {questions.map(({ q, a }) => (
-                  <div key={q} className="border-t border-(--hairline) py-6">
+                  <div key={q}>
                     <dt className="text-xl font-semibold tracking-tight text-ink">{q}</dt>
                     <dd className="mt-2 max-w-xl leading-relaxed text-muted">{a}</dd>
                   </div>

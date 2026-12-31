@@ -137,7 +137,7 @@ function BriefDialog({ onClose }: { onClose: () => void }) {
       onClick={(e) => {
         if (pressedBackdrop.current && e.target === e.currentTarget) e.currentTarget.close();
       }}
-      className="brief-dialog m-auto max-h-[calc(100dvh-2.5rem)] w-[calc(100%-2.5rem)] max-w-xl overflow-y-auto overscroll-contain rounded-[3px] border border-coal bg-stone p-0 text-ink backdrop:bg-coal-deep/85"
+      className="brief-dialog m-auto max-h-[calc(100dvh-2.5rem)] w-[calc(100%-2.5rem)] max-w-xl overflow-y-auto overscroll-contain rounded-[3px] bg-stone p-0 text-ink backdrop:bg-coal-deep/85"
     >
       <div data-cursor="on-light" className="p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4">

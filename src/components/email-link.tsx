@@ -99,9 +99,9 @@ export function EmailLink({
         hidden={!open}
         role="group"
         aria-label="Email options"
-        className={`absolute z-50 w-60 overflow-hidden border border-line bg-paper py-1 ${side === "top" ? "bottom-full mb-4 rounded-xl" : "top-full mt-2"} shadow-[0_6px_20px_rgb(28_20_23/0.15)] ${align === "end" ? "right-0" : "left-0"}`}
+        className={`absolute z-50 w-60 overflow-hidden bg-paper py-1 ${side === "top" ? "bottom-full mb-4 rounded-xl" : "top-full mt-2"} shadow-[0_6px_20px_rgb(28_20_23/0.15)] ${align === "end" ? "right-0" : "left-0"}`}
       >
-        <p className="px-4 pt-2 pb-1 font-mono text-[0.6875rem] text-muted">{emailAddress}</p>
+        <p className="px-4 pt-2 pb-1 text-xs text-muted">{emailAddress}</p>
         <button type="button" onClick={copy} className={item}>
           {copied ? "Copied" : "Copy email"}
         </button>

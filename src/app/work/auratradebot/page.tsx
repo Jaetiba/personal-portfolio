@@ -19,7 +19,7 @@ const META = [
   { label: "Team", value: ["1 Designer (me)", "1 Frontend Developer"] },
 ];
 
-const frame = "h-auto w-full border border-coal";
+const frame = "h-auto w-full";
 const sizes = "(min-width: 1024px) 912px, 100vw";
 
 const SCREENS = [

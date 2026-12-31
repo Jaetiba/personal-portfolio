@@ -67,7 +67,7 @@ export function ZoomImage({
       onClick={() => window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: id }))}
       aria-haspopup="dialog"
       data-zoom="Expand"
-      className={`group relative block w-full cursor-zoom-in overflow-hidden border border-coal text-left ${className}`}
+      className={`group relative block w-full cursor-zoom-in overflow-hidden text-left ${className}`}
     >
       {cover ? (
         <span ref={media} className={`relative block aspect-[4/3] w-full ${zoom}`}>
@@ -84,7 +84,7 @@ export function ZoomImage({
           className={`h-auto w-full ${zoom}`}
         />
       )}
-      <span className="pointer-events-none absolute right-2 bottom-2 inline-flex items-center gap-1 bg-coal px-2 py-1 font-mono text-[0.625rem] text-stone">
+      <span className="pointer-events-none absolute right-2 bottom-2 inline-flex items-center gap-1 bg-coal px-2 py-1 text-xs text-stone">
         Click to enlarge
         <ArrowUpRight
           aria-hidden
@@ -381,7 +381,7 @@ export function LightboxHost() {
           {item.alt}
         </p>
         {many && (
-          <p aria-live="polite" className="font-mono text-[0.6875rem] font-medium tracking-[0.08em] text-stone">
+          <p aria-live="polite" className="text-sm text-stone tabular-nums">
             {pad(index + 1)} / {pad(session.items.length)}
           </p>
         )}

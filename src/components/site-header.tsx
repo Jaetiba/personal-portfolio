@@ -22,7 +22,7 @@ export function SiteHeader({ progress = false }: { progress?: boolean }) {
     >
       <div
         data-cursor="on-light"
-        className="pointer-events-auto relative flex h-14 items-center rounded-2xl bg-paper pr-2 pl-1 ring-1 ring-coal/10 shadow-[0_12px_36px_rgb(20_20_19/0.18)]"
+        className="pointer-events-auto relative flex h-14 items-center rounded-2xl bg-paper pr-2 pl-1 shadow-[0_12px_36px_rgb(20_20_19/0.18)]"
       >
         <Link href="/#top" aria-label="Nifemi Adetiba, home" className="flex h-11 items-center rounded-xl px-4 text-coal">
           <LogoMark className="h-auto w-9" />

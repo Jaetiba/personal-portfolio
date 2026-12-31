@@ -8,7 +8,7 @@ import { Container } from "./ui";
 /** What I can be hired for, with prices, beside one way to start. The details live on the Services page. */
 export function Freelance() {
   return (
-    <RevealSection id="freelance" data-cursor="on-light" className="border-t border-line bg-paper">
+    <RevealSection id="freelance" data-cursor="on-light" className="bg-paper">
       <Container className="grid gap-14 py-20 md:py-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
         <div>
           <h2 data-reveal className="max-w-md text-balance font-serif text-4xl font-light leading-[1.06] tracking-[-0.02em] text-coal md:text-5xl">
@@ -21,10 +21,10 @@ export function Freelance() {
         </div>
 
         <div>
-          <ul className="border-b border-(--hairline)">
+          <ul className="-mt-4 space-y-3">
             {offers.map(({ id, name, price, time, summary }) => (
-              <li key={id} className="border-t border-(--hairline)">
-                <Link href={`/services#${id}`} className="group block py-7">
+              <li key={id}>
+                <Link href={`/services#${id}`} className="group block py-4">
                   <span className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                     <span className="offer-name text-2xl font-semibold tracking-tight text-ink md:text-[1.75rem]">{name}</span>
                     <span className="text-lg font-medium text-ink">

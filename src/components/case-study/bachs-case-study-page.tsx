@@ -26,7 +26,7 @@ import { CaseSection } from "./blocks";
 import { CaseFacts } from "./case-facts";
 import { CaseStudySidebar } from "./case-study-sidebar";
 import { CaseTable } from "./case-table";
-import { DecisionBlock } from "./decision";
+import { DecisionBlock, decisionList } from "./decision";
 import { ImpactFacts } from "./impact-facts";
 import { ZoomImage } from "./lightbox";
 import { NextCaseStudy } from "./next-case-study";
@@ -105,7 +105,6 @@ const LAST = "unknown";
 const wide = "(min-width: 1024px) 912px, 100vw";
 const half = "(min-width: 1024px) 444px, 100vw";
 const revealMask = "-mb-[0.12em] overflow-clip pb-[0.12em]";
-const monoLabel = "font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-muted";
 const subTitle = "font-serif text-2xl font-light leading-[1.4] text-coal";
 
 /** Text with [words](https://address) turned into links. */
@@ -195,17 +194,16 @@ export function BachsCaseStudyPage({ slug }: { slug: string }) {
             </div>
           </RevealSection>
 
-          <CaseSection id="overview" eyebrow="Overview" title={bachsOverview.question}>
+          <CaseSection id="overview" title={bachsOverview.question}>
             <Paragraphs lines={bachsOverview.body} />
             <PrototypeLink />
           </CaseSection>
 
           <CaseSection id="design" title={bachsDesign.title}>
             <Paragraphs lines={bachsDesign.intro} />
-            {bachsMoments.map((m, i) => (
-              <section key={m.title} className="mt-16 border-t border-line pt-8">
-                <p className={monoLabel}>Moment {i + 1}</p>
-                <h3 className="mt-3 font-serif text-[1.75rem] font-light leading-[1.3] text-coal md:text-[2rem]">{m.title}</h3>
+            {bachsMoments.map((m) => (
+              <section key={m.title} className="mt-11 md:mt-16">
+                <h3 className={subTitle}>{m.title}</h3>
                 <Paragraphs lines={m.before} />
                 <div className="mt-8 flex flex-col gap-10">
                   {m.images.map((shot) => (
@@ -254,9 +252,9 @@ export function BachsCaseStudyPage({ slug }: { slug: string }) {
           </CaseSection>
 
           <CaseSection id="decisions" title="Decisions">
-            <ul className="mt-14 mb-6 space-y-20 md:mt-20 md:mb-14 md:space-y-32">
-              {bachsDecisions.map((d, i) => (
-                <DecisionBlock key={d.title} index={i} title={d.title} rows={d.fields} open />
+            <ul className={decisionList}>
+              {bachsDecisions.map((d) => (
+                <DecisionBlock key={d.title} title={d.title} rows={d.fields} />
               ))}
             </ul>
           </CaseSection>

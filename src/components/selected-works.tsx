@@ -5,7 +5,6 @@ import Link from "next/link";
 import { hasEvidence } from "@/content/case-studies";
 import { flagshipName, flagshipProject, homeProjects } from "@/content/home-projects";
 import { projects, type Project } from "@/content/site";
-import { SHOW_DRAFTS } from "./case-study/blocks";
 import { BachsCover } from "./covers/bachs-cover";
 import { HeroDoherty } from "./crew/hero-doherty";
 import { CoverToggle, ProjectCover } from "./covers/project-cover";
@@ -35,14 +34,8 @@ function Tile({ project, priority }: { project: Project; priority: boolean }) {
 
 /** A factual teaser stays hidden until its case study carries the evidence for it. */
 function Teaser({ project }: { project: Project }) {
-  if (!project.claimNeedsEvidence || hasEvidence(project.slug)) return <p className="mt-1.5 max-w-lg text-[0.9375rem] leading-relaxed text-muted">{project.teaser}</p>;
-  return (
-    SHOW_DRAFTS && (
-      <p className="mt-2 max-w-sm font-mono text-xs text-coal">
-        [Warning: teaser hidden until the Evidence field for {project.name} is filled in src/content/case-studies.ts]
-      </p>
-    )
-  );
+  if (project.claimNeedsEvidence && !hasEvidence(project.slug)) return null;
+  return <p className="mt-1.5 max-w-lg text-[0.9375rem] leading-relaxed text-muted">{project.teaser}</p>;
 }
 
 export function ProjectCard({ project, priority, shape, className = "" }: { project: Project; priority: boolean; shape: string; className?: string }) {

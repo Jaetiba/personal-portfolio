@@ -4,7 +4,7 @@ import { buttonClass } from "../ui";
 /** The quiet closing on the About page: one line and one action. Case studies end with NextCaseStudy instead. */
 export function CaseFooter() {
   return (
-    <section aria-labelledby="case-footer-heading" className="border-t border-line pt-12 pb-20">
+    <section aria-labelledby="case-footer-heading" className="pb-20">
       <p id="case-footer-heading" className="font-serif text-2xl font-light text-coal">
         Want to talk?
       </p>

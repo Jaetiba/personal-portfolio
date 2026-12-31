@@ -229,16 +229,13 @@ export function ChatPanel({ open, modal, onClose, prefill }: Props) {
           : "invisible translate-x-full transition-[translate,visibility]"
       }`}
     >
-      <div className="shrink-0 border-b border-line">
+      <div className="shrink-0">
         <div className="flex h-14 items-center justify-between pl-5 pr-3">
           <div className="flex items-center gap-1">
             <DohertyFace className="mr-2 h-8" />
-            <h2 id="ask-doherty-title" className="text-xs font-semibold uppercase tracking-[0.18em] text-ink">
+            <h2 id="ask-doherty-title" className="font-semibold text-ink">
               Doherty
             </h2>
-            <span className="ml-1.5 rounded-[3px] bg-coal px-1.5 py-0.5 font-mono text-[0.625rem] font-medium leading-none text-stone">
-              AI
-            </span>
             <button
               type="button"
               onClick={() => setInfoOpen((v) => !v)}
@@ -301,7 +298,7 @@ export function ChatPanel({ open, modal, onClose, prefill }: Props) {
               m.role === "user" ? (
                 <p
                   key={m.id}
-                  className="ml-auto w-fit max-w-[85%] rounded-lg border border-line px-4 py-2.5 text-sm leading-relaxed text-ink"
+                  className="ml-auto w-fit max-w-[85%] text-right text-sm leading-relaxed font-semibold text-ink"
                 >
                   <span className="sr-only">You: </span>
                   {m.content}
@@ -331,7 +328,7 @@ export function ChatPanel({ open, modal, onClose, prefill }: Props) {
             )}
 
             {showFollowUps && (
-              <div className="border-t border-line pt-4">
+              <div>
                 <ul aria-label="Follow-up questions" className="space-y-1">
                   {followUps.map((q) => (
                     <Chip key={q} onClick={() => ask(q)}>

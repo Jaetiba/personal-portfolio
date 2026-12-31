@@ -3,24 +3,13 @@
 //   node scripts/check-placeholders.mjs            before the build: scans src/
 //   node scripts/check-placeholders.mjs --output   after the build: scans the built pages
 //
-// Content files (src/content) must never contain "[Draft" outside comments. Code files that
-// define the dev-only placeholders (shown only by `next dev`, never in production) are listed
-// below; a "[Draft" anywhere else in src/ fails. The --output pass is the real guarantee: it
-// reads the built HTML and fails if "[Draft" made it into any page.
+// The pages never render notes: anything unwritten is simply left out. So "[Draft" is not allowed anywhere in src/,
+// except in comments. The --output pass reads the built HTML and fails if one made it into any page.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const ROOT = process.cwd();
 const NEEDLE = "[Draft";
-
-// Files that define dev-only placeholders (gated by SHOW_DRAFTS).
-const DEV_ONLY = new Set([
-  "src/app/about/page.tsx",
-  "src/app/work/zenvyra/page.tsx",
-  "src/components/about/draft.tsx",
-  "src/components/case-study/case-study-page.tsx",
-  "src/components/case-study/decision.tsx",
-]);
 
 function* walk(dir, test) {
   for (const name of readdirSync(dir)) {
@@ -45,11 +34,10 @@ if (process.argv.includes("--output")) {
 } else {
   for (const file of walk(join(ROOT, "src"), (p) => /\.(tsx?|md|mdx)$/.test(p))) {
     const rel = relative(ROOT, file);
-    if (DEV_ONLY.has(rel)) continue;
     readFileSync(file, "utf8")
       .split("\n")
       .forEach((line, i) => {
-        if (line.includes(NEEDLE) && !(rel.startsWith("src/content/") && isComment(line))) hits.push(`${rel}:${i + 1}: ${line.trim().slice(0, 100)}`);
+        if (line.includes(NEEDLE) && !isComment(line)) hits.push(`${rel}:${i + 1}: ${line.trim().slice(0, 100)}`);
       });
   }
 }
