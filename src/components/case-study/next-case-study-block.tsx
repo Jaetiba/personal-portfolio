@@ -5,7 +5,6 @@ import { useEffect, useRef, type MouseEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/content/site";
 import { Container } from "../ui";
 import { HOME_WORK, useTransition, useTransitionLink } from "../page-transition";
@@ -68,11 +67,6 @@ export function NextCaseStudyBlock({ project }: { project: Project }) {
                   <span className="max-w-xl text-base text-stone/80 md:text-lg">{project.teaser}</span>
                   <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium">
                     Read next case study
-                    <ArrowUpRight
-                      aria-hidden
-                      className="size-4 transition-transform duration-(--motion-arrow) ease-(--motion-ease) group-hover/card:rotate-45 group-has-[:focus-visible]/card:rotate-45 group-data-[leaving]/card:rotate-45 motion-reduce:transition-none"
-                      strokeWidth={1.75}
-                    />
                     <span className="sr-only">: {project.name}</span>
                   </span>
                 </span>

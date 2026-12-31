@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { usePathname } from "next/navigation";
-import { ArrowUp, CornerDownRight, Info, RotateCcw, X } from "lucide-react";
+import { ArrowUp, Info, RotateCcw, X } from "lucide-react";
 import {
   DohertyError,
   parseReply,
@@ -56,13 +56,8 @@ function Chip({ children, onClick }: { children: string; onClick: () => void }) 
       <button
         type="button"
         onClick={onClick}
-        className="group flex min-h-11 w-full cursor-pointer items-start gap-2.5 py-2.5 text-left text-sm leading-relaxed text-muted transition-colors duration-150 hover:text-ink"
+        className="flex min-h-11 w-full cursor-pointer items-start py-2.5 text-left text-sm leading-relaxed text-muted transition-colors duration-150 hover:text-ink"
       >
-        <CornerDownRight
-          aria-hidden
-          className="mt-[0.2rem] size-3.5 shrink-0 text-muted/70 transition-colors duration-150 group-hover:text-coal"
-          strokeWidth={1.5}
-        />
         {children}
       </button>
     </li>
@@ -236,6 +231,7 @@ export function ChatPanel({ open, modal, onClose, prefill }: Props) {
             <h2 id="ask-doherty-title" className="font-semibold text-ink">
               Doherty
             </h2>
+            <span className="ml-1 text-sm text-muted">AI</span>
             <button
               type="button"
               onClick={() => setInfoOpen((v) => !v)}

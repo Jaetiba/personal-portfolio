@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import Image, { type StaticImageData } from "next/image";
-import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import gsap from "gsap";
 import { CustomEase } from "gsap/CustomEase";
 
@@ -86,11 +86,6 @@ export function ZoomImage({
       )}
       <span className="pointer-events-none absolute right-2 bottom-2 inline-flex items-center gap-1 bg-coal px-2 py-1 text-xs text-stone">
         Click to enlarge
-        <ArrowUpRight
-          aria-hidden
-          className="size-3 transition-transform duration-200 ease-out group-hover:-translate-y-[3px] group-hover:translate-x-[3px] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
-          strokeWidth={1.75}
-        />
       </span>
     </button>
   );

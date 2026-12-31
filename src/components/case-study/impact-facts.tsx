@@ -88,7 +88,7 @@ export function ImpactFacts({ facts, open = false }: { facts: Fact[]; /** Two wi
       className={
         open
           ? "my-14 grid max-w-[44rem] gap-12 md:my-20 md:grid-cols-2 md:gap-16"
-          : "my-10 grid gap-10 md:my-12 md:grid-cols-3 md:gap-12"
+          : "my-10 grid gap-10 last:mb-0 md:my-12 md:last:mb-0 md:grid-cols-3 md:gap-12"
       }
     >
       {facts.map(({ numeral, label, count }) => (

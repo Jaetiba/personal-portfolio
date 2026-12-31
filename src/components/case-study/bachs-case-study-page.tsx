@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import type { StaticImageData } from "next/image";
-import { ArrowUpRight } from "lucide-react";
 import {
   PROTOTYPE_URL,
   bachsDecisions,
@@ -147,11 +146,6 @@ function PrototypeLink() {
       className="group mt-8 inline-flex min-h-11 items-center gap-1.5 text-lg font-medium text-coal underline decoration-1 underline-offset-4"
     >
       Try the prototype
-      <ArrowUpRight
-        aria-hidden
-        className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-        strokeWidth={1.75}
-      />
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
   );
@@ -170,7 +164,7 @@ export function BachsCaseStudyPage({ slug }: { slug: string }) {
         </aside>
 
         <main id="main-content" data-cursor="on-light" tabIndex={-1} className="min-w-0 focus:outline-none">
-          <RevealSection as="header" data-spy-for="overview" className="pt-6 lg:pt-14">
+          <RevealSection as="header" data-spy-for="overview" className="pt-2 lg:pt-4">
             <h1 data-reveal className="max-w-3xl text-balance font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-coal sm:text-5xl lg:text-[4rem]">
               {bachsTitle}
             </h1>
