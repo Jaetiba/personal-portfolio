@@ -91,9 +91,13 @@ export const bachsMoments: BachsMoment[] = [
     title: "Set up credits",
     before: [
       "Founders already create products in Bachs, so I didn’t see a reason to make them start somewhere else. I added one switch to that form, called Include credits.",
-      "They name the credits and say what each action costs. An image is 5, an upscale is 2 and a video is 20. Then they choose what happens to unused credits when the plan renews.",
+      "First they create a credit type. They give it a name, then list what uses it and what each one costs. An image is 5, an upscale is 2 and a video is 20. Bachs makes a code name for each action, and that’s what the app sends when it happens.",
+      "Then they choose how many credits the plan gives, and what happens to unused ones when it renews.",
     ],
-    images: [{ id: "include-credits", caption: "The switch opens everything a plan with credits needs. The example shows what rolls over before the founder commits to it." }],
+    images: [
+      { id: "create-credit-type", caption: "A new credit type. Every action gets a cost and a code name." },
+      { id: "include-credits", caption: "The switch opens everything a plan with credits needs. The example shows what rolls over before the founder commits to it." },
+    ],
     after: [
       "I kept the credit type separate from the product for a simple reason. If I create another plan or a pack, I shouldn’t have to tell Bachs what an image costs all over again.",
       "And not every credit has to buy the same thing. If the founder wants to price video on its own, they can make a second type and put both on one plan. Running out of image credits doesn’t touch the video ones.",

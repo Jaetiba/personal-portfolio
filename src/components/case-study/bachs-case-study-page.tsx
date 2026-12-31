@@ -32,6 +32,7 @@ import { NextCaseStudy } from "./next-case-study";
 
 import buyInsideApp from "@/assets/work/bachs/buy-inside-app.webp";
 import checkout from "@/assets/work/bachs/checkout.webp";
+import createCreditType from "@/assets/work/bachs/create-credit-type.webp";
 import customerCredits from "@/assets/work/bachs/customer-credits.webp";
 import founderHistory from "@/assets/work/bachs/founder-history.webp";
 import imageMade from "@/assets/work/bachs/image-made.webp";
@@ -43,6 +44,10 @@ import twoCreditTypes from "@/assets/work/bachs/two-credit-types.webp";
 import twoCreditsShort from "@/assets/work/bachs/two-credits-short.webp";
 
 const SHOTS: Record<string, { src: StaticImageData; alt: string }> = {
+  "create-credit-type": {
+    src: createCreditType,
+    alt: "Create credit type panel for Image credits, with three actions, their costs and code names.",
+  },
   "include-credits": {
     src: includeCredits,
     alt: "Product form with Include credits switched on. Customers get 1,000 image credits. An image costs 5, an upscale 2 and a video 20. Unused credits roll over up to 200. A phone preview shows the checkout and the pack offered when credits run out.",
