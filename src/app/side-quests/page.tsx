@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { QuestRow } from "@/components/quests/quest-row";
+import { QuestScenes } from "@/components/crew/quest-scenes";
 import { RevealSection } from "@/components/reveal-section";
 import { ProjectCard } from "@/components/selected-works";
 import { SiteFooter } from "@/components/site-footer";
@@ -31,7 +31,7 @@ export default function SideQuestsPage() {
         </RevealSection>
 
         <Container className="pb-20 md:pb-28">
-          <QuestRow />
+          <QuestScenes />
           <h2 className="sr-only">Projects</h2>
           <div className="mt-12 grid items-start gap-x-8 gap-y-14 md:grid-cols-2">
             {cards.map(({ project, shape }) => (

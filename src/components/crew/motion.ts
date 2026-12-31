@@ -1,5 +1,5 @@
 /** The small maths the crew moves with. */
-const { max, min } = Math;
+export const { max, min } = Math;
 export const clamp = (v: number, a = 0, b = 1) => max(a, min(b, v));
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const seg = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
