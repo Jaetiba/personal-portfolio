@@ -189,10 +189,6 @@ export function BachsCaseStudyPage({ slug, eyebrow }: { slug: string; eyebrow: s
 
           <CaseSection id="why" title={bachsWhy.title}>
             <Paragraphs lines={bachsWhy.body} />
-            <CaseTable {...bachsWhy.fees} caption="What one founder is worth to Bachs each month" />
-            <div className="mt-8">
-              <Paragraphs lines={bachsWhy.after} />
-            </div>
             <h3 className={`mt-14 ${subTitle}`}>{bachsWhy.evidenceTitle}</h3>
             <Paragraphs lines={bachsWhy.evidence} />
             <ImpactFacts facts={bachsWhy.stats} open />
