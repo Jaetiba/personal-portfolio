@@ -10,6 +10,7 @@ import {
   type ChatMessage,
   type ScrollTarget,
 } from "@/lib/ask-doherty";
+import { DohertyFace } from "@/components/crew/doherty-face";
 import { suggestionsFor } from "@/content/doherty-suggestions";
 
 export const PANEL_ID = "ask-doherty-panel";
@@ -231,6 +232,7 @@ export function ChatPanel({ open, modal, onClose, prefill }: Props) {
       <div className="shrink-0 border-b border-line">
         <div className="flex h-14 items-center justify-between pl-5 pr-3">
           <div className="flex items-center gap-1">
+            <DohertyFace className="mr-2 h-8" />
             <h2 id="ask-doherty-title" className="text-xs font-semibold uppercase tracking-[0.18em] text-ink">
               Doherty
             </h2>

@@ -414,6 +414,25 @@ html.has-custom-cursor .video-player:fullscreen * {
   cursor: auto !important;
 }
 
+/* Doherty's face in the dock and the chat blinks now and then, as often as the rest of the crew. */
+@media (prefers-reduced-motion: no-preference) {
+  .doherty-face :is([data-eye], [data-pup]) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: doherty-blink 4.3s linear infinite;
+  }
+}
+@keyframes doherty-blink {
+  0%,
+  96.9% {
+    transform: none;
+  }
+  97%,
+  99.9% {
+    transform: scaleY(0.1);
+  }
+}
+
 /* The Doherty idle tooltip: fades in with a 4px rise over 150ms, holds, and fades out when removed.
    Reduced motion: a plain fade. */
 @keyframes doherty-tip-in {
