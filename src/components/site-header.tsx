@@ -2,6 +2,7 @@ import Link from "next/link";
 import { links, newTab } from "@/content/site";
 import { DohertyButton } from "./ask-doherty/doherty-button";
 import { ReadingProgress } from "./case-study/reading-progress";
+import { Dock } from "./dock";
 import { EmailLink } from "./email-link";
 import { LogoMark } from "./logo-mark";
 import { MobileMenu } from "./mobile-menu";
@@ -12,7 +13,7 @@ const dockLink = "items-center whitespace-nowrap text-sm text-muted transition-c
 /**
  * The dock: the site's only navigation, floating at the bottom of every page. The mark, the sections, Doherty and
  * Contact; on phones the sections move into a menu that opens upwards. It comes first in the markup, so it is also
- * first for the keyboard. `progress` adds a reading-progress line along its bottom edge (case study pages).
+ * first for the keyboard. While someone reads down a page it shrinks into a round button (see Dock). `progress` adds a reading-progress line along its bottom edge (case study pages).
  */
 export function SiteHeader({ progress = false }: { progress?: boolean }) {
   return (
@@ -20,10 +21,7 @@ export function SiteHeader({ progress = false }: { progress?: boolean }) {
       data-track-location="header"
       className="pointer-events-none fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex justify-center px-3 md:bottom-6 md:px-6"
     >
-      <div
-        data-cursor="on-light"
-        className="pointer-events-auto relative flex h-14 items-center rounded-2xl bg-paper pr-2 pl-1 shadow-[0_12px_36px_rgb(20_20_19/0.18)]"
-      >
+      <Dock>
         <Link href="/#top" aria-label="Nifemi Adetiba, home" className="flex h-11 items-center rounded-xl px-4 text-coal max-[389px]:px-1.5">
           <LogoMark className="h-auto w-9" />
         </Link>
@@ -61,7 +59,7 @@ export function SiteHeader({ progress = false }: { progress?: boolean }) {
         </EmailLink>
 
         {progress && <ReadingProgress />}
-      </div>
+      </Dock>
     </header>
   );
 }

@@ -231,6 +231,7 @@ export function PrototypeCard({ href }: { href: string }) {
   return (
     <div
       ref={card}
+      data-dock-clear
       data-cursor="on-dark"
       className="group/coins relative mt-18 mb-3 grid overflow-hidden bg-coal text-paper md:mb-0 min-[900px]:min-h-120 min-[900px]:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] lg:w-[max(100%,calc(min(50vw,656px)+min(50vw,720px)-352px))]"
     >

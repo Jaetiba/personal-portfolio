@@ -1,7 +1,7 @@
 import { BLUE, CREAM, DARKWOOD, GREY, HAT, INK, LIME, ORANGE, PINK, STONE, WOOD, YELLOW, type Kind } from "./drawings";
 import { pointer } from "./loop";
 import { back, clamp, ez, io, lerp, max, min, seg, T, vis } from "./motion";
-import { croissant, P } from "./props";
+import { croissant, onTray, P } from "./props";
 import { Rig, type Pose } from "./rig";
 
 /**
@@ -119,7 +119,7 @@ export function stageFooter(host: HTMLElement, bubble: HTMLElement, size: keyof 
   const person = (k: Kind) => `<g data-c="${k}">${R[k].html}</g>`;
   // What they carry never gets in the way of the pointer.
   const held = 'pointer-events="none"';
-  host.innerHTML = `<svg viewBox="0 -20 ${W} ${F + 100}" width="100%">${doorways}<path d="M0 ${F}H${W}V${F + 80}H0Z" fill="${STONE}"/><g data-c="chef">${R.chef.html}<g data-bench>${TABLE}<g data-flour fill="#fff"><circle/><circle/><circle/><circle/></g><g data-dough><path fill="${CREAM}"/><path fill="none" stroke="#EBC98B" stroke-width="4" stroke-linecap="round"/></g></g><g data-hands fill="none" stroke="${ORANGE}" stroke-width="24" stroke-linecap="round"><path/><path/></g></g>${person("tank")}${person("monty")}${person("doherty")}<g data-tray2 ${held}>${P.tray}<g transform="translate(0 -20) scale(.86)">${croissant}</g></g><g data-fly ${held}>${HAT}</g>${person("pip")}<g data-idea ${held}>${BULB}</g></svg>`;
+  host.innerHTML = `<svg viewBox="0 -20 ${W} ${F + 100}" width="100%">${doorways}<path d="M0 ${F}H${W}V${F + 80}H0Z" fill="${STONE}"/><g data-c="chef">${R.chef.html}<g data-bench>${TABLE}<g data-flour fill="#fff"><circle/><circle/><circle/><circle/></g><g data-dough><path fill="${CREAM}"/><path fill="none" stroke="#EBC98B" stroke-width="4" stroke-linecap="round"/></g></g><g data-hands fill="none" stroke="${ORANGE}" stroke-width="24" stroke-linecap="round"><path/><path/></g></g>${person("tank")}${person("monty")}${person("doherty")}<g data-tray2 ${held}>${P.tray}<g transform="translate(0 ${-onTray(0.86)}) scale(.86)">${croissant}</g></g><g data-fly ${held}>${HAT}</g>${person("pip")}<g data-idea ${held}>${BULB}</g></svg>`;
   for (const k of KINDS) R[k].mount(host);
   R.tank.p.bar.innerHTML = BARBELL;
   const svg = host.querySelector("svg")!;

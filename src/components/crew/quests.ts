@@ -1,6 +1,6 @@
 import { BLUE, DARKWOOD, GOLD, INK, LIME, ORANGE, PINK, YELLOW, type Kind } from "./drawings";
 import { back, clamp, ez, lerp, max, min, seg, T, vis } from "./motion";
-import { croissant, P, tier } from "./props";
+import { croissant, onTray, P, tier } from "./props";
 import { Rig, type Pose } from "./rig";
 
 /**
@@ -233,7 +233,7 @@ export function stageQuests(slots: Slot[], lookFrom: (card: Element) => number[]
         hand.lastElementChild!.setAttribute("cx", String(hx));
         hand.lastElementChild!.setAttribute("cy", String(hy));
         vis(s.rig.arm.L!, false);
-        grab(q("prize"), 276, ty - 22, op > 0.02);
+        grab(q("prize"), 276, ty - onTray(), op > 0.02);
         T(q("steam"), 276, ty - 66 - sin(now * 3) * 4);
         q("steam").style.opacity = String(hit ? 0 : seg(t, 2.6, 3) * 0.9 * (1 - end));
       }

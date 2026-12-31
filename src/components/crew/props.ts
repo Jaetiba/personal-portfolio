@@ -1,11 +1,14 @@
 import { CREAM, CRUST, CLOTH, DARKWOOD, GOLD, GREY, INK, LIME, ORANGE, PINK, WOOD, YELLOW } from "./drawings";
 
 /** Everything the crew holds, digs up, bakes and serves, copied character for character from the approved design. */
-const { max } = Math;
 const coin=(x: number, y: number, r = 13)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="${GOLD}"/><circle r="${r*.72}" fill="${YELLOW}"/><path d="M${-r*.35} ${r*.05}A${r*.4} ${r*.4} 0 0 1 ${r*.1} ${-r*.4}" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/></g>`;
 export const tier=(w: number, h: number, c: string, ic: string)=>{const n=Math.round(w/20),s=w/n;let d=`M${-w/2} ${-h+14}v-4a10 10 0 0 1 10 -10h${w-20}a10 10 0 0 1 10 10v4`;for(let k=0;k<n;k++){const L=[11,4,15,6,10,3][k%6];d+=`v${L}a${s/2} ${s/2} 0 0 1 ${-s} 0v${-L}`}return`<rect x="${-w/2}" y="${-h}" width="${w}" height="${h}" rx="10" fill="${c}"/><path d="${d}Z" fill="${ic}"/>`};
-/* Seven rolled segments, biggest in the middle, each with a dark seam and a buttery shine. */
-export const croissant='<g transform="scale(1.14 .8)">'+[[-66,16,-64,11,16],[66,16,64,11,16],[-50,-3,-46,16,25],[50,-3,46,16,25],[-26,-17,-22,20,32],[26,-17,22,20,32],[0,-22,0,22,36]].map(([x,y,r,a,b])=>{const m=r>0?-1:1;return`<g transform="translate(${x} ${y}) rotate(${r})"><ellipse rx="${a+2.500}" ry="${b+2}" fill="${DARKWOOD}"/><ellipse rx="${a}" ry="${b}" fill="${CRUST}"/><path d="M${m*a*.1} ${-b*.62}Q${m*-a*.55} ${-b*.1} ${m*-a*.25} ${b*.4}" fill="none" stroke="${CREAM}" stroke-width="${max(3,a*.3)}" stroke-linecap="round"/></g>`}).join('')+'</g>';
+/** How far below its centre the croissant's two tips reach, and how far above its own centre the tray's top is. */
+const [TIPS, TRAY_TOP] = [25.14, 4];
+/** How high to hold a croissant of this size over the tray's centre, so both tips rest on it. */
+export const onTray = (scale = 1) => TRAY_TOP + TIPS * scale;
+/** One soft crescent with four creases. */
+export const croissant=`<path d="M-88 14C-88 -30 -48 -56 0 -56S88 -30 88 14C88 27 74 29 66 18C52 5 28 2 0 2S-52 5 -66 18C-74 29 -88 27 -88 14Z" fill="${CRUST}"/><path d="M-26 -51Q-37 -26 -24 1M26 -51Q37 -26 24 1M-62 -33Q-62 -13 -47 2M62 -33Q62 -13 47 2" fill="none" stroke="${DARKWOOD}" stroke-width="5" stroke-linecap="round"/>`;
 export const P = {
  coins:[[-40,4],[-14,2],[14,3],[41,4],[-28,-13],[1,-15],[29,-13],[-12,-30],[15,-30],[2,-46]].map(([x,y])=>coin(x,y)).join('')+`<path d="M-56 -14l10-12 10 12-10 13Z" fill="${PINK}"/><path d="M38 -28l9-10 9 10-9 12Z" fill="${ORANGE}"/>`,
  lidOpen:`<path d="M-68 0V-26A26 26 0 0 1-42-52H42A26 26 0 0 1 68-26V0Z" fill="${DARKWOOD}"/><path d="M-57 0V-22A20 20 0 0 1-37-42H37A20 20 0 0 1 57-22V0Z" fill="${INK}"/>`,

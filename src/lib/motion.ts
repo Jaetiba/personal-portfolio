@@ -45,6 +45,8 @@ export const MOTION = {
    * Scrolled into view below the fold: a shorter, quicker roll.
    */
   roll: { duration: 520, stagger: 22, staggerMax: 420, scrollDuration: 420, scrollStagger: 16, opacityDone: 0.4 },
+  /** The dock shrinking into its round button, and growing back. */
+  dock: 350,
   /** Opacity finishes at this share of the movement. */
   opacityDone: 0.7,
   /** If the page-ready signal has not fired this long after a page mounts, everything is shown at once. */

@@ -175,7 +175,7 @@ export function VideoPlayer({
           </button>
         </div>
       ) : (
-        <div className="mt-4 flex items-center gap-4">
+        <div data-dock-clear className="mt-4 flex items-center gap-4">
           <button
             type="button"
             onClick={toggle}
