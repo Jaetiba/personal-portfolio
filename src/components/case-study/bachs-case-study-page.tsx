@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
 import type { StaticImageData } from "next/image";
-import { VideoPlayer } from "../video-player";
-import { BackLink } from "./back-link";
 import { ArrowUpRight } from "lucide-react";
 import {
   PROTOTYPE_URL,
@@ -19,6 +17,7 @@ import {
   bachsWhy,
 } from "@/content/bachs";
 import { newTab } from "@/content/site";
+import { VideoPlayer } from "../video-player";
 import { RevealSection } from "../reveal-section";
 import { SiteFooter } from "../site-footer";
 import { SiteHeader } from "../site-header";
@@ -28,6 +27,7 @@ import { CaseStudySidebar } from "./case-study-sidebar";
 import { CaseTable } from "./case-table";
 import { DecisionBlock, decisionList } from "./decision";
 import { ImpactFacts } from "./impact-facts";
+import { BackLink } from "./back-link";
 import { ZoomImage } from "./lightbox";
 import { NextCaseStudy } from "./next-case-study";
 
@@ -92,9 +92,9 @@ const SHOTS: Record<string, { src: StaticImageData; alt: string }> = {
 
 const SECTIONS = [
   { id: "overview", label: "Overview" },
-  { id: "design", label: "The design" },
   { id: "why", label: "Why it matters" },
   { id: "founder", label: "Using Bachs first" },
+  { id: "design", label: "The design" },
   { id: "decisions", label: "Decisions" },
   { id: "shipping", label: "Shipping it" },
   { id: "measure", label: "Measuring it" },
@@ -157,7 +157,7 @@ function PrototypeLink() {
   );
 }
 
-/** The Bachs credit billing concept: design first, then the reasons. All copy is in content/bachs.ts. */
+/** The Bachs credit billing concept: what Bachs does and why it matters, then the design. All copy is in content/bachs.ts. */
 export function BachsCaseStudyPage({ slug }: { slug: string }) {
   return (
     <div id="top">
@@ -170,7 +170,7 @@ export function BachsCaseStudyPage({ slug }: { slug: string }) {
         </aside>
 
         <main id="main-content" data-cursor="on-light" tabIndex={-1} className="min-w-0 focus:outline-none">
-          <RevealSection as="header" data-spy-for="overview" className="pt-2 lg:pt-4">
+          <RevealSection as="header" data-spy-for="overview" className="pt-6 lg:pt-14">
             <h1 data-reveal className="max-w-3xl text-balance font-serif text-[2.5rem] font-light leading-[1.05] tracking-[-0.02em] text-coal sm:text-5xl lg:text-[4rem]">
               {bachsTitle}
             </h1>
@@ -179,51 +179,12 @@ export function BachsCaseStudyPage({ slug }: { slug: string }) {
             <div data-reveal-block="meta" className={`mt-10 ${revealMask}`}>
               <CaseFacts facts={bachsMeta} />
             </div>
-
-            {/* The film has music but no speech; every word in it is on screen. */}
-            <div data-reveal-block="cover" className="mt-8">
-              <VideoPlayer
-                src="/work/bachs/film.mp4"
-                poster="/work/bachs/film-poster-title.jpg"
-                width={1920}
-                height={1080}
-                seconds={20}
-                sound
-                label="20-second film with music. A song plays and each note costs a credit. At zero it stops. The founder has switched on credits in Bachs, so the customer buys 500 more inside the app and the music plays on. Every credit is on record."
-              />
-            </div>
           </RevealSection>
 
-          <CaseSection id="overview" title={bachsOverview.question}>
+          <CaseSection id="overview" title={bachsOverview.title}>
             <Paragraphs lines={bachsOverview.body} />
-            <PrototypeLink />
-          </CaseSection>
-
-          <CaseSection id="design" title={bachsDesign.title}>
-            <Paragraphs lines={bachsDesign.intro} />
-            {bachsMoments.map((m) => (
-              <section key={m.title} className="mt-11 md:mt-16">
-                <h3 className={subTitle}>{m.title}</h3>
-                <Paragraphs lines={m.before} />
-                <div className="mt-8 flex flex-col gap-10">
-                  {m.images.map((shot) => (
-                    <Shot key={shot.id} {...shot} />
-                  ))}
-                </div>
-                {m.after && (
-                  <div className="mt-10">
-                    <Paragraphs lines={m.after} />
-                  </div>
-                )}
-                {m.more && (
-                  <div className="mt-8 flex flex-col gap-10">
-                    {m.more.map((shot) => (
-                      <Shot key={shot.id} {...shot} />
-                    ))}
-                  </div>
-                )}
-              </section>
-            ))}
+            <h3 className={`mt-14 ${subTitle}`}>{bachsOverview.creditsTitle}</h3>
+            <Paragraphs lines={bachsOverview.credits} />
           </CaseSection>
 
           <CaseSection id="why" title={bachsWhy.title}>
@@ -249,6 +210,47 @@ export function BachsCaseStudyPage({ slug }: { slug: string }) {
             <div className="mt-8">
               <Paragraphs lines={bachsFounder.after} />
             </div>
+          </CaseSection>
+
+          <CaseSection id="design" title={bachsDesign.title}>
+            <Paragraphs lines={bachsDesign.film} />
+            {/* The film has music but no speech; every word in it is on screen. */}
+            <div data-reveal-block="cover" className="mt-8">
+              <VideoPlayer
+                src="/work/bachs/film.mp4"
+                poster="/work/bachs/film-poster.jpg"
+                width={1920}
+                height={1080}
+                seconds={55}
+                sound
+                label="55-second film with music. A song stops because the customer is two credits short. The founder switches on credits in Bachs, prices each action, adds a second credit type, lets unused credits roll over and sells it with one link. The customer gets a warning, then pays inside the app through Bachs Elements, which takes the app’s own colours and font. The song finishes, and both sides see the same 498 credits."
+              />
+            </div>
+            <PrototypeLink />
+            <Paragraphs lines={bachsDesign.intro} />
+            {bachsMoments.map((m) => (
+              <section key={m.title} className="mt-11 md:mt-16">
+                <h3 className={subTitle}>{m.title}</h3>
+                <Paragraphs lines={m.before} />
+                <div className="mt-8 flex flex-col gap-10">
+                  {m.images.map((shot) => (
+                    <Shot key={shot.id} {...shot} />
+                  ))}
+                </div>
+                {m.after && (
+                  <div className="mt-10">
+                    <Paragraphs lines={m.after} />
+                  </div>
+                )}
+                {m.more && (
+                  <div className="mt-8 flex flex-col gap-10">
+                    {m.more.map((shot) => (
+                      <Shot key={shot.id} {...shot} />
+                    ))}
+                  </div>
+                )}
+              </section>
+            ))}
           </CaseSection>
 
           <CaseSection id="decisions" title="Decisions">

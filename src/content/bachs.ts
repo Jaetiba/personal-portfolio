@@ -20,17 +20,70 @@ export const bachsMeta = [
 ];
 
 export const bachsOverview = {
-  question: "Getting paid is only half the job",
+  title: "What Bachs does",
   body: [
-    "Bachs helps founders get paid. But when a founder sells credits, someone still has to keep track of what customers bought, what they used and what they have left. Right now, that someone is the founder.",
-    "Credit billing is already on [Bachs’ roadmap](https://bachs.userjot.com/feedback/p/credit-based-billing). So I designed how it could fit into the product they have today, and built a prototype you can click through.",
+    "[Bachs](https://www.bachs.io) helps internet businesses get paid. Say you build an app in Lagos. Your customers can pay by card, bank transfer, mobile money or crypto, and you get your money in naira or dollars. You create a product, share the link and people pay.",
   ],
+  creditsTitle: "So where do credits come in?",
+  credits: [
+    "A lot of AI apps can’t sell unlimited use, because every image or video costs them money to make. So they sell credits. You pay $10, you get 1,000 credits, and each image takes 5 of them.",
+    "Bachs can take that $10. But someone still has to keep track of what each customer bought, what they used and what they have left. Right now, that someone is the founder.",
+    "Credit billing is already on [Bachs’ roadmap](https://bachs.userjot.com/feedback/p/credit-based-billing). So I designed how it could fit into the product they have today.",
+  ],
+};
+
+export const bachsWhy = {
+  title: "Why this matters to Bachs",
+  body: [
+    "Take an AI app with 1,000 customers paying $10 a month by USD card. At [Bachs’ published fees](https://docs.bachs.io/for-you/fees), this is what that founder is worth every month.",
+  ],
+  fees: {
+    headers: ["Fee", "Rate", "Each month"],
+    rows: [
+      ["Processing", "5% + $0.40 a payment", "About $900"],
+      ["Billing", "0.5% and marked Coming Soon", "About $50"],
+    ],
+  } satisfies CaseTableData,
+  after: [
+    "I’m assuming credits would count towards that billing fee. But the extra $50 isn’t really the point. The point is the $900. A founder who runs payments and credits in one place has a much better reason to choose Bachs, and to stay.",
+    "There’s something else that matters in this market. [Only USD cards can renew a subscription](https://docs.bachs.io/guides/payments/payment-method-support), but every method can make a one-time payment. So prepaid packs let someone paying by bank transfer, OPay, mobile money, crypto or a Naira card keep using the product.",
+  ],
+  evidenceTitle: "Is it a real problem?",
+  evidence: [
+    "On the roadmap, Kelvin Omereshone of Hagfish [wrote](https://bachs.userjot.com/feedback/p/credit-based-billing) that this would mean ditching Hagfish’s own internal credit system. So at least one founder is already doing this work.",
+    "It’s hard for big teams too. When [Replit](https://frontier.replit.com/rebuilding-replit-billing/) rebuilt their billing and moved to prepaid, they reported these changes.",
+  ],
+  stats: [
+    { numeral: "45%", label: "fewer monthly billing support tickets" },
+    { numeral: "70%", label: "fewer reports from customers who paid but still couldn’t get back to work" },
+  ],
+  close: ["That gave me two rules. A customer should be able to trust the number they see. And paying for more credits should actually let them carry on."],
+};
+
+export const bachsFounder = {
+  title: "I used Bachs as a founder first",
+  body: ["Before designing anything, I created products in the sandbox, bought them as a test customer and looked at what both of us would see. The payments worked. But the credits had nowhere to live."],
+  table: {
+    headers: ["Where I looked", "What I found"],
+    rows: [
+      ["Create product", "No way to say how many credits the customer gets."],
+      ["Customer page", "What the customer paid, but not what they have left."],
+      ["Customer portal", "After buying a one-time pack, no balance and no record of the credits."],
+      ["Webhook events", "No credit event in the list."],
+    ],
+  } satisfies CaseTableData,
+  images: [
+    { id: "sandbox-customer", caption: "The founder’s view after a $10 pack. The payment is there, the credits aren’t." },
+    { id: "sandbox-portal", caption: "The customer’s view after buying the same pack." },
+  ],
+  after: ["Some of what I needed was already there, though. Bachs’ own balance page shows a balance after every transaction. I built on that, because founders already know how to read it."],
 };
 
 export const bachsDesign = {
   title: "The design, in four moments",
+  film: ["Here’s the whole idea in under a minute. The film uses a music app I made up, called Orin, where every note costs a credit."],
   intro: [
-    "The film uses a music app. The prototype uses an AI image app I made up, called Pixel AI. Aisha is a customer. She pays $10 a month for 1,000 image credits, and making one image costs 5 of them.",
+    "The prototype uses an AI image app I made up, called Pixel AI. Aisha is a customer. She pays $10 a month for 1,000 image credits, and making one image costs 5 of them.",
   ],
 };
 
@@ -89,53 +142,6 @@ export const bachsMoments: BachsMoment[] = [
     more: [{ id: "founder-history", caption: "What the founder sees. Opening a line shows which credits were taken and the event behind it." }],
   },
 ];
-
-export const bachsWhy = {
-  title: "Why this matters to Bachs",
-  body: [
-    "Take an AI app with 1,000 customers paying $10 a month by USD card. At [Bachs’ published fees](https://docs.bachs.io/for-you/fees), this is what that founder is worth every month.",
-  ],
-  fees: {
-    headers: ["Fee", "Rate", "Each month"],
-    rows: [
-      ["Processing", "5% + $0.40 a payment", "About $900"],
-      ["Billing", "0.5% and marked Coming Soon", "About $50"],
-    ],
-  } satisfies CaseTableData,
-  after: [
-    "I’m assuming credits would count towards that billing fee. But the extra $50 isn’t really the point. The point is the $900. A founder who runs payments and credits in one place has a much better reason to choose Bachs, and to stay.",
-    "There’s something else that matters in this market. [Only USD cards can renew a subscription](https://docs.bachs.io/guides/payments/payment-method-support), but every method can make a one-time payment. So prepaid packs let someone paying by bank transfer, OPay, mobile money, crypto or a Naira card keep using the product.",
-  ],
-  evidenceTitle: "Is it a real problem?",
-  evidence: [
-    "On the roadmap, Kelvin Omereshone of Hagfish [wrote](https://bachs.userjot.com/feedback/p/credit-based-billing) that this would mean ditching Hagfish’s own internal credit system. So at least one founder is already doing this work.",
-    "It’s hard for big teams too. When [Replit](https://frontier.replit.com/rebuilding-replit-billing/) rebuilt their billing and moved to prepaid, they reported these changes.",
-  ],
-  stats: [
-    { numeral: "45%", label: "fewer monthly billing support tickets" },
-    { numeral: "70%", label: "fewer reports from customers who paid but still couldn’t get back to work" },
-  ],
-  close: ["That gave me two rules. A customer should be able to trust the number they see. And paying for more credits should actually let them carry on."],
-};
-
-export const bachsFounder = {
-  title: "I used Bachs as a founder first",
-  body: ["Before designing anything, I created products in the sandbox, bought them as a test customer and looked at what both of us would see. The payments worked. But the credits had nowhere to live."],
-  table: {
-    headers: ["Where I looked", "What I found"],
-    rows: [
-      ["Create product", "No way to say how many credits the customer gets."],
-      ["Customer page", "What the customer paid, but not what they have left."],
-      ["Customer portal", "After buying a one-time pack, no balance and no record of the credits."],
-      ["Webhook events", "No credit event in the list."],
-    ],
-  } satisfies CaseTableData,
-  images: [
-    { id: "sandbox-customer", caption: "The founder’s view after a $10 pack. The payment is there, the credits aren’t." },
-    { id: "sandbox-portal", caption: "The customer’s view after buying the same pack." },
-  ],
-  after: ["Some of what I needed was already there, though. Bachs’ own balance page shows a balance after every transaction. I built on that, because founders already know how to read it."],
-};
 
 export const bachsDecisions: LoopDecision[] = [
   {
