@@ -35,18 +35,10 @@ export const bachsOverview = {
 export const bachsWhy = {
   title: "Why this matters to Bachs",
   body: [
-    "Take an AI app with 1,000 customers paying $10 a month by USD card. At [Bachs’ published fees](https://docs.bachs.io/for-you/fees), this is what that founder is worth every month.",
-  ],
-  fees: {
-    headers: ["Fee", "Rate", "Each month"],
-    rows: [
-      ["Processing", "5% + $0.40 a payment", "About $900"],
-      ["Billing", "0.5% and marked Coming Soon", "About $50"],
-    ],
-  } satisfies CaseTableData,
-  after: [
-    "I’m assuming credits would count towards that billing fee. But the extra $50 isn’t really the point. The point is the $900. A founder who runs payments and credits in one place has a much better reason to choose Bachs, and to stay.",
-    "There’s something else that matters in this market. [Only USD cards can renew a subscription](https://docs.bachs.io/guides/payments/payment-method-support), but every method can make a one-time payment. So prepaid packs let someone paying by bank transfer, OPay, mobile money, crypto or a Naira card keep using the product.",
+    "Say you pay for an app every month with a Naira card, a bank transfer or OPay. Right now that subscription can’t renew itself, because [only dollar cards can](https://docs.bachs.io/guides/payments/payment-method-support).",
+    "But you can still make a one-time payment. So with credits, you buy a pack when you’re running low and keep using the app. The founder keeps a customer, and Bachs gets paid again.",
+    "It also helps Bachs keep founders. Say a founder has 1,000 customers paying $10 a month by dollar card. At [Bachs’ fees](https://docs.bachs.io/for-you/fees), Bachs earns about $900 from that every month.",
+    "If that founder has to build credits themselves, or finds them somewhere else, they might leave and take the $900 with them.",
   ],
   evidenceTitle: "Is it a real problem?",
   evidence: [
