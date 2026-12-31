@@ -35,10 +35,9 @@ export const bachsOverview = {
 export const bachsWhy = {
   title: "Why this matters to Bachs",
   body: [
-    "Say you pay for an app every month with a Naira card, a bank transfer or OPay. Right now that subscription can’t renew itself, because [only dollar cards can](https://docs.bachs.io/guides/payments/payment-method-support).",
-    "But you can still make a one-time payment. So with credits, you buy a pack when you’re running low and keep using the app. The founder keeps a customer, and Bachs gets paid again.",
-    "It also helps Bachs keep founders. Say a founder has 1,000 customers paying $10 a month by dollar card. At [Bachs’ fees](https://docs.bachs.io/for-you/fees), Bachs earns about $900 from that every month.",
-    "If that founder has to build credits themselves, or finds them somewhere else, they might leave and take the $900 with them.",
+    "Lots of AI apps sell credits. With Bachs, a founder can take the money, but they have to build the counting themselves.",
+    "Some payment companies, like [Dodo Payments](https://docs.dodopayments.com/features/credit-based-billing), already do the counting for them. So a founder who sells credits has a reason to go there instead.",
+    "Bachs has already said it plans to build this. Here’s how I’d do it.",
   ],
   evidenceTitle: "Is it a real problem?",
   evidence: [
