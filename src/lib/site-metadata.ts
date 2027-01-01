@@ -4,16 +4,16 @@ export const SITE_URL = "https://www.nifemiadetiba.com";
 
 /**
  * Title, description, canonical URL and social tags for one page. `path` is the page's own route.
- * The link preview is a 1200 x 630 picture in public/og: a case study shows its own cover, every other page the home
- * card. Apps keep a preview for a long time, so give a changed picture a new file name.
+ * The link preview is a 1200 x 630 picture in public/og: a case study shows its own cover, every other page the
+ * name card. Apps keep a preview for a long time, so give a changed picture a new file name.
  */
 export function pageMetadata({ title, description, path, picture }: { title: string; description: string; path: string; /** A page's own preview picture. */ picture?: { url: string; alt: string } }): Metadata {
   const project = path.startsWith("/work/") ? path.slice("/work/".length) : null;
   const image = {
-    url: picture?.url ?? `/og/${project ?? "home-hero"}.jpg`,
+    url: picture?.url ?? `/og/${project ?? "nifemi-adetiba"}.jpg`,
     width: 1200,
     height: 630,
-    alt: picture ? picture.alt : project ? title : "I’m Nifemi Adetiba. I design and manage digital products. Five characters with moustaches look up at the words.",
+    alt: picture ? picture.alt : project ? title : "Nifemi Adetiba. I design and manage digital products. A moustache sits above the words.",
   };
   return {
     title,
